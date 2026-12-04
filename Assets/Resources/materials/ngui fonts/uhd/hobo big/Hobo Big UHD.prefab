@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Hobo Big UHD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68422e122212f3eb86c19ce6ed442e, type: 3}
+  m_Name:
+  mMat: {fileID: 2100000, guid: 9c4be5a49113b504ba2bbca40597d1d8, type: 2}
+  mUVRect:
+    serializedVersion: 2
+    x: 0.4013672
+    y: 0.50341797
+    width: 0.0625
+    height: 0.0625
+  mFont:
+    mGlyphs: []
+    mSize: 63
+    mBase: 55
+    mWidth: 128
+    mHeight: 128
+    mSpriteName: Hobo Big-ipadhd
+    mSaved:
+    - index: 32
+      x: 108
+      y: 62
+      width: 0
+      height: 0
+      offsetX: 0
+      offsetY: 46
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 33
+      x: 86
+      y: 62
+      width: 20
+      height: 57
+      offsetX: 3
+      offsetY: -6
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 69
+      x: 46
+      y: 62
+      width: 38
+      height: 56
+      offsetX: 3
+      offsetY: -4
+      advance: 39
+      channel: 0
+      kerning:
+    - index: 76
+      x: 88
+      y: 4
+      width: 33
+      height: 54
+      offsetX: 3
+      offsetY: -2
+      advance: 37
+      channel: 0
+      kerning:
+    - index: 80
+      x: 46
+      y: 4
+      width: 40
+      height: 56
+      offsetX: 3
+      offsetY: -3
+      advance: 41
+      channel: 0
+      kerning:
+    - index: 85
+      x: 2
+      y: 62
+      width: 42
+      height: 57
+      offsetX: 2
+      offsetY: -6
+      advance: 44
+      channel: 0
+      kerning:
+    - index: 86
+      x: 2
+      y: 4
+      width: 42
+      height: 56
+      offsetX: 2
+      offsetY: -3
+      advance: 42
+      channel: 0
+      kerning:
+    mSymbols: []
+  mSpacingX: 0
+  mSpacingY: 0
+  mAtlas: {fileID: 11409266, guid: 109f711367c68b346845d68a18a73d3c, type: 2}
+  mReplacement: {fileID: 0}
+  mPixelSize: 1
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

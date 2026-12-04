@@ -1,0 +1,686 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: In game GUI Atlas background HD Low Color
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f7db9a480b403690a4a83220213122, type: 3}
+  m_Name:
+  material: {fileID: 2100000, guid: 75b1a48275ad41d4bab29ff30ce901d9, type: 2}
+  sprites:
+  - name: SweatIndicator0021
+    outer:
+      serializedVersion: 2
+      x: 742
+      y: 633
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 742
+      y: 633
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0030
+    outer:
+      serializedVersion: 2
+      x: 858
+      y: 633
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 858
+      y: 633
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0007
+    outer:
+      serializedVersion: 2
+      x: 812
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 812
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0022
+    outer:
+      serializedVersion: 2
+      x: 696
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 696
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0016
+    outer:
+      serializedVersion: 2
+      x: 580
+      y: 129
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 580
+      y: 129
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0024
+    outer:
+      serializedVersion: 2
+      x: 580
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 580
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0028
+    outer:
+      serializedVersion: 2
+      x: 812
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 812
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0011
+    outer:
+      serializedVersion: 2
+      x: 696
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 696
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: Direction Wheel Glow
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 621
+      width: 425
+      height: 403
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 621
+      width: 425
+      height: 403
+    rotated: 0
+    paddingLeft: 0.009411764
+    paddingRight: 0.011764706
+    paddingTop: 0.009925558
+    paddingBottom: 0.009925558
+  - name: SweatIndicator0019
+    outer:
+      serializedVersion: 2
+      x: 580
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 580
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0015
+    outer:
+      serializedVersion: 2
+      x: 464
+      y: 129
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 464
+      y: 129
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0009
+    outer:
+      serializedVersion: 2
+      x: 464
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 464
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0023
+    outer:
+      serializedVersion: 2
+      x: 464
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 464
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0012
+    outer:
+      serializedVersion: 2
+      x: 812
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 812
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0017
+    outer:
+      serializedVersion: 2
+      x: 696
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 696
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0006
+    outer:
+      serializedVersion: 2
+      x: 580
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 580
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0004
+    outer:
+      serializedVersion: 2
+      x: 464
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 464
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0031
+    outer:
+      serializedVersion: 2
+      x: 348
+      y: 129
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 348
+      y: 129
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0008
+    outer:
+      serializedVersion: 2
+      x: 348
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 348
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0005
+    outer:
+      serializedVersion: 2
+      x: 348
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 348
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0027
+    outer:
+      serializedVersion: 2
+      x: 348
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 348
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0002
+    outer:
+      serializedVersion: 2
+      x: 232
+      y: 129
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 232
+      y: 129
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0000
+    outer:
+      serializedVersion: 2
+      x: 232
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 232
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0013
+    outer:
+      serializedVersion: 2
+      x: 232
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 232
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0010
+    outer:
+      serializedVersion: 2
+      x: 232
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 232
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0003
+    outer:
+      serializedVersion: 2
+      x: 116
+      y: 129
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 116
+      y: 129
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0029
+    outer:
+      serializedVersion: 2
+      x: 116
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 116
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0026
+    outer:
+      serializedVersion: 2
+      x: 116
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 116
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0018
+    outer:
+      serializedVersion: 2
+      x: 116
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 116
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0001
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 129
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 129
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0014
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 252
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 252
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0020
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 375
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 375
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: SweatIndicator0025
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 498
+      width: 100
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 498
+      width: 100
+      height: 107
+    rotated: 0
+    paddingLeft: 0.04
+    paddingRight: 0.04
+    paddingTop: 0.037383176
+    paddingBottom: 0.037383176
+  - name: Attack Button Glow
+    outer:
+      serializedVersion: 2
+      x: 441
+      y: 739
+      width: 285
+      height: 285
+    inner:
+      serializedVersion: 2
+      x: 441
+      y: 739
+      width: 285
+      height: 285
+    rotated: 0
+    paddingLeft: 0.014035088
+    paddingRight: 0.014035088
+    paddingTop: 0.01754386
+    paddingBottom: 0.01754386
+  - name: Jump Button Glow
+    outer:
+      serializedVersion: 2
+      x: 742
+      y: 756
+      width: 257
+      height: 268
+    inner:
+      serializedVersion: 2
+      x: 742
+      y: 756
+      width: 257
+      height: 268
+    rotated: 0
+    paddingLeft: 0.019455252
+    paddingRight: 0.019455252
+    paddingTop: 0.018656716
+    paddingBottom: 0.02238806
+  mCoordinates: 0
+  mPixelSize: 1
+  mReplacement: {fileID: 0}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

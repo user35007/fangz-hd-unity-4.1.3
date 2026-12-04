@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Main menu atlas background 2 UHD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f7db9a480b403690a4a83220213122, type: 3}
+  m_Name:
+  material: {fileID: 2100000, guid: d8dac7468c072e44e83b32596c21fe0e, type: 2}
+  sprites:
+  - name: Trees
+    outer:
+      serializedVersion: 2
+      x: 712
+      y: 544
+      width: 968
+      height: 395
+    inner:
+      serializedVersion: 2
+      x: 712
+      y: 544
+      width: 968
+      height: 395
+    rotated: 0
+    paddingLeft: 0.0010330578
+    paddingRight: 0.0010330578
+    paddingTop: 0.0025316456
+    paddingBottom: 0.0025316456
+  - name: Lightning02
+    outer:
+      serializedVersion: 2
+      x: 1352
+      y: 966
+      width: 495
+      height: 1082
+    inner:
+      serializedVersion: 2
+      x: 1352
+      y: 966
+      width: 495
+      height: 1082
+    rotated: 0
+    paddingLeft: 0.002020202
+    paddingRight: 0.002020202
+    paddingTop: 0.0018484289
+    paddingBottom: 0
+  - name: Lightning01
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 890
+      width: 708
+      height: 1158
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 890
+      width: 708
+      height: 1158
+    rotated: 0
+    paddingLeft: 0.0014124294
+    paddingRight: 0.0014124294
+    paddingTop: 0.00086355786
+    paddingBottom: 0.00086355786
+  - name: Lightning00
+    outer:
+      serializedVersion: 2
+      x: 712
+      y: 943
+      width: 636
+      height: 1105
+    inner:
+      serializedVersion: 2
+      x: 712
+      y: 943
+      width: 636
+      height: 1105
+    rotated: 0
+    paddingLeft: 0.001572327
+    paddingRight: 0.001572327
+    paddingTop: 0.0009049774
+    paddingBottom: 0.0009049774
+  mCoordinates: 0
+  mPixelSize: 0.5
+  mReplacement: {fileID: 0}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

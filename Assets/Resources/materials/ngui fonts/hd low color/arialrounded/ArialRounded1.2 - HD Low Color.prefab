@@ -1,0 +1,182 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: ArialRounded1.2 - HD Low Color
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68422e122212f3eb86c19ce6ed442e, type: 3}
+  m_Name:
+  mMat: {fileID: 2100000, guid: 975c9c4204f223843ae8d28d24a24f6e, type: 2}
+  mUVRect:
+    serializedVersion: 2
+    x: 0.16503906
+    y: 0.7402344
+    width: 0.1875
+    height: 0.125
+  mFont:
+    mGlyphs: []
+    mSize: 42
+    mBase: 34
+    mWidth: 192
+    mHeight: 128
+    mSpriteName: ArialRounded1.2-hd low color
+    mSaved:
+    - index: 47
+      x: 127
+      y: 9
+      width: 15
+      height: 31
+      offsetX: 0
+      offsetY: 4
+      advance: 10
+      channel: 0
+      kerning:
+    - index: 48
+      x: 70
+      y: 44
+      width: 27
+      height: 36
+      offsetX: 2
+      offsetY: -1
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 49
+      x: 101
+      y: 9
+      width: 22
+      height: 31
+      offsetX: 2
+      offsetY: 4
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 50
+      x: 38
+      y: 83
+      width: 28
+      height: 33
+      offsetX: 2
+      offsetY: 0
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 51
+      x: 70
+      y: 9
+      width: 27
+      height: 31
+      offsetX: 2
+      offsetY: 4
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 52
+      x: 8
+      y: 9
+      width: 26
+      height: 31
+      offsetX: 4
+      offsetY: 4
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 53
+      x: 38
+      y: 44
+      width: 28
+      height: 35
+      offsetX: 2
+      offsetY: 0
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 54
+      x: 38
+      y: 9
+      width: 28
+      height: 31
+      offsetX: 2
+      offsetY: 4
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 55
+      x: 70
+      y: 84
+      width: 27
+      height: 32
+      offsetX: 3
+      offsetY: 0
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 56
+      x: 8
+      y: 84
+      width: 24
+      height: 32
+      offsetX: 6
+      offsetY: -1
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 57
+      x: 8
+      y: 44
+      width: 24
+      height: 36
+      offsetX: 5
+      offsetY: -1
+      advance: 21
+      channel: 0
+      kerning:
+    mSymbols: []
+  mSpacingX: 0
+  mSpacingY: 0
+  mAtlas: {fileID: 11409266, guid: 0903857688b19b44caff3bc700723c10, type: 2}
+  mReplacement: {fileID: 0}
+  mPixelSize: 1
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

@@ -1,0 +1,1022 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: DG Font HD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a68422e122212f3eb86c19ce6ed442e, type: 3}
+  m_Name:
+  mMat: {fileID: 2100000, guid: 0ffe6438442483041b722788cd7d7e20, type: 2}
+  mUVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  mFont:
+    mGlyphs: []
+    mSize: 29
+    mBase: 16
+    mWidth: 320
+    mHeight: 320
+    mSpriteName: DGoods-hd
+    mSaved:
+    - index: 32
+      x: 15
+      y: 102
+      width: 0
+      height: 0
+      offsetX: 0
+      offsetY: 51
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 33
+      x: 1
+      y: 56
+      width: 14
+      height: 45
+      offsetX: 1
+      offsetY: 7
+      advance: 14
+      channel: 0
+      kerning:
+    - index: 34
+      x: 175
+      y: 291
+      width: 18
+      height: 14
+      offsetX: 1
+      offsetY: 7
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 35
+      x: 218
+      y: 220
+      width: 26
+      height: 28
+      offsetX: 1
+      offsetY: 6
+      advance: 27
+      channel: 0
+      kerning:
+    - index: 36
+      x: 167
+      y: 1
+      width: 21
+      height: 49
+      offsetX: 1
+      offsetY: -1
+      advance: 22
+      channel: 0
+      kerning:
+    - index: 37
+      x: 5
+      y: 57
+      width: 21
+      height: 21
+      offsetX: 2
+      offsetY: 3
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 38
+      x: 175
+      y: 141
+      width: 28
+      height: 42
+      offsetX: 1
+      offsetY: 9
+      advance: 28
+      channel: 0
+      kerning:
+    - index: 39
+      x: 17
+      y: 53
+      width: 9
+      height: 14
+      offsetX: 1
+      offsetY: 7
+      advance: 9
+      channel: 0
+      kerning:
+    - index: 40
+      x: 146
+      y: 1
+      width: 20
+      height: 49
+      offsetX: 1
+      offsetY: 3
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 41
+      x: 126
+      y: 1
+      width: 19
+      height: 49
+      offsetX: -1
+      offsetY: 3
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 42
+      x: 195
+      y: 255
+      width: 17
+      height: 17
+      offsetX: 1
+      offsetY: 8
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 43
+      x: 9
+      y: 60
+      width: 14
+      height: 14
+      offsetX: 2
+      offsetY: 6
+      advance: 16
+      channel: 0
+      kerning:
+    - index: 44
+      x: 1
+      y: 294
+      width: 11
+      height: 14
+      offsetX: 0
+      offsetY: 40
+      advance: 10
+      channel: 0
+      kerning:
+    - index: 45
+      x: 204
+      y: 141
+      width: 39
+      height: 9
+      offsetX: 1
+      offsetY: 24
+      advance: 39
+      channel: 0
+      kerning:
+    - index: 46
+      x: 17
+      y: 68
+      width: 11
+      height: 11
+      offsetX: 1
+      offsetY: 40
+      advance: 10
+      channel: 0
+      kerning:
+    - index: 47
+      x: 17
+      y: 1
+      width: 16
+      height: 51
+      offsetX: -1
+      offsetY: 1
+      advance: 12
+      channel: 0
+      kerning:
+    - index: 48
+      x: 148
+      y: 268
+      width: 24
+      height: 41
+      offsetX: 1
+      offsetY: 9
+      advance: 24
+      channel: 0
+      kerning:
+    - index: 49
+      x: 98
+      y: 184
+      width: 19
+      height: 42
+      offsetX: 0
+      offsetY: 8
+      advance: 19
+      channel: 0
+      kerning:
+    - index: 50
+      x: 206
+      y: 97
+      width: 26
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 27
+      channel: 0
+      kerning:
+    - index: 51
+      x: 122
+      y: 227
+      width: 24
+      height: 42
+      offsetX: 1
+      offsetY: 8
+      advance: 24
+      channel: 0
+      kerning:
+    - index: 52
+      x: 204
+      y: 52
+      width: 29
+      height: 44
+      offsetX: 1
+      offsetY: 7
+      advance: 27
+      channel: 0
+      kerning:
+    - index: 53
+      x: 122
+      y: 184
+      width: 25
+      height: 42
+      offsetX: 1
+      offsetY: 8
+      advance: 27
+      channel: 0
+      kerning:
+    - index: 54
+      x: 148
+      y: 226
+      width: 26
+      height: 41
+      offsetX: 1
+      offsetY: 10
+      advance: 27
+      channel: 0
+      kerning:
+    - index: 55
+      x: 148
+      y: 141
+      width: 26
+      height: 42
+      offsetX: 1
+      offsetY: 8
+      advance: 25
+      channel: 0
+      kerning:
+    - index: 56
+      x: 122
+      y: 141
+      width: 25
+      height: 42
+      offsetX: 1
+      offsetY: 9
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 57
+      x: 148
+      y: 184
+      width: 26
+      height: 41
+      offsetX: 1
+      offsetY: 10
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 58
+      x: 1
+      y: 264
+      width: 12
+      height: 29
+      offsetX: 2
+      offsetY: 22
+      advance: 14
+      channel: 0
+      kerning:
+    - index: 59
+      x: 1
+      y: 231
+      width: 11
+      height: 32
+      offsetX: 3
+      offsetY: 22
+      advance: 15
+      channel: 0
+      kerning:
+    - index: 60
+      x: 9
+      y: 58
+      width: 14
+      height: 15
+      offsetX: 2
+      offsetY: 5
+      advance: 16
+      channel: 0
+      kerning:
+    - index: 61
+      x: 9
+      y: 60
+      width: 14
+      height: 10
+      offsetX: 2
+      offsetY: 8
+      advance: 16
+      channel: 0
+      kerning:
+    - index: 62
+      x: 9
+      y: 56
+      width: 14
+      height: 15
+      offsetX: 2
+      offsetY: 5
+      advance: 16
+      channel: 0
+      kerning:
+    - index: 63
+      x: 285
+      y: 97
+      width: 25
+      height: 42
+      offsetX: 1
+      offsetY: 8
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 64
+      x: 204
+      y: 151
+      width: 31
+      height: 30
+      offsetX: 1
+      offsetY: 15
+      advance: 32
+      channel: 0
+      kerning:
+    - index: 65
+      x: 175
+      y: 97
+      width: 30
+      height: 43
+      offsetX: 2
+      offsetY: 8
+      advance: 31
+      channel: 0
+      kerning:
+    - index: 66
+      x: 148
+      y: 97
+      width: 26
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 67
+      x: 177
+      y: 52
+      width: 26
+      height: 44
+      offsetX: 1
+      offsetY: 7
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 68
+      x: 122
+      y: 97
+      width: 25
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 69
+      x: 98
+      y: 97
+      width: 23
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 24
+      channel: 0
+      kerning:
+    - index: 70
+      x: 154
+      y: 52
+      width: 22
+      height: 44
+      offsetX: 1
+      offsetY: 7
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 71
+      x: 126
+      y: 52
+      width: 27
+      height: 44
+      offsetX: 2
+      offsetY: 7
+      advance: 28
+      channel: 0
+      kerning:
+    - index: 72
+      x: 98
+      y: 52
+      width: 27
+      height: 44
+      offsetX: 2
+      offsetY: 7
+      advance: 28
+      channel: 0
+      kerning:
+    - index: 73
+      x: 1
+      y: 102
+      width: 13
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 14
+      channel: 0
+      kerning:
+    - index: 74
+      x: 70
+      y: 273
+      width: 25
+      height: 43
+      offsetX: 1
+      offsetY: 8
+      advance: 25
+      channel: 0
+      kerning:
+    - index: 75
+      x: 236
+      y: 1
+      width: 28
+      height: 47
+      offsetX: 2
+      offsetY: 6
+      advance: 29
+      channel: 0
+      kerning:
+    - index: 76
+      x: 70
+      y: 229
+      width: 25
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 25
+      channel: 0
+      kerning:
+    - index: 77
+      x: 34
+      y: 52
+      width: 35
+      height: 46
+      offsetX: 1
+      offsetY: 5
+      advance: 35
+      channel: 0
+      kerning:
+    - index: 78
+      x: 34
+      y: 145
+      width: 29
+      height: 45
+      offsetX: 1
+      offsetY: 7
+      advance: 30
+      channel: 0
+      kerning:
+    - index: 79
+      x: 70
+      y: 52
+      width: 27
+      height: 44
+      offsetX: 1
+      offsetY: 7
+      advance: 28
+      channel: 0
+      kerning:
+    - index: 80
+      x: 259
+      y: 97
+      width: 25
+      height: 42
+      offsetX: 1
+      offsetY: 7
+      advance: 25
+      channel: 0
+      kerning:
+    - index: 81
+      x: 99
+      y: 1
+      width: 26
+      height: 49
+      offsetX: 1
+      offsetY: 7
+      advance: 27
+      channel: 0
+      kerning:
+    - index: 82
+      x: 70
+      y: 185
+      width: 27
+      height: 43
+      offsetX: 1
+      offsetY: 8
+      advance: 28
+      channel: 0
+      kerning:
+    - index: 83
+      x: 70
+      y: 141
+      width: 25
+      height: 43
+      offsetX: 1
+      offsetY: 8
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 84
+      x: 233
+      y: 97
+      width: 25
+      height: 42
+      offsetX: 1
+      offsetY: 7
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 85
+      x: 34
+      y: 236
+      width: 26
+      height: 44
+      offsetX: 1
+      offsetY: 6
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 86
+      x: 70
+      y: 97
+      width: 27
+      height: 43
+      offsetX: 1
+      offsetY: 7
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 87
+      x: 34
+      y: 191
+      width: 33
+      height: 44
+      offsetX: 1
+      offsetY: 7
+      advance: 34
+      channel: 0
+      kerning:
+    - index: 88
+      x: 34
+      y: 99
+      width: 31
+      height: 45
+      offsetX: 1
+      offsetY: 6
+      advance: 30
+      channel: 0
+      kerning:
+    - index: 89
+      x: 282
+      y: 52
+      width: 27
+      height: 43
+      offsetX: 0
+      offsetY: 8
+      advance: 26
+      channel: 0
+      kerning:
+    - index: 90
+      x: 122
+      y: 270
+      width: 24
+      height: 41
+      offsetX: 1
+      offsetY: 9
+      advance: 25
+      channel: 0
+      kerning:
+    - index: 91
+      x: 78
+      y: 1
+      width: 20
+      height: 49
+      offsetX: 1
+      offsetY: 3
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 92
+      x: 12
+      y: 52
+      width: 7
+      height: 21
+      offsetX: 2
+      offsetY: 2
+      advance: 8
+      channel: 0
+      kerning:
+    - index: 93
+      x: 58
+      y: 1
+      width: 19
+      height: 49
+      offsetX: -1
+      offsetY: 3
+      advance: 18
+      channel: 0
+      kerning:
+    - index: 94
+      x: 9
+      y: 56
+      width: 13
+      height: 12
+      offsetX: 2
+      offsetY: 3
+      advance: 13
+      channel: 0
+      kerning:
+    - index: 95
+      x: 7
+      y: 59
+      width: 17
+      height: 4
+      offsetX: -1
+      offsetY: 24
+      advance: 15
+      channel: 0
+      kerning:
+    - index: 96
+      x: 12
+      y: 57
+      width: 7
+      height: 6
+      offsetX: 4
+      offsetY: 2
+      advance: 9
+      channel: 0
+      kerning:
+    - index: 97
+      x: 195
+      y: 220
+      width: 22
+      height: 34
+      offsetX: 1
+      offsetY: 17
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 98
+      x: 98
+      y: 269
+      width: 21
+      height: 41
+      offsetX: 1
+      offsetY: 10
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 99
+      x: 175
+      y: 220
+      width: 19
+      height: 35
+      offsetX: 1
+      offsetY: 16
+      advance: 19
+      channel: 0
+      kerning:
+    - index: 100
+      x: 98
+      y: 141
+      width: 22
+      height: 42
+      offsetX: 1
+      offsetY: 8
+      advance: 22
+      channel: 0
+      kerning:
+    - index: 101
+      x: 297
+      y: 184
+      width: 19
+      height: 34
+      offsetX: 1
+      offsetY: 16
+      advance: 19
+      channel: 0
+      kerning:
+    - index: 102
+      x: 260
+      y: 52
+      width: 21
+      height: 43
+      offsetX: 1
+      offsetY: 8
+      advance: 21
+      channel: 0
+      kerning:
+    - index: 103
+      x: 213
+      y: 1
+      width: 22
+      height: 48
+      offsetX: 1
+      offsetY: 17
+      advance: 22
+      channel: 0
+      kerning:
+    - index: 104
+      x: 290
+      y: 1
+      width: 21
+      height: 44
+      offsetX: 1
+      offsetY: 7
+      advance: 22
+      channel: 0
+      kerning:
+    - index: 105
+      x: 1
+      y: 189
+      width: 11
+      height: 41
+      offsetX: 3
+      offsetY: 8
+      advance: 14
+      channel: 0
+      kerning:
+    - index: 106
+      x: 1
+      y: 1
+      width: 15
+      height: 54
+      offsetX: -1
+      offsetY: 9
+      advance: 14
+      channel: 0
+      kerning:
+    - index: 107
+      x: 234
+      y: 52
+      width: 25
+      height: 43
+      offsetX: 1
+      offsetY: 8
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 108
+      x: 1
+      y: 146
+      width: 12
+      height: 42
+      offsetX: 1
+      offsetY: 8
+      advance: 12
+      channel: 0
+      kerning:
+    - index: 109
+      x: 195
+      y: 184
+      width: 33
+      height: 35
+      offsetX: 1
+      offsetY: 17
+      advance: 34
+      channel: 0
+      kerning:
+    - index: 110
+      x: 265
+      y: 141
+      width: 23
+      height: 36
+      offsetX: 1
+      offsetY: 16
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 111
+      x: 274
+      y: 184
+      width: 22
+      height: 34
+      offsetX: 1
+      offsetY: 17
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 112
+      x: 189
+      y: 1
+      width: 23
+      height: 48
+      offsetX: 1
+      offsetY: 17
+      advance: 23
+      channel: 0
+      kerning:
+    - index: 113
+      x: 34
+      y: 1
+      width: 23
+      height: 50
+      offsetX: 2
+      offsetY: 15
+      advance: 25
+      channel: 0
+      kerning:
+    - index: 114
+      x: 254
+      y: 184
+      width: 19
+      height: 34
+      offsetX: 1
+      offsetY: 17
+      advance: 20
+      channel: 0
+      kerning:
+    - index: 115
+      x: 175
+      y: 256
+      width: 18
+      height: 34
+      offsetX: 1
+      offsetY: 17
+      advance: 19
+      channel: 0
+      kerning:
+    - index: 116
+      x: 98
+      y: 227
+      width: 17
+      height: 41
+      offsetX: 0
+      offsetY: 10
+      advance: 16
+      channel: 0
+      kerning:
+    - index: 117
+      x: 175
+      y: 184
+      width: 19
+      height: 35
+      offsetX: 1
+      offsetY: 16
+      advance: 20
+      channel: 0
+      kerning:
+    - index: 118
+      x: 244
+      y: 141
+      width: 20
+      height: 36
+      offsetX: 1
+      offsetY: 15
+      advance: 20
+      channel: 0
+      kerning:
+    - index: 119
+      x: 34
+      y: 281
+      width: 31
+      height: 36
+      offsetX: 0
+      offsetY: 16
+      advance: 30
+      channel: 0
+      kerning:
+    - index: 120
+      x: 289
+      y: 141
+      width: 25
+      height: 35
+      offsetX: 0
+      offsetY: 16
+      advance: 24
+      channel: 0
+      kerning:
+    - index: 121
+      x: 265
+      y: 1
+      width: 24
+      height: 46
+      offsetX: 1
+      offsetY: 17
+      advance: 24
+      channel: 0
+      kerning:
+    - index: 122
+      x: 229
+      y: 184
+      width: 24
+      height: 34
+      offsetX: 1
+      offsetY: 17
+      advance: 24
+      channel: 0
+      kerning:
+    - index: 123
+      x: 10
+      y: 46
+      width: 12
+      height: 26
+      offsetX: 1
+      offsetY: 2
+      advance: 9
+      channel: 0
+      kerning:
+    - index: 124
+      x: 14
+      y: 45
+      width: 4
+      height: 26
+      offsetX: 2
+      offsetY: 2
+      advance: 7
+      channel: 0
+      kerning:
+    - index: 125
+      x: 10
+      y: 44
+      width: 12
+      height: 26
+      offsetX: -2
+      offsetY: 2
+      advance: 9
+      channel: 0
+      kerning:
+    - index: 126
+      x: 8
+      y: 52
+      width: 15
+      height: 7
+      offsetX: 2
+      offsetY: 9
+      advance: 16
+      channel: 0
+      kerning:
+    mSymbols: []
+  mSpacingX: 0
+  mSpacingY: 15
+  mAtlas: {fileID: 0}
+  mReplacement: {fileID: 0}
+  mPixelSize: 1
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

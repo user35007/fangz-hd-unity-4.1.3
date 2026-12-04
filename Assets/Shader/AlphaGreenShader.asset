@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: AlphaGreenShader
+  m_Script: "Shader \"==/Alpha Green\" {\nProperties {\n _MainTex (\"Base (RGB)\", 2D) = \"white\" {}\n _Mask (\"Mask\", 2D) = \"white\" {}\n}\nSubShader { \n Tags { \"QUEUE\"=\"Transparent\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"RenderType\"=\"Transparent\" }\n  ZTest Always\n  ZWrite Off\n  Cull Off\n  Blend SrcAlpha OneMinusSrcAlpha\nProgram \"vp\" {\nSubProgram \"gles \" {\n\"!!GLES\n#define SHADER_API_GLES 1\n#define tex2D texture2D\n\n\n#ifdef VERTEX\n#define gl_ModelViewProjectionMatrix glstate_matrix_mvp\nuniform mat4 glstate_matrix_mvp;\n\nvarying highp vec2 xlv_TEXCOORD0;\nuniform highp vec4 _MainTex_ST;\n\nattribute vec4 _glesMultiTexCoord0;\nattribute vec4 _glesVertex;\nvoid main ()\n{\n  gl_Position = (gl_ModelViewProjectionMatrix * _glesVertex);\n  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n}\n\n\n\n#endif\n#ifdef FRAGMENT\n\nvarying highp vec2 xlv_TEXCOORD0;\nuniform sampler2D _Mask;\nuniform sampler2D _MainTex;\nvoid main ()\n{\n  mediump vec4 tmpvar_1;\n  highp vec4 Mask_2;\n  highp vec4 MainTex_3;\n  lowp vec4 tmpvar_4;\n  tmpvar_4 = texture2D (_MainTex, xlv_TEXCOORD0);\n  MainTex_3 = tmpvar_4;\n  lowp vec4 tmpvar_5;\n  tmpvar_5 = texture2D (_Mask, xlv_TEXCOORD0);\n  Mask_2 = tmpvar_5;\n  highp vec4 tmpvar_6;\n  tmpvar_6.x = MainTex_3.x;\n  tmpvar_6.y = MainTex_3.y;\n  tmpvar_6.z = MainTex_3.z;\n  tmpvar_6.w = Mask_2.y;\n  tmpvar_1 = tmpvar_6;\n  gl_FragData[0] = tmpvar_1;\n}\n\n\n\n#endif\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\n\"!!GLES\"\n}\n}\n }\n}\nFallback \"Diffuse\"\n}"
+  m_PathName:
+  m_Dependencies:
+  - {fileID: 7, guid: 0000000000000000e000000000000000, type: 0}
+  m_ShaderIsBaked: 1
+  errors: []

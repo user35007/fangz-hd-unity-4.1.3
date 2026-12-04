@@ -1,0 +1,259 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Level468Props01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f28a10f064b0573af11a2e931d98da, type: 3}
+  m_Name:
+  version: 3
+  materialIdsValid: 1
+  needMaterialInstance: 0
+  spriteDefinitions:
+  - name: right door
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.8, y: 1.395, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.805, y: 1.4, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.4, y: -0.6975, z: 0}
+    - {x: 0.4, y: -0.6975, z: 0}
+    - {x: -0.4, y: 0.6975, z: 0}
+    - {x: 0.4, y: 0.6975, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0004885254, y: 0.9064944}
+    - {x: 0.0004885254, y: 0.9846189}
+    - {x: 0.13671851, y: 0.9064944}
+    - {x: 0.13671851, y: 0.9846189}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 2df0b6a56c77bb24c9a1a63a27599ee2, type: 2}
+    materialId: 0
+    sourceTextureGUID: e9ca17117ad0c4d528adf2e3ec37631a
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: wagon inside
+    boundsData:
+    - {x: 0.0012500286, y: -2.9802322E-08, z: 0}
+    - {x: 4.2675, y: 1.9949999, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0012500286, y: 0, z: 0}
+    - {x: 4.2725, y: 2, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -2.1325, y: -0.9975, z: 0}
+    - {x: 2.135, y: -0.9975, z: 0}
+    - {x: -2.1325, y: 0.99749994, z: 0}
+    - {x: 2.135, y: 0.99749994, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0004885254, y: 0.7106936}
+    - {x: 0.4172361, y: 0.7106936}
+    - {x: 0.0004885254, y: 0.90551734}
+    - {x: 0.4172361, y: 0.90551734}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 2df0b6a56c77bb24c9a1a63a27599ee2, type: 2}
+    materialId: 0
+    sourceTextureGUID: 0b098394ee18d4121ad69ef96959cdd5
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: wagon outside
+    boundsData:
+    - {x: 0.0012501478, y: -0.0012498498, z: 0}
+    - {x: 6.7574997, y: 2.1425, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0012500286, y: -0.0012499094, z: 0}
+    - {x: 6.7625, y: 2.1475, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -3.3774998, y: -1.0724999, z: 0}
+    - {x: 3.38, y: -1.0724999, z: 0}
+    - {x: -3.3774998, y: 1.0700002, z: 0}
+    - {x: 3.38, y: 1.0700002, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0004885254, y: 0.5004885}
+    - {x: 0.66040015, y: 0.5004885}
+    - {x: 0.0004885254, y: 0.70971656}
+    - {x: 0.66040015, y: 0.70971656}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 2df0b6a56c77bb24c9a1a63a27599ee2, type: 2}
+    materialId: 0
+    sourceTextureGUID: 87361ab69c45040238f5946df3c1726c
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: left door
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.755, y: 1.395, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.76, y: 1.4, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.3775, y: -0.6975, z: 0}
+    - {x: 0.3775, y: -0.6975, z: 0}
+    - {x: -0.3775, y: 0.6975, z: 0}
+    - {x: 0.3775, y: 0.6975, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.13769555, y: 0.9064944}
+    - {x: 0.13769555, y: 0.9802244}
+    - {x: 0.27392554, y: 0.9064944}
+    - {x: 0.27392554, y: 0.9802244}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 2df0b6a56c77bb24c9a1a63a27599ee2, type: 2}
+    materialId: 0
+    sourceTextureGUID: 87ca53cc7a0704293a5020e4f5231579
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: glue
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 3.0149999, y: 5.1, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 3.0149999, y: 5.1, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -1.5074999, y: -2.55, z: 0}
+    - {x: 1.5074999, y: -2.55, z: 0}
+    - {x: -1.5074999, y: 2.55, z: 0}
+    - {x: 1.5074999, y: 2.55, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009768066, y: 0.0009768066}
+    - {x: 0.29540992, y: 0.0009768066}
+    - {x: 0.0009768066, y: 0.4990232}
+    - {x: 0.29540992, y: 0.4990232}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 2df0b6a56c77bb24c9a1a63a27599ee2, type: 2}
+    materialId: 0
+    sourceTextureGUID: 0645d04a8cec04a189c70f7f2bda9742
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  premultipliedAlpha: 0
+  material: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: 2df0b6a56c77bb24c9a1a63a27599ee2, type: 2}
+  - {fileID: 0}
+  textures:
+  - {fileID: 0}
+  allowMultipleAtlases: 0
+  spriteCollectionGUID: 20b06223660d64faa8a60d9bf54fc376
+  spriteCollectionName: Level468Props01
+  assetName:
+  invOrthoSize: 0.625
+  halfTargetHeight: 640
+  buildKey: 258973370
+  dataGuid: ecedeac50e3124928aacd587260410c7
+  managedSpriteCollection: 0
+  hasPlatformData: 0
+  spriteCollectionPlatforms: []
+  spriteCollectionPlatformGUIDs: []
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

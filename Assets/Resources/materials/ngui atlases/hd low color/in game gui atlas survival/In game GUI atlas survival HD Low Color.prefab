@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: In game GUI atlas survival HD Low Color
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f7db9a480b403690a4a83220213122, type: 3}
+  m_Name:
+  material: {fileID: 2100000, guid: d550f5c832d24e145bf7e8348b9fc6d5, type: 2}
+  sprites:
+  - name: kills
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 283
+      width: 161
+      height: 107
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 283
+      width: 161
+      height: 107
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0.009345794
+    paddingBottom: 0
+  - name: gold
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 392
+      width: 162
+      height: 120
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 392
+      width: 162
+      height: 120
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: table
+    outer:
+      serializedVersion: 2
+      x: 164
+      y: 431
+      width: 83
+      height: 81
+    inner:
+      serializedVersion: 2
+      x: 201
+      y: 465
+      width: 7
+      height: 8
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0.012345679
+  - name: clock
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 175
+      width: 100
+      height: 106
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 175
+      width: 100
+      height: 106
+    rotated: 0
+    paddingLeft: 0.01
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: goldcoin
+    outer:
+      serializedVersion: 2
+      x: 163
+      y: 334
+      width: 56
+      height: 56
+    inner:
+      serializedVersion: 2
+      x: 163
+      y: 334
+      width: 56
+      height: 56
+    rotated: 0
+    paddingLeft: 0.017857144
+    paddingRight: 0
+    paddingTop: 0.017857144
+    paddingBottom: 0
+  mCoordinates: 0
+  mPixelSize: 1
+  mReplacement: {fileID: 0}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Unlit - Premultiplied Colored (SoftClip)
+  m_Script: "Shader \"Unlit/Premultiplied Colored (SoftClip)\" {\nProperties {\n _MainTex (\"Base (RGB), Alpha (A)\", 2D) = \"white\" {}\n}\nSubShader { \n LOD 200\n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"True\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"True\" \"RenderType\"=\"Transparent\" }\n  ZWrite Off\n  Cull Off\n  Fog { Mode Off }\n  Blend One OneMinusSrcAlpha\n  ColorMask RGB\n  Offset -1, -1\nProgram \"vp\" {\nSubProgram \"gles \" {\n\"!!GLES\n#define SHADER_API_GLES 1\n#define tex2D texture2D\n\n\n#ifdef VERTEX\n#define gl_ModelViewProjectionMatrix glstate_matrix_mvp\nuniform mat4 glstate_matrix_mvp;\n\nvarying highp vec2 xlv_TEXCOORD1;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying mediump vec4 xlv_COLOR;\nuniform highp vec4 _MainTex_ST;\n\nattribute vec4 _glesMultiTexCoord0;\nattribute vec4 _glesColor;\nattribute vec4 _glesVertex;\nvoid main ()\n{\n  gl_Position = (gl_ModelViewProjectionMatrix * _glesVertex);\n  xlv_COLOR = _glesColor;\n  xlv_TEXCOORD0 = _glesMultiTexCoord0.xy;\n  xlv_TEXCOORD1 = ((_glesVertex.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n}\n\n\n\n#endif\n#ifdef FRAGMENT\n\nvarying highp vec2 xlv_TEXCOORD1;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying mediump vec4 xlv_COLOR;\nuniform highp vec2 _ClipSharpness;\nuniform sampler2D _MainTex;\nvoid main ()\n{\n  mediump vec4 col_1;\n  highp vec2 tmpvar_2;\n  tmpvar_2 = ((vec2(1.0, 1.0) - abs(xlv_TEXCOORD1)) * _ClipSharpness);\n  lowp vec4 tmpvar_3;\n  tmpvar_3 = texture2D (_MainTex, xlv_TEXCOORD0);\n  mediump vec4 tmpvar_4;\n  tmpvar_4 = (tmpvar_3 * xlv_COLOR);\n  col_1.xyz = tmpvar_4.xyz;\n  highp float tmpvar_5;\n  tmpvar_5 = (tmpvar_4.w * clamp (min (tmpvar_2.x, tmpvar_2.y), 0.0, 1.0));\n  col_1.w = tmpvar_5;\n  gl_FragData[0] = col_1;\n}\n\n\n\n#endif\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\n\"!!GLES\"\n}\n}\n }\n}\nSubShader { \n LOD 100\n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"True\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"True\" \"RenderType\"=\"Transparent\" }\n  ZWrite Off\n  Cull Off\n  Fog { Mode Off }\n  Blend One OneMinusSrcAlpha\n  ColorMask RGB\n  ColorMaterial AmbientAndDiffuse\n  Offset -1, -1\n  SetTexture [_MainTex] { combine texture * primary }\n }\n}\n}"
+  m_PathName:
+  m_Dependencies: []
+  m_ShaderIsBaked: 1
+  errors: []

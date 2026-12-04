@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f28a10f064b0573af11a2e931d98da, type: 3}
+  m_Name:
+  version: 3
+  materialIdsValid: 1
+  needMaterialInstance: 0
+  spriteDefinitions:
+  - name: white
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.05, y: 0.05, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.05, y: 0.05, z: 0}
+    texelSize: {x: 0.003125, y: 0.003125}
+    positions:
+    - {x: -0.025, y: -0.025, z: 0}
+    - {x: 0.025, y: -0.025, z: 0}
+    - {x: -0.025, y: 0.025, z: 0}
+    - {x: 0.025, y: 0.025, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.06253125, y: 0.06253125}
+    - {x: 0.56246877, y: 0.06253125}
+    - {x: 0.06253125, y: 0.56246877}
+    - {x: 0.56246877, y: 0.56246877}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 636a3da67bacf854cb19bd3d28539155, type: 2}
+    materialId: 0
+    sourceTextureGUID: 34d58ea0e8cce4a82aaa2c05228c5dc5
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  premultipliedAlpha: 0
+  material: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: 636a3da67bacf854cb19bd3d28539155, type: 2}
+  textures:
+  - {fileID: 2800000, guid: 1b2264f0d4ee3514fa3d49f0d44ed9c8, type: 3}
+  allowMultipleAtlases: 0
+  spriteCollectionGUID: 4e372f2f3230c442d967b5a5ba277393
+  spriteCollectionName: Effects
+  assetName:
+  invOrthoSize: 1
+  halfTargetHeight: 320
+  buildKey: 1945949849
+  dataGuid: 20157f0ad744846e090eb53dddc9d23b
+  managedSpriteCollection: 0
+  hasPlatformData: 0
+  spriteCollectionPlatforms: []
+  spriteCollectionPlatformGUIDs: []
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

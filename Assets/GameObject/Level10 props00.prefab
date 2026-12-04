@@ -1,0 +1,406 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Level10 props00
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f28a10f064b0573af11a2e931d98da, type: 3}
+  m_Name:
+  version: 3
+  materialIdsValid: 1
+  needMaterialInstance: 0
+  spriteDefinitions:
+  - name: torture3
+    boundsData:
+    - {x: 0.0012499392, y: -0.0012499988, z: 0}
+    - {x: 1.7375, y: 0.9375, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.001249969, y: -0.0012499988, z: 0}
+    - {x: 1.7425, y: 0.9425, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.8675, y: -0.47, z: 0}
+    - {x: 0.8699999, y: -0.47, z: 0}
+    - {x: -0.8675, y: 0.4675, z: 0}
+    - {x: 0.8699999, y: 0.4675, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.34399438, y: 0.23388696}
+    - {x: 0.51367164, y: 0.23388696}
+    - {x: 0.34399438, y: 0.3254392}
+    - {x: 0.51367164, y: 0.3254392}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: 32d7218dad8684529a35db82ab174af8
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: flag00
+    boundsData:
+    - {x: 0, y: -0.001249969, z: 0}
+    - {x: 1.06, y: 2.9425, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: -0.0012500286, z: 0}
+    - {x: 1.0649999, y: 2.9475, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.53, y: -1.4725, z: 0}
+    - {x: 0.53, y: -1.4725, z: 0}
+    - {x: -0.53, y: 1.47, z: 0}
+    - {x: 0.53, y: 1.47, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.8957522, y: 0.21582055}
+    - {x: 0.99926734, y: 0.21582055}
+    - {x: 0.8957522, y: 0.5031736}
+    - {x: 0.99926734, y: 0.5031736}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: 42a625c1765d543d0a36fcb82d72d2b1
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: flag01
+    boundsData:
+    - {x: 0.0012500286, y: 0.001249969, z: 0}
+    - {x: 1.0575, y: 3.2424998, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0012500286, y: -0.0012500286, z: 0}
+    - {x: 1.0625, y: 3.2475, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.5275, y: -1.62, z: 0}
+    - {x: 0.53000003, y: -1.62, z: 0}
+    - {x: -0.5275, y: 1.6225, z: 0}
+    - {x: 0.53000003, y: 1.6225, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3964846, y: 0.12963891}
+    - {x: 0.3964846, y: 0.23290992}
+    - {x: 0.7131345, y: 0.12963891}
+    - {x: 0.7131345, y: 0.23290992}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: 9ad5492cdcb684da99e9d82d2979a45a
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: torture2
+    boundsData:
+    - {x: 0, y: -0.0012500286, z: 0}
+    - {x: 1.8499999, y: 1.7425, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: -0.0012500286, z: 0}
+    - {x: 1.8549999, y: 1.7475, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.92499995, y: -0.8725, z: 0}
+    - {x: 0.92499995, y: -0.8725, z: 0}
+    - {x: -0.92499995, y: 0.86999995, z: 0}
+    - {x: 0.92499995, y: 0.86999995, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.71411157, y: 0.21582055}
+    - {x: 0.89477515, y: 0.21582055}
+    - {x: 0.71411157, y: 0.3859861}
+    - {x: 0.89477515, y: 0.3859861}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: d04feecc0ef8940759c2303862d0023e
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: chains
+    boundsData:
+    - {x: 1.1920929E-07, y: -0.0012500286, z: 0}
+    - {x: 4.045, y: 1.8874999, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: -0.0012500286, z: 0}
+    - {x: 4.0499997, y: 1.8924999, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -2.0224998, y: -0.945, z: 0}
+    - {x: 2.0225, y: -0.945, z: 0}
+    - {x: -2.0224998, y: 0.94249994, z: 0}
+    - {x: 2.0225, y: 0.94249994, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0004885254, y: 0.0004885254}
+    - {x: 0.39550757, y: 0.0004885254}
+    - {x: 0.0004885254, y: 0.18481421}
+    - {x: 0.39550757, y: 0.18481421}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: d357aab511a494a1db751f2b0db7eb68
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: torture1
+    boundsData:
+    - {x: 0, y: -0.0012500286, z: 0}
+    - {x: 1.425, y: 1.4725, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: -0.0012500286, z: 0}
+    - {x: 1.43, y: 1.4775, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.7125, y: -0.7375, z: 0}
+    - {x: 0.7125, y: -0.7375, z: 0}
+    - {x: -0.7125, y: 0.73499995, z: 0}
+    - {x: 0.7125, y: 0.73499995, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.19921899, y: 0.18579125}
+    - {x: 0.19921899, y: 0.32495093}
+    - {x: 0.34301734, y: 0.18579125}
+    - {x: 0.34301734, y: 0.32495093}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: e2d9e1e93086048d6a07c35020c1fb0f
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: candle
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 1.47, y: 2.0249999, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 1.475, y: 2.03, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.735, y: -1.0124999, z: 0}
+    - {x: 0.735, y: -1.0124999, z: 0}
+    - {x: -0.735, y: 1.0124999, z: 0}
+    - {x: 0.735, y: 1.0124999, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0004885254, y: 0.18579125}
+    - {x: 0.0004885254, y: 0.32934546}
+    - {x: 0.19824195, y: 0.18579125}
+    - {x: 0.19824195, y: 0.32934546}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: 184483ad0dd4b415bae935243c085641
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: lamp
+    boundsData:
+    - {x: 0.0012500286, y: -0.0012500286, z: 0}
+    - {x: 1.3125, y: 4.1225, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0012500286, y: -0.0012500286, z: 0}
+    - {x: 1.3175, y: 4.1275, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.655, y: -2.0625, z: 0}
+    - {x: 0.6575, y: -2.0625, z: 0}
+    - {x: -0.655, y: 2.06, z: 0}
+    - {x: 0.6575, y: 2.06, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3964846, y: 0.0004885254}
+    - {x: 0.3964846, y: 0.12866187}
+    - {x: 0.799072, y: 0.0004885254}
+    - {x: 0.799072, y: 0.12866187}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: 66e8fcf277abd4875877f91a8301a258
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: throne
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 1.7199999, y: 2.195, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 1.7249999, y: 2.2, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.85999995, y: -1.0975, z: 0}
+    - {x: 0.85999995, y: -1.0975, z: 0}
+    - {x: -0.85999995, y: 1.0975, z: 0}
+    - {x: 0.85999995, y: 1.0975, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.80004907, y: 0.0004885254}
+    - {x: 0.96801734, y: 0.0004885254}
+    - {x: 0.80004907, y: 0.21484351}
+    - {x: 0.96801734, y: 0.21484351}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+    materialId: 0
+    sourceTextureGUID: 68a0ca4eb0ae64ba99e72297f2b8ae97
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  premultipliedAlpha: 0
+  material: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: 9ec98892e063c684b94976a8db4e0642, type: 2}
+  textures:
+  - {fileID: 0}
+  allowMultipleAtlases: 0
+  spriteCollectionGUID: bee000df8c1ef436cb87a14b2998130f
+  spriteCollectionName: Level10 props00
+  assetName:
+  invOrthoSize: 0.625
+  halfTargetHeight: 640
+  buildKey: 2009067019
+  dataGuid: 0456311e77a2048b8a71fd1ba67ccf18
+  managedSpriteCollection: 0
+  hasPlatformData: 0
+  spriteCollectionPlatforms: []
+  spriteCollectionPlatformGUIDs: []
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

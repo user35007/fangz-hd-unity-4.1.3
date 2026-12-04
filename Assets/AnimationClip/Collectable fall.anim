@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Collectable fall
+  m_AnimationType: 1
+  m_Compressed: 0
+  m_RotationCurves: []
+  m_CompressedRotationCurves: []
+  m_PositionCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0.30243587, z: 0.30243587}
+        inSlope: {x: 0, y: -1.8146152, z: -1.8146152}
+        outSlope: {x: 0, y: -1.8146152, z: -1.8146152}
+        tangentMode: 0
+      - time: 0.16666667
+        value: {x: 0, y: 0, z: 0}
+        inSlope: {x: 0, y: -1.8146152, z: -1.8146152}
+        outSlope: {x: 0, y: -1.8146152, z: -1.8146152}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path:
+  m_ScaleCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 0.16666667
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0.7500001, y: -0.74999994, z: 0}
+        outSlope: {x: 0.7500001, y: -0.74999994, z: 0}
+        tangentMode: 0
+      - time: 0.3
+        value: {x: 1.2, y: 0.8, z: 1}
+        inSlope: {x: -0.9642861, y: 0.96428627, z: 0}
+        outSlope: {x: -0.9642861, y: 0.96428627, z: 0}
+        tangentMode: 0
+      - time: 0.41666666
+        value: {x: 0.8, y: 1.2, z: 1}
+        inSlope: {x: 0.035713673, y: -0.03571403, z: 0}
+        outSlope: {x: 0.035713673, y: -0.03571403, z: 0}
+        tangentMode: 0
+      - time: 0.51666665
+        value: {x: 1.15, y: 0.85, z: 1}
+        inSlope: {x: 0.25000048, y: -0.25000083, z: 0}
+        outSlope: {x: 0.25000048, y: -0.25000083, z: 0}
+        tangentMode: 0
+      - time: 0.6166667
+        value: {x: 0.85, y: 1.15, z: 1}
+        inSlope: {x: 9.536743E-07, y: -9.536743E-07, z: 0}
+        outSlope: {x: 9.536743E-07, y: -9.536743E-07, z: 0}
+        tangentMode: 0
+      - time: 0.7
+        value: {x: 1.1, y: 0.9, z: 1}
+        inSlope: {x: 0.30000067, y: -0.30000067, z: 0}
+        outSlope: {x: 0.30000067, y: -0.30000067, z: 0}
+        tangentMode: 0
+      - time: 0.78333336
+        value: {x: 0.9, y: 1.1, z: 1}
+        inSlope: {x: -0.07499981, y: 0.07499933, z: 0}
+        outSlope: {x: -0.07499981, y: 0.07499933, z: 0}
+        tangentMode: 0
+      - time: 0.85
+        value: {x: 1.05, y: 0.95, z: 1}
+        inSlope: {x: 0.37500012, y: -0.3750006, z: 0}
+        outSlope: {x: 0.37500012, y: -0.3750006, z: 0}
+        tangentMode: 0
+      - time: 0.9166667
+        value: {x: 0.95, y: 1.05, z: 1}
+        inSlope: {x: -0.049999177, y: 0.049999774, z: 0}
+        outSlope: {x: -0.049999177, y: 0.049999774, z: 0}
+        tangentMode: 0
+      - time: 0.96666664
+        value: {x: 1.02, y: 0.98, z: 1}
+        inSlope: {x: 0.30000106, y: -0.30000046, z: 0}
+        outSlope: {x: 0.30000106, y: -0.30000046, z: 0}
+        tangentMode: 0
+      - time: 1.0166667
+        value: {x: 0.98, y: 1.02, z: 1}
+        inSlope: {x: -0.09999952, y: 0.09999952, z: 0}
+        outSlope: {x: -0.09999952, y: 0.09999952, z: 0}
+        tangentMode: 0
+      - time: 1.05
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0.6, y: -0.6, z: 0}
+        outSlope: {x: 0.6, y: -0.6, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path:
+  m_FloatCurves: []
+  m_SampleRate: 60
+  m_WrapMode: 0
+  m_Bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_MuscleClipInfo:
+    m_StartTime: 0
+    m_StopTime: 0
+    m_OrientationOffsetY: 0
+    m_Level: 0
+    m_CycleOffset: 0
+    m_LoopBlend: 0
+    m_LoopBlendOrientation: 0
+    m_LoopBlendPositionY: 0
+    m_LoopBlendPositionXZ: 0
+    m_KeepOriginalOrientation: 0
+    m_KeepOriginalPositionY: 0
+    m_KeepOriginalPositionXZ: 0
+    m_HeightFromFeet: 0
+    m_Mirror: 0
+  m_EditorCurves: []
+  m_EulerEditorCurves: []
+  m_Events: []

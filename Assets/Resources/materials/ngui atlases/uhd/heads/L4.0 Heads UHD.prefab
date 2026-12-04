@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: L4.0 Heads UHD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f7db9a480b403690a4a83220213122, type: 3}
+  m_Name:
+  material: {fileID: 2100000, guid: 284801282f830a1498bb8fcffe44d050, type: 2}
+  sprites:
+  - name: Lawyer
+    outer:
+      serializedVersion: 2
+      x: 220
+      y: 96
+      width: 169
+      height: 217
+    inner:
+      serializedVersion: 2
+      x: 220
+      y: 96
+      width: 169
+      height: 217
+    rotated: 0
+    paddingLeft: 0.00591716
+    paddingRight: 0.00591716
+    paddingTop: 0.004608295
+    paddingBottom: 0.004608295
+  - name: Frank Head
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 86
+      width: 216
+      height: 227
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 86
+      width: 216
+      height: 227
+    rotated: 0
+    paddingLeft: 0.0046296297
+    paddingRight: 0.0046296297
+    paddingTop: 0.004405286
+    paddingBottom: 0.004405286
+  - name: headFinance
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 317
+      width: 260
+      height: 195
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 317
+      width: 260
+      height: 195
+    rotated: 0
+    paddingLeft: 0.0038461538
+    paddingRight: 0.0038461538
+    paddingTop: 0.0051282053
+    paddingBottom: 0.0051282053
+  mCoordinates: 0
+  mPixelSize: 0.5
+  mReplacement: {fileID: 0}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

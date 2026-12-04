@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: data
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f28a10f064b0573af11a2e931d98da, type: 3}
+  m_Name:
+  version: 3
+  materialIdsValid: 1
+  needMaterialInstance: 0
+  spriteDefinitions:
+  - name: bazooka missile
+    boundsData:
+    - {x: 0.001562506, y: 0, z: 0}
+    - {x: 0.859375, y: 0.15, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.001562506, y: 0, z: 0}
+    - {x: 0.865625, y: 0.15625, z: 0}
+    texelSize: {x: 0.003125, y: 0.003125}
+    positions:
+    - {x: -0.428125, y: -0.075, z: 0}
+    - {x: 0.43125, y: -0.075, z: 0}
+    - {x: -0.428125, y: 0.075, z: 0}
+    - {x: 0.43125, y: 0.075, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.4921914, y: 0.003908203}
+    - {x: 0.4921914, y: 0.54101366}
+    - {x: 0.67968357, y: 0.003908203}
+    - {x: 0.67968357, y: 0.54101366}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: e9ad3d652fb06a24788d2583855b7fa0, type: 2}
+    materialId: 0
+    sourceTextureGUID: 5379a29f4aad44ea9a826309e46ae671
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: white
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.05, y: 0.05, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.05, y: 0.05, z: 0}
+    texelSize: {x: 0.003125, y: 0.003125}
+    positions:
+    - {x: -0.025, y: -0.025, z: 0}
+    - {x: 0.025, y: -0.025, z: 0}
+    - {x: -0.025, y: 0.025, z: 0}
+    - {x: 0.025, y: 0.025, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.69531643, y: 0.003908203}
+    - {x: 0.75780857, y: 0.003908203}
+    - {x: 0.69531643, y: 0.035154298}
+    - {x: 0.75780857, y: 0.035154298}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: e9ad3d652fb06a24788d2583855b7fa0, type: 2}
+    materialId: 0
+    sourceTextureGUID: 34d58ea0e8cce4a82aaa2c05228c5dc5
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: missile jet01
+    boundsData:
+    - {x: 0.0015625209, y: 0, z: 0}
+    - {x: 0.884375, y: 0.375, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.001562506, y: 0, z: 0}
+    - {x: 0.890625, y: 0.38125, z: 0}
+    texelSize: {x: 0.003125, y: 0.003125}
+    positions:
+    - {x: -0.44062498, y: -0.1875, z: 0}
+    - {x: 0.44375002, y: -0.1875, z: 0}
+    - {x: -0.44062498, y: 0.1875, z: 0}
+    - {x: 0.44375002, y: 0.1875, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.007816406, y: 0.003908203}
+    - {x: 0.007816406, y: 0.55663866}
+    - {x: 0.4765586, y: 0.003908203}
+    - {x: 0.4765586, y: 0.55663866}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: e9ad3d652fb06a24788d2583855b7fa0, type: 2}
+    materialId: 0
+    sourceTextureGUID: 64f36241fa9d44983a382f983d13ac8b
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: missile jet02
+    boundsData:
+    - {x: -0.0546875, y: 0, z: 0}
+    - {x: 0.765625, y: 0.33125, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.001562506, y: 0, z: 0}
+    - {x: 0.890625, y: 0.38125, z: 0}
+    texelSize: {x: 0.003125, y: 0.003125}
+    positions:
+    - {x: -0.4375, y: -0.165625, z: 0}
+    - {x: 0.328125, y: -0.165625, z: 0}
+    - {x: -0.4375, y: 0.165625, z: 0}
+    - {x: 0.328125, y: 0.165625, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.007816406, y: 0.5644551}
+    - {x: 0.9648398, y: 0.5644551}
+    - {x: 0.007816406, y: 0.7714824}
+    - {x: 0.9648398, y: 0.7714824}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: e9ad3d652fb06a24788d2583855b7fa0, type: 2}
+    materialId: 0
+    sourceTextureGUID: e0a8b6250ad6f4b76b32284211390ac2
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  premultipliedAlpha: 0
+  material: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: e9ad3d652fb06a24788d2583855b7fa0, type: 2}
+  textures:
+  - {fileID: 0}
+  allowMultipleAtlases: 0
+  spriteCollectionGUID: 173c9115cf064448cb24e023e4c8b4d4
+  spriteCollectionName: Bazooka missile
+  assetName:
+  invOrthoSize: 1
+  halfTargetHeight: 320
+  buildKey: 827117419
+  dataGuid: 34d8d1ae67c124b60a64e2a802c86831
+  managedSpriteCollection: 0
+  hasPlatformData: 0
+  spriteCollectionPlatforms: []
+  spriteCollectionPlatformGUIDs: []
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

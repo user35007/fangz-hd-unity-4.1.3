@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Level7_00
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f28a10f064b0573af11a2e931d98da, type: 3}
+  m_Name:
+  version: 3
+  materialIdsValid: 1
+  needMaterialInstance: 0
+  spriteDefinitions:
+  - name: sky00
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 10.219999, y: 2.875, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 10.219999, y: 2.875, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -5.1099997, y: -1.4375, z: 0}
+    - {x: 5.1099997, y: -1.4375, z: 0}
+    - {x: -5.1099997, y: 1.4375, z: 0}
+    - {x: 5.1099997, y: 1.4375, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009768066, y: 0.0009768066}
+    - {x: 0.9990232, y: 0.0009768066}
+    - {x: 0.0009768066, y: 0.28173804}
+    - {x: 0.9990232, y: 0.28173804}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 58c84da9bed1b57488cced5a9a5b2ba2, type: 2}
+    materialId: 0
+    sourceTextureGUID: 12d6a613a6c3d4818acf03ebefea86be
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: sky01
+    boundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 10.219999, y: 2.875, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 10.219999, y: 2.875, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -5.1099997, y: -1.4375, z: 0}
+    - {x: 5.1099997, y: -1.4375, z: 0}
+    - {x: -5.1099997, y: 1.4375, z: 0}
+    - {x: 5.1099997, y: 1.4375, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009768066, y: 0.28369164}
+    - {x: 0.9990232, y: 0.28369164}
+    - {x: 0.0009768066, y: 0.5644529}
+    - {x: 0.9990232, y: 0.5644529}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 58c84da9bed1b57488cced5a9a5b2ba2, type: 2}
+    materialId: 0
+    sourceTextureGUID: bd21f2f4d40bb4b01b19bb51150487df
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  premultipliedAlpha: 0
+  material: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: 58c84da9bed1b57488cced5a9a5b2ba2, type: 2}
+  textures:
+  - {fileID: 0}
+  allowMultipleAtlases: 0
+  spriteCollectionGUID: ce742504fe47a408ab4118f77257cfce
+  spriteCollectionName: Level7_00
+  assetName:
+  invOrthoSize: 0.625
+  halfTargetHeight: 640
+  buildKey: 2127062144
+  dataGuid: 073d7c414219d46c0bb78701db3052f4
+  managedSpriteCollection: 0
+  hasPlatformData: 0
+  spriteCollectionPlatforms: []
+  spriteCollectionPlatformGUIDs: []
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

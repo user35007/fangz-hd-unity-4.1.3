@@ -1,0 +1,1775 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: BloodSplats
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f28a10f064b0573af11a2e931d98da, type: 3}
+  m_Name:
+  version: 3
+  materialIdsValid: 1
+  needMaterialInstance: 0
+  spriteDefinitions:
+  - name: BloodSplatA0011
+    boundsData:
+    - {x: -0.025000006, y: 0.013749994, z: 0}
+    - {x: 0.565, y: 0.5025, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.3075, y: -0.2375, z: 0}
+    - {x: 0.2575, y: -0.2375, z: 0}
+    - {x: -0.3075, y: 0.265, z: 0}
+    - {x: 0.2575, y: 0.265, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.71191454, y: 0.0009770507}
+    - {x: 0.82226515, y: 0.0009770507}
+    - {x: 0.71191454, y: 0.0991206}
+    - {x: 0.82226515, y: 0.0991206}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 0966ddf4fe11e497fad0ed203b5471a7
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0003
+    boundsData:
+    - {x: 0.0124999955, y: -0.002500005, z: 0}
+    - {x: 0.27499998, y: 0.3, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.125, y: -0.1525, z: 0}
+    - {x: 0.14999999, y: -0.1525, z: 0}
+    - {x: -0.125, y: 0.1475, z: 0}
+    - {x: 0.14999999, y: 0.1475, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.6967778, y: 0.10107471}
+    - {x: 0.6967778, y: 0.15478466}
+    - {x: 0.7553706, y: 0.10107471}
+    - {x: 0.7553706, y: 0.15478466}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 0ac01f67f74584ed5b6e4dccc08a8575
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0013
+    boundsData:
+    - {x: 0.006249994, y: -0.011249997, z: 0}
+    - {x: 0.5675, y: 0.5025, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.2775, y: -0.2625, z: 0}
+    - {x: 0.29, y: -0.2625, z: 0}
+    - {x: -0.2775, y: 0.24, z: 0}
+    - {x: 0.29, y: 0.24, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.5991216, y: 0.0009770507}
+    - {x: 0.70996046, y: 0.0009770507}
+    - {x: 0.5991216, y: 0.0991206}
+    - {x: 0.70996046, y: 0.0991206}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 13c67cb92ac124a35a1b861ffce33d9b
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0015
+    boundsData:
+    - {x: 0.113749996, y: -0.0012499988, z: 0}
+    - {x: 0.4025, y: 0.4375, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0875, y: -0.22, z: 0}
+    - {x: 0.315, y: -0.22, z: 0}
+    - {x: -0.0875, y: 0.2175, z: 0}
+    - {x: 0.315, y: 0.2175, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.12060596, y: 0.22705127}
+    - {x: 0.12060596, y: 0.3056636}
+    - {x: 0.2060542, y: 0.22705127}
+    - {x: 0.2060542, y: 0.3056636}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 2f6c2fd587ebd4d2c9bd9543ec2b9b46
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0005
+    boundsData:
+    - {x: 0.008749999, y: -0.002500005, z: 0}
+    - {x: 0.4275, y: 0.435, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.205, y: -0.22, z: 0}
+    - {x: 0.2225, y: -0.22, z: 0}
+    - {x: -0.205, y: 0.21499999, z: 0}
+    - {x: 0.2225, y: 0.21499999, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.23828174, y: 0.22558643}
+    - {x: 0.23828174, y: 0.30908155}
+    - {x: 0.3232417, y: 0.22558643}
+    - {x: 0.3232417, y: 0.30908155}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 3195f038bf86e431b85458de3cd52c85
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0015
+    boundsData:
+    - {x: 0.056250006, y: -0.013749994, z: 0}
+    - {x: 0.4375, y: 0.5075, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.1625, y: -0.26749998, z: 0}
+    - {x: 0.275, y: -0.26749998, z: 0}
+    - {x: -0.1625, y: 0.24, z: 0}
+    - {x: 0.275, y: 0.24, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.36962938, y: 0.11718799}
+    - {x: 0.36962938, y: 0.20263623}
+    - {x: 0.46874952, y: 0.11718799}
+    - {x: 0.46874952, y: 0.20263623}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 41dfab1e24b584b05b30d7f2f2a6656e
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0009
+    boundsData:
+    - {x: -0.020000003, y: 0.01625, z: 0}
+    - {x: 0.53499997, y: 0.4675, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.2875, y: -0.2175, z: 0}
+    - {x: 0.24749999, y: -0.2175, z: 0}
+    - {x: -0.2875, y: 0.25, z: 0}
+    - {x: 0.24749999, y: 0.25, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.8242192, y: 0.09814502}
+    - {x: 0.92871046, y: 0.09814502}
+    - {x: 0.8242192, y: 0.18945263}
+    - {x: 0.92871046, y: 0.18945263}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 52325129472e6495fb3430acb6573e68
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0016
+    boundsData:
+    - {x: 0.22, y: -0.13874999, z: 0}
+    - {x: 0.015000001, y: 0.022499993, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: 0.21249999, y: -0.14999999, z: 0}
+    - {x: 0.22749999, y: -0.14999999, z: 0}
+    - {x: 0.21249999, y: -0.1275, z: 0}
+    - {x: 0.22749999, y: -0.1275, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.23828174, y: 0.11914112}
+    - {x: 0.23828174, y: 0.12206982}
+    - {x: 0.24267529, y: 0.11914112}
+    - {x: 0.24267529, y: 0.12206982}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 529ac2f402c144a8b91107d487817037
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0000
+    boundsData:
+    - {x: 0.0074999994, y: 0, z: 0}
+    - {x: 0.034999996, y: 0.049999997, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.01, y: -0.024999999, z: 0}
+    - {x: 0.024999999, y: -0.024999999, z: 0}
+    - {x: -0.01, y: 0.024999999, z: 0}
+    - {x: 0.024999999, y: 0.024999999, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.10888721, y: 0.22412159}
+    - {x: 0.10888721, y: 0.23095654}
+    - {x: 0.11865185, y: 0.22412159}
+    - {x: 0.11865185, y: 0.23095654}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 5697169e43789446f9581e9b10383a94
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0007
+    boundsData:
+    - {x: 0.0037500113, y: 0.0012500137, z: 0}
+    - {x: 0.5425, y: 0.5425, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.26749998, y: -0.26999998, z: 0}
+    - {x: 0.275, y: -0.26999998, z: 0}
+    - {x: -0.26749998, y: 0.2725, z: 0}
+    - {x: 0.275, y: 0.2725, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009770507, y: 0.22412159}
+    - {x: 0.1069331, y: 0.22412159}
+    - {x: 0.0009770507, y: 0.33007765}
+    - {x: 0.1069331, y: 0.33007765}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 5a029395c33914c4790903adcbbff5ca
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0000
+    boundsData:
+    - {x: 0.02125, y: 0.0075000003, z: 0}
+    - {x: 0.1275, y: 0.114999995, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0425, y: -0.049999997, z: 0}
+    - {x: 0.085, y: -0.049999997, z: 0}
+    - {x: -0.0425, y: 0.065, z: 0}
+    - {x: 0.085, y: 0.065, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.2080083, y: 0.22705127}
+    - {x: 0.23290966, y: 0.22705127}
+    - {x: 0.2080083, y: 0.24951123}
+    - {x: 0.23290966, y: 0.24951123}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 5ba78711ed4fa4becb53c3a867ad57b0
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0016
+    boundsData:
+    - {x: 0.0925, y: -0.13625, z: 0}
+    - {x: 0.375, y: 0.1325, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.095, y: -0.2025, z: 0}
+    - {x: 0.28, y: -0.2025, z: 0}
+    - {x: -0.095, y: -0.07, z: 0}
+    - {x: 0.28, y: -0.07, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.5678716, y: 0.19091846}
+    - {x: 0.5678716, y: 0.26415968}
+    - {x: 0.5937495, y: 0.19091846}
+    - {x: 0.5937495, y: 0.26415968}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 60580dc898ddb4629868cfa73ddac3a5
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0007
+    boundsData:
+    - {x: -0.017499998, y: 0.017499998, z: 0}
+    - {x: 0.48999998, y: 0.41, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.2625, y: -0.1875, z: 0}
+    - {x: 0.22749999, y: -0.1875, z: 0}
+    - {x: -0.2625, y: 0.2225, z: 0}
+    - {x: 0.22749999, y: 0.2225, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.20459034}
+    - {x: 0.46240187, y: 0.20459034}
+    - {x: 0.3666997, y: 0.2846675}
+    - {x: 0.46240187, y: 0.2846675}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 61e08dcdc857543ec97914edcd13bc96
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0010
+    boundsData:
+    - {x: 0.012499988, y: -0.007499993, z: 0}
+    - {x: 0.575, y: 0.625, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.275, y: -0.32, z: 0}
+    - {x: 0.29999998, y: -0.32, z: 0}
+    - {x: -0.275, y: 0.305, z: 0}
+    - {x: 0.29999998, y: 0.305, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.24609424, y: 0.0009770507}
+    - {x: 0.24609424, y: 0.11328076}
+    - {x: 0.3681636, y: 0.0009770507}
+    - {x: 0.3681636, y: 0.11328076}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 666d6dbdb07254d3b86bdb6a8e3d3d3b
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0004
+    boundsData:
+    - {x: -0.0062500015, y: 0.0012499988, z: 0}
+    - {x: 0.3725, y: 0.3075, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.1925, y: -0.1525, z: 0}
+    - {x: 0.17999999, y: -0.1525, z: 0}
+    - {x: -0.1925, y: 0.155, z: 0}
+    - {x: 0.17999999, y: 0.155, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.9321294, y: 0.0009770507}
+    - {x: 0.9321294, y: 0.07372998}
+    - {x: 0.992187, y: 0.0009770507}
+    - {x: 0.992187, y: 0.07372998}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 67e2145b23b3c4719a0825539b1a636f
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0002
+    boundsData:
+    - {x: 0.014999997, y: -0.0037500001, z: 0}
+    - {x: 0.185, y: 0.2225, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0775, y: -0.114999995, z: 0}
+    - {x: 0.107499994, y: -0.114999995, z: 0}
+    - {x: -0.0775, y: 0.107499994, z: 0}
+    - {x: 0.107499994, y: 0.107499994, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3251958, y: 0.22558643}
+    - {x: 0.36132765, y: 0.22558643}
+    - {x: 0.3251958, y: 0.2690425}
+    - {x: 0.36132765, y: 0.2690425}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 685c8b61c4ab6463abaa65ef7602fe49
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0005
+    boundsData:
+    - {x: -0.011250004, y: 0.0075000003, z: 0}
+    - {x: 0.4175, y: 0.34499997, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.22, y: -0.16499999, z: 0}
+    - {x: 0.19749999, y: -0.16499999, z: 0}
+    - {x: -0.22, y: 0.17999999, z: 0}
+    - {x: 0.19749999, y: 0.17999999, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.93066454, y: 0.12890674}
+    - {x: 0.93066454, y: 0.21044873}
+    - {x: 0.9980464, y: 0.12890674}
+    - {x: 0.9980464, y: 0.21044873}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 69603782619694877b8b02a2f4912152
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0014
+    boundsData:
+    - {x: 0.02375, y: -0.026250005, z: 0}
+    - {x: 0.54249996, y: 0.5725, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.24749999, y: -0.3125, z: 0}
+    - {x: 0.295, y: -0.3125, z: 0}
+    - {x: -0.24749999, y: 0.26, z: 0}
+    - {x: 0.295, y: 0.26, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.12451221, y: 0.11914112}
+    - {x: 0.12451221, y: 0.22509716}
+    - {x: 0.23632763, y: 0.11914112}
+    - {x: 0.23632763, y: 0.22509716}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 6af328236c94a48aabf5516cb7036e4c
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0010
+    boundsData:
+    - {x: -0.021249995, y: 0.01625, z: 0}
+    - {x: 0.5425, y: 0.48749998, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.2925, y: -0.22749999, z: 0}
+    - {x: 0.25, y: -0.22749999, z: 0}
+    - {x: -0.2925, y: 0.26, z: 0}
+    - {x: 0.25, y: 0.26, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.8242192, y: 0.0009770507}
+    - {x: 0.9301753, y: 0.0009770507}
+    - {x: 0.8242192, y: 0.096190915}
+    - {x: 0.9301753, y: 0.096190915}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 7a87bcb56e9f149488675aa02fdd201a
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0001
+    boundsData:
+    - {x: 0.014999999, y: -0.0012500025, z: 0}
+    - {x: 0.099999994, y: 0.13749999, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.035, y: -0.07, z: 0}
+    - {x: 0.065, y: -0.07, z: 0}
+    - {x: -0.035, y: 0.067499995, z: 0}
+    - {x: 0.065, y: 0.067499995, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.2080083, y: 0.25146532}
+    - {x: 0.2080083, y: 0.27099562}
+    - {x: 0.23486279, y: 0.25146532}
+    - {x: 0.23486279, y: 0.27099562}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 7e3e37019801c4637963bd2eea2c5fd2
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0011
+    boundsData:
+    - {x: 0.011250004, y: 0.022499993, z: 0}
+    - {x: 0.61249995, y: 0.595, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.295, y: -0.275, z: 0}
+    - {x: 0.3175, y: -0.275, z: 0}
+    - {x: -0.295, y: 0.32, z: 0}
+    - {x: 0.3175, y: 0.32, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.12451221, y: 0.0009770507}
+    - {x: 0.24414013, y: 0.0009770507}
+    - {x: 0.12451221, y: 0.11718701}
+    - {x: 0.24414013, y: 0.11718701}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 7f30735dd9db147008aed36948db4a45
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0012
+    boundsData:
+    - {x: -0.011250004, y: 0.012500003, z: 0}
+    - {x: 0.60749996, y: 0.55499995, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.315, y: -0.265, z: 0}
+    - {x: 0.2925, y: -0.265, z: 0}
+    - {x: -0.315, y: 0.29, z: 0}
+    - {x: 0.2925, y: 0.29, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.24609424, y: 0.11523487}
+    - {x: 0.36474562, y: 0.11523487}
+    - {x: 0.24609424, y: 0.22363232}
+    - {x: 0.36474562, y: 0.22363232}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: 9e4f476d4dfcd4d8b8398191bae8e782
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0006
+    boundsData:
+    - {x: 0.0050000027, y: 0, z: 0}
+    - {x: 0.49, y: 0.48999998, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.24, y: -0.24499999, z: 0}
+    - {x: 0.25, y: -0.24499999, z: 0}
+    - {x: -0.24, y: 0.24499999, z: 0}
+    - {x: 0.25, y: 0.24499999, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.5991216, y: 0.10107471}
+    - {x: 0.69482374, y: 0.10107471}
+    - {x: 0.5991216, y: 0.19677685}
+    - {x: 0.69482374, y: 0.19677685}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: a1cf3cea6c67148dd8da6f8dd1626524
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0014
+    boundsData:
+    - {x: 0.07874999, y: -0.033750005, z: 0}
+    - {x: 0.4475, y: 0.4875, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.145, y: -0.2775, z: 0}
+    - {x: 0.30249998, y: -0.2775, z: 0}
+    - {x: -0.145, y: 0.21, z: 0}
+    - {x: 0.30249998, y: 0.21, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.4707036, y: 0.19091846}
+    - {x: 0.4707036, y: 0.27831984}
+    - {x: 0.5659175, y: 0.19091846}
+    - {x: 0.5659175, y: 0.27831984}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: adb2a0d7789394947b9e3d4635ccf4b8
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name:
+    boundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    untrimmedBoundsData:
+    - {x: 0.0775, y: -0.0775, z: 0}
+    - {x: 0.16, y: 0.16, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.0025, y: -0.1575, z: 0}
+    - {x: 0.1575, y: -0.1575, z: 0}
+    - {x: -0.0025, y: 0.0024999976, z: 0}
+    - {x: 0.1575, y: 0.0024999976, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3666997, y: 0.11523487}
+    - {x: 0.3676753, y: 0.11523487}
+    - {x: 0.3666997, y: 0.116210446}
+    - {x: 0.3676753, y: 0.116210446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID:
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 0
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0013
+    boundsData:
+    - {x: 0.025000006, y: -0.00999999, z: 0}
+    - {x: 0.51, y: 0.565, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.22999999, y: -0.2925, z: 0}
+    - {x: 0.28, y: -0.2925, z: 0}
+    - {x: -0.22999999, y: 0.2725, z: 0}
+    - {x: 0.28, y: 0.2725, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.48681688, y: 0.0009770507}
+    - {x: 0.48681688, y: 0.100585446}
+    - {x: 0.5971675, y: 0.0009770507}
+    - {x: 0.5971675, y: 0.100585446}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: b468b4a150d6749578019722a8b03127
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0009
+    boundsData:
+    - {x: -0.0037499964, y: 0.006250009, z: 0}
+    - {x: 0.6225, y: 0.60749996, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.315, y: -0.29749998, z: 0}
+    - {x: 0.3075, y: -0.29749998, z: 0}
+    - {x: -0.315, y: 0.31, z: 0}
+    - {x: 0.3075, y: 0.31, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009770507, y: 0.0009770507}
+    - {x: 0.1225581, y: 0.0009770507}
+    - {x: 0.0009770507, y: 0.119628415}
+    - {x: 0.1225581, y: 0.119628415}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: c1faab775aeab4fcdbd4665eecdd9e09
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0004
+    boundsData:
+    - {x: 0.011250004, y: -0.002500005, z: 0}
+    - {x: 0.3575, y: 0.37, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.16749999, y: -0.1875, z: 0}
+    - {x: 0.19, y: -0.1875, z: 0}
+    - {x: -0.16749999, y: 0.18249999, z: 0}
+    - {x: 0.19, y: 0.18249999, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009770507, y: 0.33203173}
+    - {x: 0.0009770507, y: 0.401855}
+    - {x: 0.073241696, y: 0.33203173}
+    - {x: 0.073241696, y: 0.401855}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: c4dc27a52e3bc406894021ba079eb0e5
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 1
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0012
+    boundsData:
+    - {x: -0.021249995, y: 0.009999998, z: 0}
+    - {x: 0.5925, y: 0.515, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.3175, y: -0.24749999, z: 0}
+    - {x: 0.275, y: -0.24749999, z: 0}
+    - {x: -0.3175, y: 0.26749998, z: 0}
+    - {x: 0.275, y: 0.26749998, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.0009770507, y: 0.12158252}
+    - {x: 0.11669873, y: 0.12158252}
+    - {x: 0.0009770507, y: 0.22216748}
+    - {x: 0.11669873, y: 0.22216748}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: cfd3f2cad49f9482aa082b18e0ae4693
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0001
+    boundsData:
+    - {x: 0.014999997, y: 0.0012500025, z: 0}
+    - {x: 0.19999999, y: 0.16749999, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.085, y: -0.082499996, z: 0}
+    - {x: 0.114999995, y: -0.082499996, z: 0}
+    - {x: -0.085, y: 0.085, z: 0}
+    - {x: 0.114999995, y: 0.085, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.3251958, y: 0.27099657}
+    - {x: 0.36425734, y: 0.27099657}
+    - {x: 0.3251958, y: 0.30371046}
+    - {x: 0.36425734, y: 0.30371046}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: d1d485cbca3db48faaad4ec8cd7126de
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatB0008
+    boundsData:
+    - {x: 0.0012499988, y: 0.004999995, z: 0}
+    - {x: 0.5875, y: 0.585, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.2925, y: -0.2875, z: 0}
+    - {x: 0.295, y: -0.2875, z: 0}
+    - {x: -0.2925, y: 0.29749998, z: 0}
+    - {x: 0.295, y: 0.29749998, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.37011766, y: 0.0009770507}
+    - {x: 0.4848628, y: 0.0009770507}
+    - {x: 0.37011766, y: 0.11523388}
+    - {x: 0.4848628, y: 0.11523388}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: d9cd9f25d927e466a92b6fae9d07ebaa
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0003
+    boundsData:
+    - {x: 0, y: -0.0012499988, z: 0}
+    - {x: 0.325, y: 0.2625, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.1625, y: -0.1325, z: 0}
+    - {x: 0.1625, y: -0.1325, z: 0}
+    - {x: -0.1625, y: 0.13, z: 0}
+    - {x: 0.1625, y: 0.13, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.9321294, y: 0.075684085}
+    - {x: 0.995605, y: 0.075684085}
+    - {x: 0.9321294, y: 0.12695263}
+    - {x: 0.995605, y: 0.12695263}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: de9708c86a9ac422a871ed9830ad7092
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0002
+    boundsData:
+    - {x: 0.0075000003, y: -0.0025000013, z: 0}
+    - {x: 0.265, y: 0.215, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.125, y: -0.11, z: 0}
+    - {x: 0.14, y: -0.11, z: 0}
+    - {x: -0.125, y: 0.105, z: 0}
+    - {x: 0.14, y: 0.105, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.7573247, y: 0.10107471}
+    - {x: 0.80908155, y: 0.10107471}
+    - {x: 0.7573247, y: 0.14306591}
+    - {x: 0.80908155, y: 0.14306591}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: e76d8cd870a754cca9edf26f5200e954
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0008
+    boundsData:
+    - {x: -0.018750004, y: 0.01625, z: 0}
+    - {x: 0.5175, y: 0.4425, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.2775, y: -0.205, z: 0}
+    - {x: 0.24, y: -0.205, z: 0}
+    - {x: -0.2775, y: 0.2375, z: 0}
+    - {x: 0.24, y: 0.2375, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.48681688, y: 0.102539554}
+    - {x: 0.58789015, y: 0.102539554}
+    - {x: 0.48681688, y: 0.18896435}
+    - {x: 0.58789015, y: 0.18896435}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: eca792844ed9b4c4d8155994f0a8b95b
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  - name: BloodSplatA0006
+    boundsData:
+    - {x: -0.015000001, y: 0.013750002, z: 0}
+    - {x: 0.45999998, y: 0.3775, z: 0}
+    untrimmedBoundsData:
+    - {x: 0, y: 0, z: 0}
+    - {x: 0.64, y: 0.64, z: 0}
+    texelSize: {x: 0.0025, y: 0.0025}
+    positions:
+    - {x: -0.24499999, y: -0.175, z: 0}
+    - {x: 0.21499999, y: -0.175, z: 0}
+    - {x: -0.24499999, y: 0.2025, z: 0}
+    - {x: 0.21499999, y: 0.2025, z: 0}
+    normals: []
+    tangents: []
+    uvs:
+    - {x: 0.10888721, y: 0.30761766}
+    - {x: 0.19872998, y: 0.30761766}
+    - {x: 0.10888721, y: 0.38134718}
+    - {x: 0.19872998, y: 0.38134718}
+    indices: 000000000300000001000000020000000300000000000000
+    material: {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+    materialId: 0
+    sourceTextureGUID: fc2ac2930adee43a1a38a32ed141eaf9
+    extractRegion: 0
+    regionX: 0
+    regionY: 0
+    regionW: 0
+    regionH: 0
+    flipped: 0
+    complexGeometry: 0
+    colliderType: 1
+    colliderVertices: []
+    colliderIndicesFwd:
+    colliderIndicesBack:
+    colliderConvex: 0
+    colliderSmoothSphereCollisions: 0
+  premultipliedAlpha: 0
+  material: {fileID: 0}
+  materials:
+  - {fileID: 2100000, guid: 3a8ad1f710d1107419f9b2b69c9cf65f, type: 2}
+  textures:
+  - {fileID: 0}
+  allowMultipleAtlases: 0
+  spriteCollectionGUID: 471ad5cfb79374b19b3dde6fb22a3bc5
+  spriteCollectionName: BloodSplats
+  assetName:
+  invOrthoSize: 0.625
+  halfTargetHeight: 640
+  buildKey: 716229963
+  dataGuid: e7209039aa3ca4d91bf5355a1f2eb67c
+  managedSpriteCollection: 0
+  hasPlatformData: 0
+  spriteCollectionPlatforms: []
+  spriteCollectionPlatformGUIDs: []
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0

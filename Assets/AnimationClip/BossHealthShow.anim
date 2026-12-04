@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: BossHealthShow
+  m_AnimationType: 1
+  m_Compressed: 0
+  m_RotationCurves: []
+  m_CompressedRotationCurves: []
+  m_PositionCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 166.611, y: -48.059967, z: 0}
+        inSlope: {x: -822.12085, y: 0, z: 0}
+        outSlope: {x: -1169.3073, y: 0, z: 0}
+        tangentMode: 0
+      - time: 0.33333334
+        value: {x: -66.82811, y: -48.059967, z: 0}
+        inSlope: {x: -320.33926, y: 0, z: 0}
+        outSlope: {x: -320.33926, y: 0, z: 0}
+        tangentMode: 0
+      - time: 0.6666667
+        value: {x: -106.2898, y: -48.059967, z: 0}
+        inSlope: {x: -5.442835, y: 0, z: 0}
+        outSlope: {x: -0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 1.15
+        value: {x: -106.2898, y: -48.059967, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path:
+  m_ScaleCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 1.15
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0.4395085, y: 0.4395085, z: 0.4395085}
+        outSlope: {x: 0.4395085, y: 0.4395085, z: 0.4395085}
+        tangentMode: 0
+      - time: 1.4833333
+        value: {x: 1.1465029, y: 1.1465029, z: 1.1465029}
+        inSlope: {x: 0.109877124, y: 0.109877124, z: 0.109877124}
+        outSlope: {x: 0.109877124, y: 0.109877124, z: 0.109877124}
+        tangentMode: 0
+      - time: 2.15
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: -0.21975425, y: -0.21975425, z: -0.21975425}
+        outSlope: {x: -0.21975425, y: -0.21975425, z: -0.21975425}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path:
+  m_FloatCurves: []
+  m_SampleRate: 60
+  m_WrapMode: 0
+  m_Bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_MuscleClipInfo:
+    m_StartTime: 0
+    m_StopTime: 0
+    m_OrientationOffsetY: 0
+    m_Level: 0
+    m_CycleOffset: 0
+    m_LoopBlend: 0
+    m_LoopBlendOrientation: 0
+    m_LoopBlendPositionY: 0
+    m_LoopBlendPositionXZ: 0
+    m_KeepOriginalOrientation: 0
+    m_KeepOriginalPositionY: 0
+    m_KeepOriginalPositionXZ: 0
+    m_HeightFromFeet: 0
+    m_Mirror: 0
+  m_EditorCurves: []
+  m_EulerEditorCurves: []
+  m_Events: []

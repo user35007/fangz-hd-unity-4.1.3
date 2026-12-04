@@ -1,0 +1,2180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &147589
+GameObject:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_Component:
+  - 4: {fileID: 479954}
+  - 114: {fileID: 11409266}
+  m_Layer: 0
+  m_Name: Main menu atlas HD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479954
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &11409266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 147589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f7db9a480b403690a4a83220213122, type: 3}
+  m_Name:
+  material: {fileID: 2100000, guid: c86e535d8f8128d46bab6df0995c439b, type: 2}
+  sprites:
+  - name: Stats stamina glass
+    outer:
+      serializedVersion: 2
+      x: 776
+      y: 857
+      width: 109
+      height: 109
+    inner:
+      serializedVersion: 2
+      x: 776
+      y: 857
+      width: 109
+      height: 109
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats firepower icon
+    outer:
+      serializedVersion: 2
+      x: 1962
+      y: 1264
+      width: 66
+      height: 70
+    inner:
+      serializedVersion: 2
+      x: 1962
+      y: 1264
+      width: 66
+      height: 70
+    rotated: 0
+    paddingLeft: 0.015151516
+    paddingRight: 0.015151516
+    paddingTop: 0.014285714
+    paddingBottom: 0.014285714
+  - name: Flamethrower ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1556
+      y: 577
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1556
+      y: 577
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Plasmagun ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1463
+      y: 577
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1463
+      y: 577
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Weapon ammo glass
+    outer:
+      serializedVersion: 2
+      x: 1060
+      y: 291
+      width: 92
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1060
+      y: 291
+      width: 92
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats strength glass
+    outer:
+      serializedVersion: 2
+      x: 776
+      y: 635
+      width: 109
+      height: 109
+    inner:
+      serializedVersion: 2
+      x: 776
+      y: 635
+      width: 109
+      height: 109
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Weapon slot
+    outer:
+      serializedVersion: 2
+      x: 1835
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1835
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats stamina icon
+    outer:
+      serializedVersion: 2
+      x: 1102
+      y: 571
+      width: 69
+      height: 53
+    inner:
+      serializedVersion: 2
+      x: 1102
+      y: 571
+      width: 69
+      height: 53
+    rotated: 0
+    paddingLeft: 0.014492754
+    paddingRight: 0
+    paddingTop: 0.018867925
+    paddingBottom: 0.018867925
+  - name: Back button highlight
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 626
+      width: 166
+      height: 156
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 626
+      width: 166
+      height: 156
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0.006024096
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Revolver ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 82
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 82
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Bazooka ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 181
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 181
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats firepower glass
+    outer:
+      serializedVersion: 2
+      x: 776
+      y: 524
+      width: 109
+      height: 109
+    inner:
+      serializedVersion: 2
+      x: 776
+      y: 524
+      width: 109
+      height: 109
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Minigun ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 280
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 280
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Inner store structure
+    outer:
+      serializedVersion: 2
+      x: 1742
+      y: 585
+      width: 91
+      height: 89
+    inner:
+      serializedVersion: 2
+      x: 1764
+      y: 605
+      width: 47
+      height: 49
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0.010989011
+    paddingTop: 0.011235955
+    paddingBottom: 0.011235955
+  - name: Machinegun ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1928
+      y: 677
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1928
+      y: 677
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats slot
+    outer:
+      serializedVersion: 2
+      x: 1141
+      y: 1491
+      width: 379
+      height: 116
+    inner:
+      serializedVersion: 2
+      x: 1141
+      y: 1491
+      width: 379
+      height: 116
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0.0026385225
+    paddingTop: 0
+    paddingBottom: 0.00862069
+  - name: Bird food icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 577
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 577
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Weapon slot lock icon
+    outer:
+      serializedVersion: 2
+      x: 1663
+      y: 1412
+      width: 21
+      height: 31
+    inner:
+      serializedVersion: 2
+      x: 1663
+      y: 1412
+      width: 21
+      height: 31
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Shotgun ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 478
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 478
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Help button highlight
+    outer:
+      serializedVersion: 2
+      x: 738
+      y: 112
+      width: 147
+      height: 154
+    inner:
+      serializedVersion: 2
+      x: 738
+      y: 112
+      width: 147
+      height: 154
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Beans icon
+    outer:
+      serializedVersion: 2
+      x: 1649
+      y: 577
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1649
+      y: 577
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats speed glass
+    outer:
+      serializedVersion: 2
+      x: 776
+      y: 746
+      width: 109
+      height: 109
+    inner:
+      serializedVersion: 2
+      x: 776
+      y: 746
+      width: 109
+      height: 109
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Weapon level light
+    outer:
+      serializedVersion: 2
+      x: 1801
+      y: 1052
+      width: 52
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1801
+      y: 1052
+      width: 52
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0.018518519
+    paddingBottom: 0.018518519
+  - name: Weapon slot glow
+    outer:
+      serializedVersion: 2
+      x: 1765
+      y: 1205
+      width: 195
+      height: 201
+    inner:
+      serializedVersion: 2
+      x: 1765
+      y: 1205
+      width: 195
+      height: 201
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0.0049751243
+    paddingBottom: 0
+  - name: Help button
+    outer:
+      serializedVersion: 2
+      x: 1482
+      y: 1438
+      width: 35
+      height: 51
+    inner:
+      serializedVersion: 2
+      x: 1482
+      y: 1438
+      width: 35
+      height: 51
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats speed icon
+    outer:
+      serializedVersion: 2
+      x: 1063
+      y: 629
+      width: 93
+      height: 53
+    inner:
+      serializedVersion: 2
+      x: 1063
+      y: 629
+      width: 93
+      height: 53
+    rotated: 0
+    paddingLeft: 0.010752688
+    paddingRight: 0.010752688
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Back button
+    outer:
+      serializedVersion: 2
+      x: 393
+      y: 54
+      width: 78
+      height: 78
+    inner:
+      serializedVersion: 2
+      x: 393
+      y: 54
+      width: 78
+      height: 78
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Outer structure
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 784
+      width: 287
+      height: 378
+    inner:
+      serializedVersion: 2
+      x: 975
+      y: 864
+      width: 127
+      height: 218
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats strength icon
+    outer:
+      serializedVersion: 2
+      x: 1962
+      y: 1201
+      width: 60
+      height: 61
+    inner:
+      serializedVersion: 2
+      x: 1962
+      y: 1201
+      width: 60
+      height: 61
+    rotated: 0
+    paddingLeft: 0.016666668
+    paddingRight: 0.016666668
+    paddingTop: 0.016393442
+    paddingBottom: 0.016393442
+  - name: Button
+    outer:
+      serializedVersion: 2
+      x: 1141
+      y: 1412
+      width: 339
+      height: 77
+    inner:
+      serializedVersion: 2
+      x: 1141
+      y: 1412
+      width: 339
+      height: 77
+    rotated: 0
+    paddingLeft: 0.50442475
+    paddingRight: 0.49262536
+    paddingTop: 2.2727273
+    paddingBottom: 2.4285715
+  - name: Pistol ammo icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 379
+      width: 91
+      height: 97
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 379
+      width: 91
+      height: 97
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Warehouse title
+    outer:
+      serializedVersion: 2
+      x: 1499
+      y: 1049
+      width: 300
+      height: 57
+    inner:
+      serializedVersion: 2
+      x: 1499
+      y: 1049
+      width: 300
+      height: 57
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Button Highlight
+    outer:
+      serializedVersion: 2
+      x: 1141
+      y: 1609
+      width: 666
+      height: 439
+    inner:
+      serializedVersion: 2
+      x: 1141
+      y: 1609
+      width: 666
+      height: 439
+    rotated: 0
+    paddingLeft: 0.016516516
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Weapon slot owned icon
+    outer:
+      serializedVersion: 2
+      x: 1562
+      y: 1412
+      width: 39
+      height: 31
+    inner:
+      serializedVersion: 2
+      x: 1562
+      y: 1412
+      width: 39
+      height: 31
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Machinegun icon
+    outer:
+      serializedVersion: 2
+      x: 1742
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1742
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Plasmagun icon
+    outer:
+      serializedVersion: 2
+      x: 1556
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1556
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Revolver double icon
+    outer:
+      serializedVersion: 2
+      x: 1463
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1463
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Bowl icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 76
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 76
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Minigun icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 376
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 376
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Bazooka icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 476
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 476
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Bat icon
+    outer:
+      serializedVersion: 2
+      x: 1928
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1928
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Shotgun icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Flamethrower icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 576
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 576
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Pistol double icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 476
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 476
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Sword icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 376
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 376
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Chainsaw icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 276
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 276
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Club icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 176
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 176
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Gloves icon
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 76
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 76
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Lightsaber icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Katana icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 576
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 576
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Bird icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 276
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 276
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Axe icon
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 176
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 176
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Pistol icon
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Revolver icon
+    outer:
+      serializedVersion: 2
+      x: 1649
+      y: 676
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1649
+      y: 676
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Scrollbar
+    outer:
+      serializedVersion: 2
+      x: 1784
+      y: 1561
+      width: 10
+      height: 10
+    inner:
+      serializedVersion: 2
+      x: 1788
+      y: 1565
+      width: 2
+      height: 2
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Weapon ammo slot glow
+    outer:
+      serializedVersion: 2
+      x: 1568
+      y: 1205
+      width: 195
+      height: 201
+    inner:
+      serializedVersion: 2
+      x: 1568
+      y: 1205
+      width: 195
+      height: 201
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0.0049751243
+    paddingBottom: 0
+  - name: Money
+    outer:
+      serializedVersion: 2
+      x: 1962
+      y: 1336
+      width: 78
+      height: 70
+    inner:
+      serializedVersion: 2
+      x: 1962
+      y: 1336
+      width: 78
+      height: 70
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Brain
+    outer:
+      serializedVersion: 2
+      x: 393
+      y: 2
+      width: 60
+      height: 50
+    inner:
+      serializedVersion: 2
+      x: 393
+      y: 2
+      width: 60
+      height: 50
+    rotated: 0
+    paddingLeft: 0.06666667
+    paddingRight: 0.083333336
+    paddingTop: 0.08
+    paddingBottom: 0.1
+  - name: Strength icon weapon store
+    outer:
+      serializedVersion: 2
+      x: 1113
+      y: 54
+      width: 53
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1113
+      y: 54
+      width: 53
+      height: 54
+    rotated: 0
+    paddingLeft: 1.1698114
+    paddingRight: 1.1320754
+    paddingTop: 1.1481482
+    paddingBottom: 1.0925926
+  - name: Speed icon weapon store
+    outer:
+      serializedVersion: 2
+      x: 1967
+      y: 878
+      width: 53
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1967
+      y: 878
+      width: 53
+      height: 54
+    rotated: 0
+    paddingLeft: 1.1698114
+    paddingRight: 1.1320754
+    paddingTop: 1.1481482
+    paddingBottom: 1.0925926
+  - name: Firepower icon weapon store
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 20
+      width: 53
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 20
+      width: 53
+      height: 54
+    rotated: 0
+    paddingLeft: 1.1698114
+    paddingRight: 1.1320754
+    paddingTop: 1.1481482
+    paddingBottom: 1.0925926
+  - name: MessageBox
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 1164
+      width: 671
+      height: 242
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 1164
+      width: 671
+      height: 242
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0.001490313
+    paddingTop: 0
+    paddingBottom: 0.004132231
+  - name: Tap icon
+    outer:
+      serializedVersion: 2
+      x: 1687
+      y: 1411
+      width: 34
+      height: 46
+    inner:
+      serializedVersion: 2
+      x: 1687
+      y: 1411
+      width: 34
+      height: 46
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Transparent foreground
+    outer:
+      serializedVersion: 2
+      x: 1603
+      y: 1411
+      width: 32
+      height: 32
+    inner:
+      serializedVersion: 2
+      x: 1603
+      y: 1411
+      width: 32
+      height: 32
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats bars text background
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 1042
+      width: 313
+      height: 120
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 1042
+      width: 313
+      height: 120
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Stats filled bar
+    outer:
+      serializedVersion: 2
+      x: 1733
+      y: 948
+      width: 238
+      height: 36
+    inner:
+      serializedVersion: 2
+      x: 1733
+      y: 948
+      width: 238
+      height: 36
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: mapBack
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 1408
+      width: 1139
+      height: 640
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 1408
+      width: 1139
+      height: 640
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Level selector
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 501
+      width: 205
+      height: 123
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 501
+      width: 205
+      height: 123
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Lock
+    outer:
+      serializedVersion: 2
+      x: 1099
+      y: 438
+      width: 51
+      height: 61
+    inner:
+      serializedVersion: 2
+      x: 1099
+      y: 438
+      width: 51
+      height: 61
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0.032786883
+  - name: Lock part
+    outer:
+      serializedVersion: 2
+      x: 1482
+      y: 1417
+      width: 32
+      height: 19
+    inner:
+      serializedVersion: 2
+      x: 1482
+      y: 1417
+      width: 32
+      height: 19
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Back vamps 01
+    outer:
+      serializedVersion: 2
+      x: 1809
+      y: 1473
+      width: 194
+      height: 211
+    inner:
+      serializedVersion: 2
+      x: 1809
+      y: 1473
+      width: 194
+      height: 211
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Back vamps 02
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 807
+      width: 482
+      height: 599
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 807
+      width: 482
+      height: 599
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Back vamps 00
+    outer:
+      serializedVersion: 2
+      x: 484
+      y: 968
+      width: 409
+      height: 438
+    inner:
+      serializedVersion: 2
+      x: 484
+      y: 968
+      width: 409
+      height: 438
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: bat00
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 265
+      width: 163
+      height: 124
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 265
+      width: 163
+      height: 124
+    rotated: 0
+    paddingLeft: 0.45398772
+    paddingRight: 0.3006135
+    paddingTop: 0.20967741
+    paddingBottom: 1.0725807
+  - name: bat04
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 75
+      width: 123
+      height: 125
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 75
+      width: 123
+      height: 125
+    rotated: 0
+    paddingLeft: 0.72357726
+    paddingRight: 0.60162604
+    paddingTop: 1.024
+    paddingBottom: 0.24
+  - name: bat03
+    outer:
+      serializedVersion: 2
+      x: 1020
+      y: 110
+      width: 160
+      height: 90
+    inner:
+      serializedVersion: 2
+      x: 1020
+      y: 110
+      width: 160
+      height: 90
+    rotated: 0
+    paddingLeft: 0.50625
+    paddingRight: 0.28125
+    paddingTop: 1.4111111
+    paddingBottom: 0.73333335
+  - name: bat02
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 391
+      width: 202
+      height: 108
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 391
+      width: 202
+      height: 108
+    rotated: 0
+    paddingLeft: 0.23762377
+    paddingRight: 0.17821783
+    paddingTop: 0.4537037
+    paddingBottom: 1.1666666
+  - name: bat01
+    outer:
+      serializedVersion: 2
+      x: 1687
+      y: 1459
+      width: 95
+      height: 148
+    inner:
+      serializedVersion: 2
+      x: 1687
+      y: 1459
+      width: 95
+      height: 148
+    rotated: 0
+    paddingLeft: 1.2210526
+    paddingRight: 0.7894737
+    paddingTop: 0.013513514
+    paddingBottom: 0.8986486
+  - name: bat06
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 202
+      width: 283
+      height: 61
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 202
+      width: 283
+      height: 61
+    rotated: 0
+    paddingLeft: 0.007067138
+    paddingRight: 0.003533569
+    paddingTop: 1.6229508
+    paddingBottom: 2.0163934
+  - name: bat05
+    outer:
+      serializedVersion: 2
+      x: 393
+      y: 134
+      width: 88
+      height: 154
+    inner:
+      serializedVersion: 2
+      x: 393
+      y: 134
+      width: 88
+      height: 154
+    rotated: 0
+    paddingLeft: 1.1590909
+    paddingRight: 1.0909091
+    paddingTop: 0.83116883
+    paddingBottom: 0.0064935065
+  - name: Frank
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 290
+      width: 461
+      height: 515
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 290
+      width: 461
+      height: 515
+    rotated: 0
+    paddingLeft: 0.0021691974
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0.0019417476
+  - name: Front vamp 00
+    outer:
+      serializedVersion: 2
+      x: 738
+      y: 268
+      width: 153
+      height: 212
+    inner:
+      serializedVersion: 2
+      x: 738
+      y: 268
+      width: 153
+      height: 212
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Front vamp 03
+    outer:
+      serializedVersion: 2
+      x: 484
+      y: 18
+      width: 252
+      height: 462
+    inner:
+      serializedVersion: 2
+      x: 484
+      y: 18
+      width: 252
+      height: 462
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Front vamp 01
+    outer:
+      serializedVersion: 2
+      x: 1809
+      y: 1686
+      width: 221
+      height: 362
+    inner:
+      serializedVersion: 2
+      x: 1809
+      y: 1686
+      width: 221
+      height: 362
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Front vamp 02
+    outer:
+      serializedVersion: 2
+      x: 484
+      y: 482
+      width: 290
+      height: 484
+    inner:
+      serializedVersion: 2
+      x: 484
+      y: 482
+      width: 290
+      height: 484
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: white
+    outer:
+      serializedVersion: 2
+      x: 1784
+      y: 1591
+      width: 16
+      height: 16
+    inner:
+      serializedVersion: 2
+      x: 1784
+      y: 1591
+      width: 16
+      height: 16
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Logo
+    outer:
+      serializedVersion: 2
+      x: 1522
+      y: 1445
+      width: 163
+      height: 162
+    inner:
+      serializedVersion: 2
+      x: 1522
+      y: 1445
+      width: 163
+      height: 162
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Settings
+    outer:
+      serializedVersion: 2
+      x: 1473
+      y: 945
+      width: 258
+      height: 39
+    inner:
+      serializedVersion: 2
+      x: 1473
+      y: 945
+      width: 258
+      height: 39
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Music
+    outer:
+      serializedVersion: 2
+      x: 1855
+      y: 1056
+      width: 156
+      height: 50
+    inner:
+      serializedVersion: 2
+      x: 1855
+      y: 1056
+      width: 156
+      height: 50
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: CheckboxBG
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 19
+      width: 47
+      height: 55
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 19
+      width: 47
+      height: 55
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Sound
+    outer:
+      serializedVersion: 2
+      x: 1813
+      y: 890
+      width: 152
+      height: 42
+    inner:
+      serializedVersion: 2
+      x: 1813
+      y: 890
+      width: 152
+      height: 42
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: CheckboxCM
+    outer:
+      serializedVersion: 2
+      x: 1637
+      y: 1408
+      width: 24
+      height: 35
+    inner:
+      serializedVersion: 2
+      x: 1637
+      y: 1408
+      width: 24
+      height: 35
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Treasure
+    outer:
+      serializedVersion: 2
+      x: 738
+      y: 9
+      width: 144
+      height: 101
+    inner:
+      serializedVersion: 2
+      x: 738
+      y: 9
+      width: 144
+      height: 101
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: fangz
+    outer:
+      serializedVersion: 2
+      x: 0
+      y: 38
+      width: 391
+      height: 250
+    inner:
+      serializedVersion: 2
+      x: 0
+      y: 38
+      width: 391
+      height: 250
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: WeaponItemBackground
+    outer:
+      serializedVersion: 2
+      x: 1063
+      y: 684
+      width: 98
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1063
+      y: 684
+      width: 98
+      height: 98
+    rotated: 0
+    paddingLeft: 0.010204081
+    paddingRight: 0.010204081
+    paddingTop: 0.010204081
+    paddingBottom: 0.010204081
+  - name: level_background
+    outer:
+      serializedVersion: 2
+      x: 1784
+      y: 1573
+      width: 16
+      height: 16
+    inner:
+      serializedVersion: 2
+      x: 1784
+      y: 1573
+      width: 16
+      height: 16
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: coin
+    outer:
+      serializedVersion: 2
+      x: 1102
+      y: 513
+      width: 56
+      height: 56
+    inner:
+      serializedVersion: 2
+      x: 1102
+      y: 513
+      width: 56
+      height: 56
+    rotated: 0
+    paddingLeft: 0.017857144
+    paddingRight: 0
+    paddingTop: 0.017857144
+    paddingBottom: 0
+  - name: StatsFirepower
+    outer:
+      serializedVersion: 2
+      x: 1649
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1649
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: StatsStrength
+    outer:
+      serializedVersion: 2
+      x: 1020
+      y: 10
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1020
+      y: 10
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: StatsSpeed
+    outer:
+      serializedVersion: 2
+      x: 1370
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1370
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: StatsStamina
+    outer:
+      serializedVersion: 2
+      x: 1556
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1556
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Survival title
+    outer:
+      serializedVersion: 2
+      x: 1440
+      y: 876
+      width: 245
+      height: 56
+    inner:
+      serializedVersion: 2
+      x: 1440
+      y: 876
+      width: 245
+      height: 56
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: Campaign title
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 876
+      width: 254
+      height: 56
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 876
+      width: 254
+      height: 56
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: PlayIntro
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 986
+      width: 307
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 986
+      width: 307
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: CloudSync
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 934
+      width: 287
+      height: 50
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 934
+      width: 287
+      height: 50
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: AutoWeapon
+    outer:
+      serializedVersion: 2
+      x: 1499
+      y: 1108
+      width: 354
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1499
+      y: 1108
+      width: 354
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: coinmultiplier
+    outer:
+      serializedVersion: 2
+      x: 1184
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1184
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: dlEasy
+    outer:
+      serializedVersion: 2
+      x: 895
+      y: 19
+      width: 121
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 895
+      y: 19
+      width: 121
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: difficulty
+    outer:
+      serializedVersion: 2
+      x: 1493
+      y: 987
+      width: 286
+      height: 53
+    inner:
+      serializedVersion: 2
+      x: 1493
+      y: 987
+      width: 286
+      height: 53
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: dlButton
+    outer:
+      serializedVersion: 2
+      x: 1522
+      y: 1409
+      width: 38
+      height: 34
+    inner:
+      serializedVersion: 2
+      x: 1522
+      y: 1409
+      width: 38
+      height: 34
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: dlHard
+    outer:
+      serializedVersion: 2
+      x: 1687
+      y: 877
+      width: 124
+      height: 55
+    inner:
+      serializedVersion: 2
+      x: 1687
+      y: 877
+      width: 124
+      height: 55
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: dlNormal
+    outer:
+      serializedVersion: 2
+      x: 1809
+      y: 1417
+      width: 202
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1809
+      y: 1417
+      width: 202
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: rambo
+    outer:
+      serializedVersion: 2
+      x: 1463
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1463
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: bunnyears
+    outer:
+      serializedVersion: 2
+      x: 1277
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1277
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: dlInsane
+    outer:
+      serializedVersion: 2
+      x: 1855
+      y: 1108
+      width: 176
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1855
+      y: 1108
+      width: 176
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: points
+    outer:
+      serializedVersion: 2
+      x: 1742
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1742
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: fatwings
+    outer:
+      serializedVersion: 2
+      x: 1835
+      y: 776
+      width: 91
+      height: 98
+    inner:
+      serializedVersion: 2
+      x: 1835
+      y: 776
+      width: 91
+      height: 98
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  - name: PlayTutorial
+    outer:
+      serializedVersion: 2
+      x: 1781
+      y: 986
+      width: 253
+      height: 54
+    inner:
+      serializedVersion: 2
+      x: 1781
+      y: 986
+      width: 253
+      height: 54
+    rotated: 0
+    paddingLeft: 0
+    paddingRight: 0
+    paddingTop: 0
+    paddingBottom: 0
+  mCoordinates: 0
+  mPixelSize: 1
+  mReplacement: {fileID: 0}
+--- !u!1001 &100100000
+Prefab:
+  serializedVersion: 2
+  m_ObjectHideFlags: 1
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 147589}
+  m_IsPrefabParent: 1
+  m_IsExploded: 0
