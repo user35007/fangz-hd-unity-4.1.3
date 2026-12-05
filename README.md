@@ -65,7 +65,14 @@ The level atlases must therefore stay compressed (see item 10 below) so this
 file remains under the limit. The 64-bit target is still recommended because
 the loaded working set is large.
 
-The build takes about 4 minutes on a modern machine (after the first import).
+The build takes about 7 minutes on a modern machine (after the first import).
+
+## Download a pre-built player
+
+A compiled 64-bit Windows player is available on the
+**[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
+(`v1.0-windows`). Download both zip files, extract the core first, then
+resources into `FangzHD_Data/`.
 
 ## What was changed for the Windows port
 
