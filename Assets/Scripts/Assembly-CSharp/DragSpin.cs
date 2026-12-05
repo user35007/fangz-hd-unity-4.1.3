@@ -114,6 +114,31 @@ public class DragSpin : MonoBehaviour
 
 	private void Update()
 	{
+		// Desktop keyboard fallback: Left/Right arrows or A/D steer the wheel.
+		// DragSpin only *aims* (TargetAngle); Player.Update turns the press into
+		// movement via DirectionWheel(true). 270 = drag right, 90 = drag left.
+		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
+		{
+			bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
+			bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
+			if (left && !right)
+			{
+				mKeyboardJoystickPress = true;
+				mIsPressed = true;
+				TargetAngle = 90f;
+			}
+			else if (right && !left)
+			{
+				mKeyboardJoystickPress = true;
+				mIsPressed = true;
+				TargetAngle = 270f;
+			}
+			else if (mKeyboardJoystickPress)
+			{
+				mKeyboardJoystickPress = false;
+				mIsPressed = false;
+			}
+		}
 		float z = Mathf.LerpAngle(Target.eulerAngles.z, TargetAngle, Time.deltaTime * LerpSpeed);
 		if (Target != null)
 		{

@@ -47,10 +47,15 @@ public class jMobileJoystick : MonoBehaviour
 
 	private void Start()
 	{
+		// On desktop the on-screen joystick GameObject would normally be disabled.
+		// We keep it active so its UIEventListener (and the DragSpin/DirectionWheel
+		// handlers registered by Player) keep receiving mouse-drag events.
+		// The joystick's Update() already reads Input.GetTouch which returns 0 on
+		// desktop, so it stays idle; NGUI's UICamera synthesises mouse touches and
+		// routes OnPress/OnDrag to the joystick collider, driving DragSpin.TargetAngle.
 		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
 		{
-			Disable();
-			return;
+			// keep active on desktop; nothing else to do
 		}
 		gui = GetComponent<GUITexture>();
 		defaultRect = gui.pixelInset;

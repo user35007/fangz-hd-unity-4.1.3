@@ -71,8 +71,14 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v1.0-windows`). Download both zip files, extract the core first, then
-resources into `FangzHD_Data/`.
+(`v1.0-windows`). Download both zip files and extract them into the same
+folder; both contain the top-level `FangzHD/` directory. Then run
+`FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
+executable).
+
+* `FangzHD_Win64_core.zip` — executable, engine data, managed assemblies and
+  level scenes.
+* `FangzHD_Win64_resources.zip` — the ~2 GB `resources.assets` bundle.
 
 ## What was changed for the Windows port
 
@@ -116,14 +122,18 @@ and the desktop player's smaller `UnityEngine.dll`.
    (everything using them rendered flat white). They were rewritten as
    equivalent Cg shaders, keeping the original shader names, properties and
    `.meta` GUIDs so every material reference still resolves:
-   * `Assets/Shader/AlphaGreenShader.shader` (`==/Alpha Green`)
-   * `Assets/Shader/BlendVertexColor.shader` (`tk2d/BlendVertexColor`)
-   * `Assets/Shader/ParticleAdditive.shader` (`AngryBots/Particle/Additive`)
+   * `Assets/Resources/shaders/AlphaGreenShader.shader` (`==/Alpha Green`)
+   * `Assets/Resources/shaders/BlendVertexColor.shader` (`tk2d/BlendVertexColor`)
+   * `Assets/Resources/shaders/ParticleAdditive.shader` (`AngryBots/Particle/Additive`)
+
+   All 15 project shaders now live under `Assets/Resources/shaders/`, so the
+   player always ships their compiled code even when the material that uses
+   them is only loaded at runtime through `Resources.Load`.
 8. **Material shader links** — 83 of 201 materials had been re-serialized by
    the 4.5 import while their shader GUID was unresolvable, so they stored
    `Hidden/InternalErrorShader`. They were re-pointed at the corrected shaders
    (the `.mat` files on disk already carried the right GUIDs; only the cached
-   object link was stale). The three shaders are also listed in
+   object link was stale). All 15 shaders are also listed in
    `ProjectSettings/GraphicsSettings.asset` under *Always Included Shaders* so
    the build cannot strip them.
 9. **Duplicate `Resources` names** — the export keeps several assets that share
@@ -145,7 +155,16 @@ and the desktop player's smaller `UnityEngine.dll`.
    The 168 atlases under `Assets/Resources/materials/levels` are now imported
    as **DXT1** (150 opaque) or **DXT5** (18 with alpha) at the same 4096/2048
    resolution. That keeps the native art resolution and brings
-   `resources.assets` to ~1.4 GB, well under the limit.
+   `resources.assets` to ~2.10 GB, still below the 2^31-byte (2.147 GB) limit
+   with about 48 MB of headroom.
+11. **Desktop input** — on Android the character is driven by the on-screen
+   `DirectionWheel` (`jMobileJoystick` + `DragSpin`). On desktop the joystick
+   used to deactivate itself in `Start()`, so the wheel never received input
+   and the character could not move. It now stays active (NGUI's `UICamera`
+   turns mouse drags into touches), and `Player.Update` bridges a held
+   Left/Right arrow or A/D into the same `DirectionWheel(true)` call the touch
+   handler uses, which is what starts `Moving()`. `DragSpin.Update` aims the
+   wheel at 90° (left) / 270° (right) to match the game's movement math.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -183,6 +202,14 @@ Two known, harmless export artifacts remain:
   PlayerPrefs location (`HKCU\Software\GameWhizzes\Fangz HD`).
 * Input uses NGUI touch handling with mouse fallbacks; the game is playable
   with a mouse. Multi-touch gestures without a mouse equivalent may not work.
+* **Controls:** click and drag the round direction wheel at the bottom-left to
+  walk (hold the drag left or right). Left/Right arrow or A/D also work as a
+  keyboard alternative. Jump and attack use the on-screen buttons; the mouse
+  can press them. All menus are mouse-driven.
+* **No Xbox 360 controller support.** The shipped game only enables NGUI's
+  controller navigation on PS3/Xbox 360 builds (`UICamera.useController`) and
+  gameplay reads the touch wheel only, never `Input.GetAxis`. A gamepad would
+  need new input mapping.
 
 ## What is in the project
 

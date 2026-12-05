@@ -3444,6 +3444,31 @@ public class Player : Actor
 		}
 	}
 
+	// Desktop keyboard fallback: mirrors DirectionWheelPressed() so that an
+	// arrow-key/D-key press starts the same Moving() job the on-screen wheel does.
+	private bool mDesktopWheelPressed;
+
+	private void Update()
+	{
+		if (Application.platform == RuntimePlatform.IPhonePlayer || Application.platform == RuntimePlatform.Android)
+		{
+			return;
+		}
+		bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
+		bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
+		bool pressed = (left && !right) || (right && !left);
+		if (pressed == mDesktopWheelPressed)
+		{
+			return;
+		}
+		if (!DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f))
+		{
+			mDesktopWheelPressed = pressed;
+			mIsDirectionWheelPressed = pressed;
+			DirectionWheel(pressed);
+		}
+	}
+
 	private void LateUpdate()
 	{
 		Vector3 position = mShadowTransform.position;
