@@ -42,11 +42,11 @@ public class ColliderDisplayText : MonoBehaviour
 		{
 			if (UICamera.currentTouchID == -1)
 			{
-				mText.Add(-10f + Random.value * -10f, Color.red, 0f);
+				mText.Add(-10f + UnityEngine.Random.value * -10f, Color.red, 0f);
 			}
 			else if (UICamera.currentTouchID == -2)
 			{
-				mText.Add(10f + Random.value * 10f, Color.green, 0f);
+				mText.Add(10f + UnityEngine.Random.value * 10f, Color.green, 0f);
 			}
 		}
 	}

@@ -122,7 +122,7 @@ public class NcDuplicator : NcEffectBehaviour
 			ncAutoDestruct.m_fLifeTime = m_fDuplicateLifeTime;
 		}
 		Vector3 position = gameObject.transform.position;
-		gameObject.transform.position = new Vector3(Random.Range(0f - m_RandomRange.x, m_RandomRange.x) + position.x, Random.Range(0f - m_RandomRange.y, m_RandomRange.y) + position.y, Random.Range(0f - m_RandomRange.z, m_RandomRange.z) + position.z);
+		gameObject.transform.position = new Vector3(UnityEngine.Random.Range(0f - m_RandomRange.x, m_RandomRange.x) + position.x, UnityEngine.Random.Range(0f - m_RandomRange.y, m_RandomRange.y) + position.y, UnityEngine.Random.Range(0f - m_RandomRange.z, m_RandomRange.z) + position.z);
 		gameObject.transform.position += m_AddStartPos;
 		gameObject.transform.localRotation *= Quaternion.Euler(m_AccumStartRot.x * (float)m_nCreateCount, m_AccumStartRot.y * (float)m_nCreateCount, m_AccumStartRot.z * (float)m_nCreateCount);
 		gameObject.name = gameObject.name + " " + m_nCreateCount;

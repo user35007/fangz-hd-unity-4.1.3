@@ -72,11 +72,11 @@ public class MrsSullivan : Enemy
 			StopJob(mBlinkJobId);
 			mBlinkJobId = StartJob(EnemyBlink(), true, true, false);
 		}
-		switch (Random.Range(0, 6))
+		switch (UnityEngine.Random.Range(0, 6))
 		{
 		case 4:
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			EnemyGenerator.IssueEnemies();
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails1", PlayMode.StopAll)));
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails2", PlayMode.StopAll)));
@@ -84,7 +84,7 @@ public class MrsSullivan : Enemy
 			break;
 		case 5:
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			EnemyGenerator.IssueEnemies();
 			StopJob(mBlinkJobId);
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("meat1", PlayMode.StopAll)));
@@ -99,7 +99,7 @@ public class MrsSullivan : Enemy
 			break;
 		}
 		PlayAnimation(IdleAnim);
-		yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 		mLastPos = mTransform.position;
 		if (mTransform.position.x < mPlayerTransform.position.x)
 		{
@@ -150,7 +150,7 @@ public class MrsSullivan : Enemy
 			}
 			if (waited)
 			{
-				yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+				yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 			}
 			if (!IsPlayerCloseEnoughToAttack(0f))
 			{
@@ -188,7 +188,7 @@ public class MrsSullivan : Enemy
 			mNavMeshAgent.Stop(true);
 		}
 		mIsDown = true;
-		switch (Random.Range(0, 2))
+		switch (UnityEngine.Random.Range(0, 2))
 		{
 		case 0:
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("jump01_01", PlayMode.StopAll)));
@@ -764,7 +764,7 @@ public class MrsSullivan : Enemy
 	protected override IEnumerator GetEnraged()
 	{
 		StopJob(mBlinkJobId);
-		switch (Random.Range(0, 5))
+		switch (UnityEngine.Random.Range(0, 5))
 		{
 		case 0:
 		case 1:
@@ -779,14 +779,14 @@ public class MrsSullivan : Enemy
 			break;
 		case 3:
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			EnemyGenerator.IssueEnemies();
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails1", PlayMode.StopAll)));
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails2", PlayMode.StopAll)));
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails3", PlayMode.StopAll)));
 			mBlinkJobId = StartJob(EnemyBlink());
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			mLastPos = mTransform.position;
 			if (mTransform.position.x < mPlayerTransform.position.x)
 			{
@@ -815,7 +815,7 @@ public class MrsSullivan : Enemy
 			break;
 		case 4:
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			EnemyGenerator.IssueEnemies();
 			StopJob(mBlinkJobId);
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("meat1", PlayMode.StopAll)));
@@ -829,7 +829,7 @@ public class MrsSullivan : Enemy
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("meat9", PlayMode.StopAll)));
 			mBlinkJobId = StartJob(EnemyBlink());
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			mLastPos = mTransform.position;
 			if (mTransform.position.x < mPlayerTransform.position.x)
 			{
@@ -869,9 +869,9 @@ public class MrsSullivan : Enemy
 		float randVal = 0f;
 		for (int n = 0; n < 15; n++)
 		{
-			randVal = Random.Range(0f, 1f);
-			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(Random.Range(-1.4f, 1.4f), 0f, Random.Range(-0.8f, 0.8f)));
-			yield return new WaitForSeconds(Random.Range(0.05f, 0.1f));
+			randVal = UnityEngine.Random.Range(0f, 1f);
+			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(UnityEngine.Random.Range(-1.4f, 1.4f), 0f, UnityEngine.Random.Range(-0.8f, 0.8f)));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.05f, 0.1f));
 		}
 		EnemyManagementSystem.Instance.GoneToHeaven(base.gameObject);
 		if (!EnemyManagementSystem.Instance.AreEnemiesOnScreen())

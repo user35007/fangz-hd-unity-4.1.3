@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class GooglePlayDownloader
 {
+#if UNITY_ANDROID
 	private const string Environment_MEDIA_MOUNTED = "mounted";
 
 	private static AndroidJavaClass detectAndroidJNI;
@@ -122,4 +123,32 @@ public class GooglePlayDownloader
 			obb_version = androidJavaObject2.Get<int>("versionCode");
 		}
 	}
+#else
+	// Desktop / other platforms: the OBB expansion files only exist on Android.
+	// The game's DownloadObb code calls RunningOnAndroid() first and skips the
+	// whole flow, but the members must still exist so the assembly compiles.
+	public static bool RunningOnAndroid()
+	{
+		return false;
+	}
+
+	public static string GetExpansionFilePath()
+	{
+		return null;
+	}
+
+	public static string GetMainOBBPath(string expansionFilePath)
+	{
+		return null;
+	}
+
+	public static string GetPatchOBBPath(string expansionFilePath)
+	{
+		return null;
+	}
+
+	public static void FetchOBB()
+	{
+	}
+#endif
 }

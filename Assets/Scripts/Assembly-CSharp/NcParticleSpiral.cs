@@ -111,15 +111,15 @@ public class NcParticleSpiral : NcEffectBehaviour
 
 	public void RandomizeEditor()
 	{
-		m_nNumberOfArms = Random.Range(1, 10);
-		m_nParticlesPerArm = Random.Range(20, 60);
-		m_fParticleSeparation = Random.Range(-0.3f, 0.3f);
-		m_fTurnDistance = Random.Range(-1.5f, 1.5f);
-		m_fVerticalTurnDistance = Random.Range(0f, 0.5f);
-		m_fOriginOffset = Random.Range(-3f, 3f);
-		m_fTurnSpeed = Random.Range(-180f, 180f);
-		m_fFadeValue = Random.Range(-1f, 1f);
-		m_fSizeValue = Random.Range(-2f, 2f);
+		m_nNumberOfArms = UnityEngine.Random.Range(1, 10);
+		m_nParticlesPerArm = UnityEngine.Random.Range(20, 60);
+		m_fParticleSeparation = UnityEngine.Random.Range(-0.3f, 0.3f);
+		m_fTurnDistance = UnityEngine.Random.Range(-1.5f, 1.5f);
+		m_fVerticalTurnDistance = UnityEngine.Random.Range(0f, 0.5f);
+		m_fOriginOffset = UnityEngine.Random.Range(-3f, 3f);
+		m_fTurnSpeed = UnityEngine.Random.Range(-180f, 180f);
+		m_fFadeValue = UnityEngine.Random.Range(-1f, 1f);
+		m_fSizeValue = UnityEngine.Random.Range(-2f, 2f);
 	}
 
 	private void Start()

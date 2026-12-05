@@ -437,7 +437,7 @@ public class Enemy : Actor
 					num = 0.7f;
 				}
 			}
-			if (Random.Range(0f, 1f) < ChanceOfSpawnInRage * num)
+			if (UnityEngine.Random.Range(0f, 1f) < ChanceOfSpawnInRage * num)
 			{
 				StopJob(mBlinkJobId);
 				AudioController.Play("Hiss");
@@ -515,7 +515,7 @@ public class Enemy : Actor
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(0.5f, 2.5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.5f));
 			if (mCurrentState == EnemyState.Idle || mCurrentState == EnemyState.Walk)
 			{
 				PlayAnimation(BlinkAnim);
@@ -587,7 +587,7 @@ public class Enemy : Actor
 		}
 		if (waited)
 		{
-			yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 		}
 		if (!IsPlayerCloseEnoughToAttack(0f))
 		{
@@ -714,7 +714,7 @@ public class Enemy : Actor
 			mBlinkJobId = StartJob(EnemyBlink(), true, true, false);
 		}
 		PlayAnimation(IdleAnim);
-		yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 		mLastPos = mTransform.position;
 		if (mTransform.position.x < mPlayerTransform.position.x)
 		{
@@ -784,7 +784,7 @@ public class Enemy : Actor
 				num = 0.7f;
 			}
 		}
-		if (Random.Range(0f, 1f) < ChanceOfEnragedWhenRepositioned * num)
+		if (UnityEngine.Random.Range(0f, 1f) < ChanceOfEnragedWhenRepositioned * num)
 		{
 			AudioController.Play("Hiss");
 			PlayAnimation(WalkInRageAnim);
@@ -939,7 +939,7 @@ public class Enemy : Actor
 	{
 		if (mCurrentEnergy > 0)
 		{
-			mAnimation[BurnAnim].normalizedTime = Random.Range(0f, 1f);
+			mAnimation[BurnAnim].normalizedTime = UnityEngine.Random.Range(0f, 1f);
 			PlayAnimation(BurnAnim);
 			bool gotFirstTime = false;
 			int firstTime = 0;
@@ -1108,7 +1108,7 @@ public class Enemy : Actor
 	{
 		if (mCurrentEnergy > 0)
 		{
-			mAnimation[PlasmaAnim].normalizedTime = Random.Range(0f, 1f);
+			mAnimation[PlasmaAnim].normalizedTime = UnityEngine.Random.Range(0f, 1f);
 			PlayAnimation(PlasmaAnim);
 			bool gotFirstTime = false;
 			int firstTime = 0;
@@ -1347,20 +1347,20 @@ public class Enemy : Actor
 
 	protected IEnumerator BloodDrops(MeleeHitType hitType, bool noExtraBlood, bool inCartoonPlane, bool halfTheInitialBlood = false)
 	{
-		int randVal = Random.Range(0, 4);
+		int randVal = UnityEngine.Random.Range(0, 4);
 		float randX = 0f;
 		float randY = 0f;
 		Transform parent = null;
 		if (randVal < 3)
 		{
-			randX = Random.Range(TorsoRandomMinX, TorsoRandomMaxX);
-			randY = Random.Range(TorsoRandomMinY, TorsoRandomMaxY);
+			randX = UnityEngine.Random.Range(TorsoRandomMinX, TorsoRandomMaxX);
+			randY = UnityEngine.Random.Range(TorsoRandomMinY, TorsoRandomMaxY);
 			parent = mTorsoTransform;
 		}
 		else
 		{
-			randX = Random.Range(HeadRandomMinX, HeadRandomMaxX);
-			randY = Random.Range(HeadRandomMinY, HeadRandomMaxY);
+			randX = UnityEngine.Random.Range(HeadRandomMinX, HeadRandomMaxX);
+			randY = UnityEngine.Random.Range(HeadRandomMinY, HeadRandomMaxY);
 			parent = mHeadTransform;
 		}
 		if (!halfTheInitialBlood)
@@ -1378,7 +1378,7 @@ public class Enemy : Actor
 			case MeleeHitType.Downward:
 			{
 				yield return new WaitForSeconds(0.1f);
-				float dirX5 = Random.Range(-0.05f, 0.05f);
+				float dirX5 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				float dirY5 = -0.05f;
 				randX += dirX5;
 				randY += dirY5;
@@ -1393,8 +1393,8 @@ public class Enemy : Actor
 			case MeleeHitType.Rightward:
 			{
 				yield return new WaitForSeconds(0.1f);
-				float dirX4 = Random.Range(-0.05f, 0.05f);
-				float dirY4 = Random.Range(-0.05f, 0.05f);
+				float dirX4 = UnityEngine.Random.Range(-0.05f, 0.05f);
+				float dirY4 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				randX += dirX4;
 				randY += dirY4;
 				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
@@ -1407,16 +1407,16 @@ public class Enemy : Actor
 			case MeleeHitType.KO:
 			{
 				yield return new WaitForSeconds(0.05f);
-				float dirX3 = Random.Range(-0.05f, 0.05f);
-				float dirY3 = Random.Range(-0.05f, 0.05f);
+				float dirX3 = UnityEngine.Random.Range(-0.05f, 0.05f);
+				float dirY3 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				randX += dirX3;
 				randY += dirY3;
 				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
 				yield return new WaitForSeconds(0.05f);
 				randX -= dirX3;
 				randY -= dirY3;
-				dirX3 = Random.Range(-0.05f, 0.05f);
-				dirY3 = Random.Range(-0.05f, 0.05f);
+				dirX3 = UnityEngine.Random.Range(-0.05f, 0.05f);
+				dirY3 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				randX += dirX3;
 				randY += dirY3;
 				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
@@ -1531,7 +1531,7 @@ public class Enemy : Actor
 
 	private IEnumerator KOAnimation()
 	{
-		int rand = Random.Range(0, 2);
+		int rand = UnityEngine.Random.Range(0, 2);
 		WeaponCollider.enabled = false;
 		EnemyCollider.enabled = false;
 		ShotgunCollider.enabled = false;
@@ -1594,7 +1594,7 @@ public class Enemy : Actor
 			}
 			Hittable = false;
 			mIsKO = true;
-			rand = Random.Range(0, KODeaths.Length);
+			rand = UnityEngine.Random.Range(0, KODeaths.Length);
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationsAndWait(KODeaths[rand].AnimationNames, PlayMode.StopAll)));
 		}
 		else
@@ -1604,7 +1604,7 @@ public class Enemy : Actor
 			case WeaponName.Bird:
 			case WeaponName.Bazooka:
 			{
-				int rand3 = Random.Range(0, 2);
+				int rand3 = UnityEngine.Random.Range(0, 2);
 				if (rand3 < 1)
 				{
 					KOMove = true;
@@ -1619,7 +1619,7 @@ public class Enemy : Actor
 			}
 			case WeaponName.Chainsaw:
 			{
-				int rand2 = Random.Range(0, 3);
+				int rand2 = UnityEngine.Random.Range(0, 3);
 				if (rand2 < 1)
 				{
 					KOMove = true;
@@ -1634,7 +1634,7 @@ public class Enemy : Actor
 				{
 					weapon = WeaponName.Katana;
 					KOMove = true;
-					rand = Random.Range(0, KODeaths.Length + ChoppedDeaths.Length);
+					rand = UnityEngine.Random.Range(0, KODeaths.Length + ChoppedDeaths.Length);
 				}
 				break;
 			}
@@ -1642,31 +1642,31 @@ public class Enemy : Actor
 			case WeaponName.Katana:
 			case WeaponName.Axe:
 			case WeaponName.Lightsaber:
-				rand = ((Random.Range(0, 3) >= 1) ? Random.Range(KODeaths.Length, KODeaths.Length + ChoppedDeaths.Length) : Random.Range(0, KODeaths.Length + ChoppedDeaths.Length));
+				rand = ((UnityEngine.Random.Range(0, 3) >= 1) ? UnityEngine.Random.Range(KODeaths.Length, KODeaths.Length + ChoppedDeaths.Length) : UnityEngine.Random.Range(0, KODeaths.Length + ChoppedDeaths.Length));
 				break;
 			default:
 				if (distToPlayer < 1.6f)
 				{
-					if (Random.Range(0, 3) < 2)
+					if (UnityEngine.Random.Range(0, 3) < 2)
 					{
-						rand = Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
+						rand = UnityEngine.Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
 						higherImpact = true;
 					}
 					else
 					{
-						rand = Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
+						rand = UnityEngine.Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
 						higherImpact = false;
 					}
 				}
-				else if (Random.Range(0, 3) < 2)
+				else if (UnityEngine.Random.Range(0, 3) < 2)
 				{
 					KOMove = false;
-					rand = Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
+					rand = UnityEngine.Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
 					higherImpact = false;
 				}
 				else
 				{
-					rand = Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
+					rand = UnityEngine.Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
 					higherImpact = true;
 				}
 				break;
@@ -1690,7 +1690,7 @@ public class Enemy : Actor
 				}
 				if (rand < 0)
 				{
-					rand = ((weapon == WeaponName.Axe || weapon == WeaponName.Katana || weapon == WeaponName.Lightsaber || weapon == WeaponName.Sword) ? Random.Range(0, ChoppedDeaths.Length) : ((!higherImpact) ? Random.Range(0, LowerImpactBlownDeaths.Length) : Random.Range(0, HigherImpactBlownDeaths.Length)));
+					rand = ((weapon == WeaponName.Axe || weapon == WeaponName.Katana || weapon == WeaponName.Lightsaber || weapon == WeaponName.Sword) ? UnityEngine.Random.Range(0, ChoppedDeaths.Length) : ((!higherImpact) ? UnityEngine.Random.Range(0, LowerImpactBlownDeaths.Length) : UnityEngine.Random.Range(0, HigherImpactBlownDeaths.Length)));
 				}
 				if (KOMove)
 				{
@@ -1740,17 +1740,17 @@ public class Enemy : Actor
 
 	protected void DeathBloodSplats()
 	{
-		float x = Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
-		float y = Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
+		float x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
+		float y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
 		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 2f, 1f, 0, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
-		x = Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
-		y = Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
+		x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
+		y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
 		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 2, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
-		x = Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
-		y = Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
+		x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
+		y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
 		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 0, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
-		x = Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
-		y = Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
+		x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
+		y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
 		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 2, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
 	}
 
@@ -1789,7 +1789,7 @@ public class Enemy : Actor
 	{
 		for (int i = 0; i < effects.Length; i++)
 		{
-			if (Random.Range(0f, 1f) < effects[i].AppearancePercentage)
+			if (UnityEngine.Random.Range(0f, 1f) < effects[i].AppearancePercentage)
 			{
 				StartJob(PlayParticleEffect(effects[i]));
 			}
@@ -1808,7 +1808,7 @@ public class Enemy : Actor
 		{
 			go.transform.localPosition += effect.Offset;
 			ParticleSystem ps = go.GetComponent<ParticleSystem>();
-			for (int i = 0; i < Random.Range(effect.MinParticles, effect.MaxParticles + 1); i++)
+			for (int i = 0; i < UnityEngine.Random.Range(effect.MinParticles, effect.MaxParticles + 1); i++)
 			{
 				ps.Emit(new ParticleSystem.Particle
 				{
@@ -1816,11 +1816,11 @@ public class Enemy : Actor
 					color = ps.startColor,
 					lifetime = ps.startLifetime,
 					position = effect.Bone.position,
-					randomSeed = (uint)Random.Range(0, int.MaxValue),
+					randomSeed = (uint)UnityEngine.Random.Range(0, int.MaxValue),
 					rotation = 0f,
 					size = ps.startSize,
 					startLifetime = ps.startLifetime,
-					velocity = new Vector3(Random.Range(effect.MinXForce * mTransform.localScale.x, effect.MaxXForce * mTransform.localScale.x), Random.Range(effect.MinYForce, effect.MaxYForce), Random.Range(-0.3f, 0.65f))
+					velocity = new Vector3(UnityEngine.Random.Range(effect.MinXForce * mTransform.localScale.x, effect.MaxXForce * mTransform.localScale.x), UnityEngine.Random.Range(effect.MinYForce, effect.MaxYForce), UnityEngine.Random.Range(-0.3f, 0.65f))
 				});
 			}
 			yield return new WaitForSeconds(4.5f);
@@ -1872,7 +1872,7 @@ public class Enemy : Actor
 		}
 		else
 		{
-			MeleeHitType mht = (MeleeHitType)Random.Range(0, 4);
+			MeleeHitType mht = (MeleeHitType)UnityEngine.Random.Range(0, 4);
 			StartJob(HitAnimation(mht, 0f));
 		}
 		yield break;
@@ -2052,10 +2052,10 @@ public class Enemy : Actor
 
 	protected virtual void IssueCollectable()
 	{
-		float num = Random.Range(0f, 1f);
+		float num = UnityEngine.Random.Range(0f, 1f);
 		if (num < ChanceOfCollectable)
 		{
-			num = Random.Range(0f, 1f);
+			num = UnityEngine.Random.Range(0f, 1f);
 			if (num < ChanceOfValuableCollectable)
 			{
 				EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position);

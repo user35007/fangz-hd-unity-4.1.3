@@ -47,7 +47,7 @@ public class FxmTestSingleMain : MonoBehaviour
 			}
 			for (int j = 0; j < m_nCreateCount; j++)
 			{
-				GameObject gameObject = (GameObject)Object.Instantiate(m_EffectPrefabs[m_nIndex], new Vector3(Random.Range(0f - num, num), 0f, Random.Range(0f - num, num)), Quaternion.identity);
+				GameObject gameObject = (GameObject)Object.Instantiate(m_EffectPrefabs[m_nIndex], new Vector3(UnityEngine.Random.Range(0f - num, num), 0f, UnityEngine.Random.Range(0f - num, num)), Quaternion.identity);
 				gameObject.transform.localScale = gameObject.transform.localScale * m_fCreateScale;
 				NcEffectBehaviour.PreloadTexture(gameObject);
 				gameObject.transform.parent = GetInstanceRoot().transform;

@@ -153,20 +153,16 @@ public class AtlasSwitch : MonoBehaviour
 				}
 				break;
 			case RunningResolution.SD:
-				Atlases[i].dummyAtlas.replacement = (UIAtlas)Resources.Load(Atlases[i].SDAtlas, typeof(UIAtlas));
-				Atlases[i].dummyAtlas.replacement.spriteMaterial.mainTexture = (Texture)Resources.Load(Atlases[i].SDAtlas, typeof(Texture));
+				ApplyAtlas(Atlases[i], Atlases[i].SDAtlas);
 				break;
 			case RunningResolution.UHD:
-				Atlases[i].dummyAtlas.replacement = (UIAtlas)Resources.Load(Atlases[i].UHDAtlas, typeof(UIAtlas));
-				Atlases[i].dummyAtlas.replacement.spriteMaterial.mainTexture = (Texture)Resources.Load(Atlases[i].UHDAtlas, typeof(Texture));
+				ApplyAtlas(Atlases[i], Atlases[i].UHDAtlas);
 				break;
 			case RunningResolution.HDLC:
-				Atlases[i].dummyAtlas.replacement = (UIAtlas)Resources.Load(Atlases[i].HDLowColorAtlas, typeof(UIAtlas));
-				Atlases[i].dummyAtlas.replacement.spriteMaterial.mainTexture = (Texture)Resources.Load(Atlases[i].HDLowColorAtlas, typeof(Texture));
+				ApplyAtlas(Atlases[i], Atlases[i].HDLowColorAtlas);
 				break;
 			default:
-				Atlases[i].dummyAtlas.replacement = (UIAtlas)Resources.Load(Atlases[i].HDAtlas, typeof(UIAtlas));
-				Atlases[i].dummyAtlas.replacement.spriteMaterial.mainTexture = (Texture)Resources.Load(Atlases[i].HDAtlas, typeof(Texture));
+				ApplyAtlas(Atlases[i], Atlases[i].HDAtlas);
 				break;
 			}
 		}
@@ -189,16 +185,16 @@ public class AtlasSwitch : MonoBehaviour
 				}
 				break;
 			case RunningResolution.SD:
-				Fonts[i].dummyFont.replacement = (UIFont)Resources.Load(Fonts[i].SDFont, typeof(UIFont));
+				ApplyFont(Fonts[i], Fonts[i].SDFont);
 				break;
 			case RunningResolution.UHD:
-				Fonts[i].dummyFont.replacement = (UIFont)Resources.Load(Fonts[i].UHDFont, typeof(UIFont));
+				ApplyFont(Fonts[i], Fonts[i].UHDFont);
 				break;
 			case RunningResolution.HDLC:
-				Fonts[i].dummyFont.replacement = (UIFont)Resources.Load(Fonts[i].HDLowColorFont, typeof(UIFont));
+				ApplyFont(Fonts[i], Fonts[i].HDLowColorFont);
 				break;
 			default:
-				Fonts[i].dummyFont.replacement = (UIFont)Resources.Load(Fonts[i].HDFont, typeof(UIFont));
+				ApplyFont(Fonts[i], Fonts[i].HDFont);
 				break;
 			}
 		}
@@ -245,7 +241,7 @@ public class AtlasSwitch : MonoBehaviour
 			case RunningResolution.SD:
 				if (!Materials[i].AndroidDontChangeShader)
 				{
-					Texture texture2 = (Texture)Resources.Load(Materials[i].SDTexture + " mask", typeof(Texture));
+					Texture texture2 = LoadRes<Texture>(Materials[i].SDTexture + " mask");
 					if (texture2 != null)
 					{
 						Materials[i].dummyMaterial.shader = Shader.Find("==/Alpha Green");
@@ -256,12 +252,12 @@ public class AtlasSwitch : MonoBehaviour
 						Materials[i].dummyMaterial.shader = Shader.Find("tk2d/BlendVertexColor");
 					}
 				}
-				Materials[i].dummyMaterial.mainTexture = (Texture)Resources.Load(Materials[i].SDTexture, typeof(Texture));
+				ApplyMaterialTexture(Materials[i], Materials[i].SDTexture);
 				continue;
 			case RunningResolution.UHD:
 				if (!Materials[i].AndroidDontChangeShader)
 				{
-					Texture texture = (Texture)Resources.Load(Materials[i].UHDTexture + " mask", typeof(Texture));
+					Texture texture = LoadRes<Texture>(Materials[i].UHDTexture + " mask");
 					if (texture != null)
 					{
 						Materials[i].dummyMaterial.shader = Shader.Find("==/Alpha Green");
@@ -272,12 +268,12 @@ public class AtlasSwitch : MonoBehaviour
 						Materials[i].dummyMaterial.shader = Shader.Find("tk2d/BlendVertexColor");
 					}
 				}
-				Materials[i].dummyMaterial.mainTexture = (Texture)Resources.Load(Materials[i].UHDTexture, typeof(Texture));
+				ApplyMaterialTexture(Materials[i], Materials[i].UHDTexture);
 				continue;
 			case RunningResolution.HDLC:
 				if (!Materials[i].AndroidDontChangeShader)
 				{
-					Texture texture3 = (Texture)Resources.Load(Materials[i].HDLowColorTexture + " mask", typeof(Texture));
+					Texture texture3 = LoadRes<Texture>(Materials[i].HDLowColorTexture + " mask");
 					if (texture3 != null)
 					{
 						Materials[i].dummyMaterial.shader = Shader.Find("==/Alpha Green");
@@ -288,12 +284,12 @@ public class AtlasSwitch : MonoBehaviour
 						Materials[i].dummyMaterial.shader = Shader.Find("tk2d/BlendVertexColor");
 					}
 				}
-				Materials[i].dummyMaterial.mainTexture = (Texture)Resources.Load(Materials[i].HDLowColorTexture, typeof(Texture));
+				ApplyMaterialTexture(Materials[i], Materials[i].HDLowColorTexture);
 				continue;
 			}
 			if (!Materials[i].AndroidDontChangeShader)
 			{
-				Texture texture4 = (Texture)Resources.Load(Materials[i].HDTexture + " mask", typeof(Texture));
+				Texture texture4 = LoadRes<Texture>(Materials[i].HDTexture + " mask");
 				if (texture4 != null)
 				{
 					Materials[i].dummyMaterial.shader = Shader.Find("==/Alpha Green");
@@ -304,7 +300,118 @@ public class AtlasSwitch : MonoBehaviour
 					Materials[i].dummyMaterial.shader = Shader.Find("tk2d/BlendVertexColor");
 				}
 			}
-			Materials[i].dummyMaterial.mainTexture = (Texture)Resources.Load(Materials[i].HDTexture, typeof(Texture));
+			ApplyMaterialTexture(Materials[i], Materials[i].HDTexture);
+		}
+	}
+
+	private static T LoadRes<T>(string path) where T : Object
+	{
+		if (string.IsNullOrEmpty(path))
+		{
+			return null;
+		}
+		Object obj = Resources.Load(path, typeof(T));
+		if (obj is T)
+		{
+			return (T)(object)obj;
+		}
+		string lower = path.ToLowerInvariant();
+		if (lower != path)
+		{
+			obj = Resources.Load(lower, typeof(T));
+			if (obj is T)
+			{
+				return (T)(object)obj;
+			}
+		}
+		int num = lower.LastIndexOf('/');
+		if (num <= 0)
+		{
+			return null;
+		}
+		string folder = lower.Substring(0, num);
+		string assetName = lower.Substring(num + 1);
+		Object[] all = Resources.LoadAll(folder);
+		if (all == null)
+		{
+			return null;
+		}
+		for (int i = 0; i < all.Length; i++)
+		{
+			if (all[i] == null || !string.Equals(all[i].name, assetName, System.StringComparison.OrdinalIgnoreCase))
+			{
+				continue;
+			}
+			if (all[i] is T)
+			{
+				return (T)(object)all[i];
+			}
+			GameObject go = all[i] as GameObject;
+			if (go != null)
+			{
+				Object component = go.GetComponent(typeof(T));
+				if (component is T)
+				{
+					return (T)(object)component;
+				}
+			}
+		}
+		return null;
+	}
+
+	private static void ApplyAtlas(AtlasSet set, string path)
+	{
+		if (set == null || set.dummyAtlas == null)
+		{
+			return;
+		}
+		UIAtlas atlas = LoadRes<UIAtlas>(path);
+		if (atlas == null)
+		{
+			Debug.LogWarning("[AtlasSwitch] atlas not found: " + path);
+			return;
+		}
+		set.dummyAtlas.replacement = atlas;
+		Texture texture = LoadRes<Texture>(path);
+		if (texture == null)
+		{
+			texture = LoadRes<Texture>(path + " texture");
+		}
+		if (texture != null && atlas.spriteMaterial != null)
+		{
+			atlas.spriteMaterial.mainTexture = texture;
+		}
+	}
+
+	private static void ApplyFont(FontSet set, string path)
+	{
+		if (set == null || set.dummyFont == null)
+		{
+			return;
+		}
+		UIFont font = LoadRes<UIFont>(path);
+		if (font == null)
+		{
+			Debug.LogWarning("[AtlasSwitch] font not found: " + path);
+			return;
+		}
+		set.dummyFont.replacement = font;
+	}
+
+	private static void ApplyMaterialTexture(MaterialSet set, string path)
+	{
+		if (set == null || set.dummyMaterial == null)
+		{
+			return;
+		}
+		Texture texture = LoadRes<Texture>(path);
+		if (texture == null)
+		{
+			texture = LoadRes<Texture>(path + " texture");
+		}
+		if (texture != null)
+		{
+			set.dummyMaterial.mainTexture = texture;
 		}
 	}
 

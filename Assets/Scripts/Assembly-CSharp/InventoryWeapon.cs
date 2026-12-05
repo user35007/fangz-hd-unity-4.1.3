@@ -64,7 +64,7 @@ public class InventoryWeapon
 	{
 		if (CriticalHitChance != null)
 		{
-			float num = Random.Range(0f, 1f);
+			float num = UnityEngine.Random.Range(0f, 1f);
 			if (num <= CriticalHitChance[CurrentLevel - 1])
 			{
 				return true;

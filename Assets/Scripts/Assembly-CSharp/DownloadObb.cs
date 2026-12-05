@@ -13,6 +13,9 @@ public class DownloadObb : MonoBehaviour
 	{
 		if (!GooglePlayDownloader.RunningOnAndroid())
 		{
+			// Desktop/console: there are no OBB expansion files. Continue with
+			// the same scene the Android build loads once the OBB is present.
+			Application.LoadLevel("Intro");
 			return;
 		}
 		expPath = GooglePlayDownloader.GetExpansionFilePath();

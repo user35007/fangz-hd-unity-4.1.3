@@ -64,7 +64,7 @@ public class LevelLoader : MonoBehaviour
 	private IEnumerator FadeInText()
 	{
 		int tip;
-		for (tip = Random.Range(0, DataManager.Instance.Tips.Length); tip == mLastTip; tip = Random.Range(0, DataManager.Instance.Tips.Length))
+		for (tip = UnityEngine.Random.Range(0, DataManager.Instance.Tips.Length); tip == mLastTip; tip = UnityEngine.Random.Range(0, DataManager.Instance.Tips.Length))
 		{
 		}
 		mLastTip = tip;

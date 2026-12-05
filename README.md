@@ -1,124 +1,187 @@
-# Fangz HD — reconstructed Unity 4.1.3f3 project
+# Fangz HD — reconstructed Unity project (Windows x64)
 
-This folder is a best-effort reconstruction of the Android game **Fangz HD**
-(`com.gamewhizzes.fangzHD`, Unity 4.1.3f3) as a buildable Windows Standalone
-Unity project.
+This repository is a best-effort reconstruction of the Android game **Fangz HD**
+(`com.gamewhizzes.fangzHD`, originally Unity 4.1.3f3), rebuilt as a Windows
+Standalone Unity project.
 
 It was produced by decompiling the shipped APK/OBB data, recovering every
-serialized asset (scenes, prefabs, textures, audio, animations, meshes,
-fonts, shaders, materials) and decompiling the managed assemblies back to C#.
-Script GUIDs in the asset files match the `.meta` files, so MonoBehaviour
-references resolve the same way they did in the original game.
+serialized asset (scenes, prefabs, textures, audio, animations, meshes, fonts,
+shaders, materials) and decompiling the managed assemblies back to C#. Script
+GUIDs in the asset files match the `.meta` files, so MonoBehaviour references
+resolve the same way they did in the original game.
+
+## Branches
+
+| Branch | Editor | State |
+| --- | --- | --- |
+| `main` | Unity 4.1.3f3 | Pristine reconstruction. Every asset byte-for-byte as exported; scripts verified against the real 4.1.3 assemblies. Not built (4.1.3 rejected the available license). |
+| `unity-4.5` | Unity 4.5.4f1 | This branch. Project upgraded to 4.5, desktop port fixes applied, **compiles with 0 errors and builds a working 64-bit Windows player**. |
+
+Use `main` if you want the untouched export; use `unity-4.5` if you want to
+build and play.
 
 ## Requirements
 
-* Unity **4.1.3f3** (the exact editor version recorded in
-  `ProjectSettings/ProjectVersion.txt`).
-  Installer: `UnitySetup-4.1.3.exe` (x86, ~660 MB).
-* Windows 7/8/10/11 (the 32-bit editor runs on 64-bit Windows).
-* ~4 GB free disk space for the project, plus ~2 GB for a build.
+* Unity **4.5.4f1** (x86 editor, ~28 MB `Unity.exe`).
+  The 64-bit Windows player target requires a **Pro** license; the 32-bit
+  target works with a standard Unity 4 license.
+* Windows 7/8/10/11. The 32-bit editor runs on 64-bit Windows.
+* ~4 GB free disk space for the project, ~2.8 GB for the build.
+* A **legacy Unity 4 serial**. Unity Personal licensing only covers 2019.4+;
+  Unity 4.x cannot be activated with a modern account. A valid
+  `Unity_v4.x.ulf` in `C:\ProgramData\Unity\` is enough for batch mode.
+  (The 4.x license file is `Unity_v4.x.ulf`, not `Unity_lic.ulf`.)
 
-### Unity 4 licensing caveat (important)
+## Building
 
-Unity Personal/NUL licensing only activates **2019.4 and newer**. Unity 4.x
-requires a **legacy serial number**, which Unity no longer issues to new
-accounts. An unactivated 4.1.3f3 editor refuses to run batchmode:
+### In the editor
 
-```
-Unity has not been activated with a valid License.
-You must activate Unity with a valid license before running batchmode.
-```
+1. Open the folder that contains `Assets/` and `ProjectSettings/`.
+2. Choose **Fangz → Build Windows Player**.
+   * On Unity 4.5+ this automatically selects `StandaloneWindows64`.
+   * **Fangz → Build Windows Player (32-bit)** forces the 32-bit target.
+3. The player is written to `Build/FangzHD.exe` with `Build/FangzHD_Data/`.
 
-The build script detects that message and exits with a clear prompt instead of
-leaving a half-finished build. If you already own a legacy Unity 4 serial,
-everything in this project is ready to build with the original editor.
-Otherwise use the modern-editor fallback described below.
-
-## Building (Unity 4.1.3f3)
-
-1. Install Unity 4.1.3f3 and activate it with a legacy serial.
-2. Open this folder (the one that contains `Assets/` and `ProjectSettings/`).
-3. In the editor, choose **Fangz → Build Windows Player (32-bit)**.
-
-   The helper also provides **Fangz → Configure Windows Player**, which applies
-   desktop player settings (1920×1080 fullscreen, run-in-background,
-   company/product names) without changing any assets.
-
-Or build from the command line:
+### From the command line
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Build-Windows.ps1
 ```
 
-`Build-Windows.ps1` locates `Unity.exe` (or accepts `-Unity <path>`), runs a
-batch-mode build and reports success/failure. The player is written to
-`Build/FangzHD.exe` with its `FangzHD_Data` folder next to it. `-OpenEditor`
-just opens the project. `Build/` is not checked in.
+`Build-Windows.ps1` finds `Unity.exe` (or accepts `-Unity <path>`), runs a
+batch-mode build and reports success/failure. `-OpenEditor` just opens the
+project. `Build/` is not checked in.
 
-**Build target:** Unity 4.1 exposes only `BuildTarget.StandaloneWindows`, which
-is a **32-bit** player. It runs on 64-bit Windows; it cannot use more than
-~2 GB of RAM. On Unity 5+ the same script still builds 32-bit; change
-`StandaloneWindows` to `StandaloneWindows64` if you want a 64-bit player.
+### Build output
+
+* `Build/FangzHD.exe` — 64-bit Windows player (~14 MB).
+* `Build/FangzHD_Data/` — ~1.8 GB, of which `resources.assets` is ~1.4 GB.
+
+Unity 4 writes the length of a serialized file into a **signed 32-bit** header
+field. If `resources.assets` passes 2 GB the value wraps negative and the
+player silently refuses the entire file: scene assets still load, but *every*
+`Resources.Load` returns `null` (the main menu renders white and untextured).
+The level atlases must therefore stay compressed (see item 10 below) so this
+file remains under the limit. The 64-bit target is still recommended because
+the loaded working set is large.
+
+The build takes about 4 minutes on a modern machine (after the first import).
+
+## What was changed for the Windows port
+
+The Unity upgrade itself (opening the project in 4.5.4f1) re-serialized 918
+assets, almost all animation clips, and upgraded `ProjectSettings/`. On top of
+that, the following source changes were needed. None of them changes gameplay;
+they only make the decompiled code compile with Unity 4.5's older C# compiler
+and the desktop player's smaller `UnityEngine.dll`.
+
+1. **`UnityScript.Lang.Array` removal** — `QuickEdit_VertHandleScript.cs` used
+   the UnityScript runtime array, which does not exist once everything is C#.
+   Replaced with an equivalent `List<int>` implementation.
+2. **`Random` ambiguity** — Unity 4.5's `mcs` treats `Random.Range` as
+   ambiguous between `System.Random` and `UnityEngine.Random` when a file
+   imports both `System` and `UnityEngine`. All 273 unqualified `Random.*`
+   accesses in 43 files are now `UnityEngine.Random.*`.
+3. **Enum arithmetic** — `UIButtonPlayAnimation.cs` had `0 - playDirection`;
+   the compiler rejects subtracting an enum. Changed to
+   `-(int)playDirection` (identical result).
+4. **Mobile-only APIs on desktop** — the desktop player reference assembly
+   omits `AndroidJavaClass`/`AndroidJNI`, `TouchScreenKeyboard` and `Handheld`.
+   The Android implementations are kept under `#if UNITY_ANDROID` /
+   `#if UNITY_ANDROID || UNITY_IPHONE`, with desktop fallbacks:
+   * `GooglePlayDownloader.cs` — desktop stubs return `null`/`false`/no-op;
+     the game's `DownloadObb` check already skipped this path.
+   * `ParamsGetter.cs` — desktop uses `SystemInfo.maxTextureSize`.
+   * `UIInput.cs` — touch keyboard code is mobile-only; desktop typing uses
+     the existing `OnInput` path.
+   * `SplashScreen.cs`, `Mortok.cs` — `Handheld.PlayFullScreenMovie` is
+     mobile-only (it was already a no-op on desktop).
+5. **Desktop startup** — the first build-settings scene, `androidLoader`,
+   contains only `DownloadObb`, which returned immediately off-Android and
+   left a black screen. On non-Android platforms it now loads `Intro`, the
+   same scene the Android flow loads once the OBB is present. The chain is
+   `Intro → Intro2 → MainMenu`.
+6. **Build helper** — `Assets/Editor/BuildWindows.cs` selects
+   `StandaloneWindows64` when the editor provides it, disables the standalone
+   resolution dialog, and keeps the 32-bit menu item as a fallback.
+7. **GLES-only shaders** — three shaders were exported with GLES program
+   subshaders only, which Unity 4.5 reports as *Shader Unsupported* on desktop
+   (everything using them rendered flat white). They were rewritten as
+   equivalent Cg shaders, keeping the original shader names, properties and
+   `.meta` GUIDs so every material reference still resolves:
+   * `Assets/Shader/AlphaGreenShader.shader` (`==/Alpha Green`)
+   * `Assets/Shader/BlendVertexColor.shader` (`tk2d/BlendVertexColor`)
+   * `Assets/Shader/ParticleAdditive.shader` (`AngryBots/Particle/Additive`)
+8. **Material shader links** — 83 of 201 materials had been re-serialized by
+   the 4.5 import while their shader GUID was unresolvable, so they stored
+   `Hidden/InternalErrorShader`. They were re-pointed at the corrected shaders
+   (the `.mat` files on disk already carried the right GUIDs; only the cached
+   object link was stale). The three shaders are also listed in
+   `ProjectSettings/GraphicsSettings.asset` under *Always Included Shaders* so
+   the build cannot strip them.
+9. **Duplicate `Resources` names** — the export keeps several assets that share
+   one `Resources` path, e.g. `Main menu atlas UHD.mat`, `.png` and `.prefab`
+   in the same folder. Unity's resource index stores one object per path, so
+   `Resources.Load(path, typeof(Texture))` returned the material and the atlas
+   prefab came back `null`; `AtlasSwitch` then threw and the whole UI stayed
+   untextured. 104 colliding textures were renamed to `<name> texture.png` and
+   87 colliding materials to `<name> material.mat` (GUIDs and `.meta` files
+   preserved, so all references stay valid). `AtlasSwitch` also gained a small
+   `LoadRes<T>` helper that tries the serialized path, its lowercase form, the
+   `" texture"` variant and finally `Resources.LoadAll(folder)`, picking the
+   object of the requested type.
+10. **The 2 GB `resources.assets` limit** — with the level atlases as RGBA32 the
+   file was 2.52 GB. Unity 4 stores the serialized-file length in a signed
+   32-bit field, so it wrapped to a negative number and the player ignored the
+   whole file: `Resources.Load` returned `null` for every path (menu white,
+   fonts and atlases missing), while scene-referenced assets still rendered.
+   The 168 atlases under `Assets/Resources/materials/levels` are now imported
+   as **DXT1** (150 opaque) or **DXT5** (18 with alpha) at the same 4096/2048
+   resolution. That keeps the native art resolution and brings
+   `resources.assets` to ~1.4 GB, well under the limit.
+
+`ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
 ## What was verified
 
-* Export: 1,768 MB / 6,715 files, 34 scenes, 170 prefabs, 575 PNG, 436 WAV,
-  22 MP3, 1,220 animation clips, 12 shaders, **0 serialization layout errors**.
-* Scene scripts: 23,463 MonoBehaviour blocks, **0 references to unknown script
-  GUIDs**; values such as `mText: LOADING...` and colours are present.
-* Asset references: every `guid:` in scenes, prefabs, materials, animations
-  and `.asset` files resolves to a `.meta` in this project (0 unresolved).
-* Scripts: compiled with a C# 4 compiler against the real Unity 4.1.3
-  `UnityEngine.dll`, the game's `mscorlib`/`System`/`System.Core`, P31RestKit,
-  SmoothMoves_Runtime, UnityScript.Lang and Boo.Lang:
-  firstpass (C# + UnityScript) **0 errors**, main (C# + UnityScript)
-  **0 errors**.
-* Editor scripts: `Assets/Editor/*.cs` compiled against the real Unity 4.1.3
-  `UnityEditor.dll` — **0 errors**.
-* Not verified: an actual in-editor import/build, because that requires an
-  activated Unity 4.1.3 license (see above).
+* Reconstruction (on `main`): 1,768 MB / 6,715 files, 34 scenes, 170 prefabs,
+  575 PNG, 436 WAV, 22 MP3, 1,220 animation clips, 12 shaders,
+  **0 serialization layout errors**. 23,463 MonoBehaviour blocks, **0 unknown
+  script GUIDs**, **0 unresolved asset GUIDs**. Values such as
+  `mText: LOADING...` are present.
+* Unity 4.5.4 import + script compilation: **0 errors**.
+* Player build: `BuildPipeline.BuildPlayer` succeeded (exit 0), 64-bit PE
+  (`machine 0x8664`), 14 MB executable, 2,779 MB build tree.
+* Runtime smoke test: the player starts, initializes D3D9/Mono, loads
+  `Intro → Intro2 → MainMenu`, and renders the main menu.
 
-Two decompiler artifacts were fixed by hand, because otherwise Unity could not
-compile them:
+Two known, harmless export artifacts remain:
 
-1. `Assets/Scripts/Assembly-CSharp/NcInterpolate.cs` — two calls in the
-   compiler-generated iterator classes used an ILSpy-flattened method name
-   (`System_002E...GetEnumerator`). Replaced with
-   `((IEnumerable<float>)this).GetEnumerator()`.
-2. Removed `Properties/AssemblyInfo.cs` from `Assembly-UnityScript` and
-   `Assembly-UnityScript-firstpass`. Unity merges all `.cs` files into
-   `Assembly-CSharp`, so the duplicate `[assembly: AssemblyVersion]` caused
-   CS0579.
+* 28 level-scene objects have `m_Script: {fileID: 0}`. Their script pointer is
+  null in the shipped Android data too, so Unity reports "missing script"
+  exactly like the original. This is the source of the 28 build warnings
+  (`Script attached to 'GameDrawManager' ... is missing`).
+* 4,384 of 23,463 MonoBehaviour blocks have a 0-byte payload in the original
+  data (mostly DLL-based components). They are genuinely empty, not data loss.
 
-Also removed two empty shim assemblies (`System.Runtime.CompilerServices.Unsafe.dll`,
-`System.Runtime.InteropServices.dll`) that AssetRipper generated but nothing
-references; they would have been dead weight in a .NET 3.5 project.
+## Runtime behaviour on desktop
 
-## Modern Unity fallback (not verified)
-
-Unity 2019.4 LTS / 2021.3 LTS can open Unity 4 projects and upgrade them on
-first import, and those versions activate with a normal Unity Personal
-license. Expect to spend time on porting work:
-
-* The decompiled C# targets Unity 4 / .NET 3.5 APIs. `Application.LoadLevel`,
-  `WWW`, `GameObject.active`, `SetActiveRecursively`, `Random.RandomRange`
-  and similar are obsolete or removed in newer versions.
-* NGUI 3.x and tk2d code in this project targets Unity 4 APIs; most of it
-  should still compile, but check the console.
-* Shaders are exported from the original ShaderLab text; newer shader
-  compilers are stricter than 4.1's.
-* Old `.anim`, `.mat` and `.prefab` data is upgraded by Unity on import;
-  watch for upgrade warnings.
-* `Packages/manifest.json` exists but is ignored by Unity 4.1 and harmless in
-  modern editors.
-
-This path is a porting exercise, not a one-click build.
+* The intro/end `.m4v` movies do not play (mobile-only API); the game
+  continues to `Intro2 → MainMenu`.
+* The OBB download/expansion check is skipped; the OBB content is already
+  merged into the project.
+* Online/telemetry paths degrade gracefully or fail silently without a
+  network; the core game is offline.
+* Saves use `EncryptedPlayerPrefs` and are stored in the standard Unity
+  PlayerPrefs location (`HKCU\Software\GameWhizzes\Fangz HD`).
+* Input uses NGUI touch handling with mouse fallbacks; the game is playable
+  with a mouse. Multi-touch gestures without a mouse equivalent may not work.
 
 ## What is in the project
 
-* `Assets/scenes/…` — all 34 scenes from `EditorBuildSettings.asset`,
-  enabled in the original order (androidLoader, Intro, Intro2, MainMenu,
-  levelLoader, then the level scenes).
+* `Assets/scenes/…` — all 34 scenes from `EditorBuildSettings.asset`, enabled
+  in the original order (androidLoader, Intro, Intro2, MainMenu, levelLoader,
+  then the level scenes).
 * `Assets/Resources/…` — the bulk of the game content, exactly where the
   original code loads it from: audio (`sounds/fx/22khz`, `44khz`), NGUI and
   tk2d atlases, fonts, materials, level data. 3,872 files.
@@ -137,23 +200,7 @@ This path is a porting exercise, not a one-click build.
 * `Assets/StreamingAssets/intro.m4v`, `end.m4v` — the two movies the game
   plays through `Handheld.PlayFullScreenMovie`.
 * `ProjectSettings/` — reconstructed project settings, including the scene
-  list, `Game Whizzes` / `Fangz HD` names and 1280×720 defaults.
-
-### Runtime behaviour on desktop
-
-* `Handheld.PlayFullScreenMovie("intro.m4v"/"end.m4v")` is a no-op on
-  desktop platforms, so the intro/end movies do not play. Gameplay continues
-  normally; the files are included in case you want to play them yourself or
-  replace the calls.
-* `DownloadObb` / `GooglePlayDownloader` code returns immediately when the
-  platform is not Android, so the OBB check is skipped (the OBB content is
-  already merged into the project).
-* Online/telemetry paths degrade gracefully or fail silently without a
-  network; the core game is offline.
-* Saves use `EncryptedPlayerPrefs` and are stored in the standard Unity
-  PlayerPrefs location.
-* Input uses NGUI touch handling with mouse fallbacks; the game is playable
-  with a mouse. Multi-touch gestures without a mouse equivalent may not work.
+  list, `Game Whizzes` / `Fangz HD` names and the 4.5 player settings.
 
 ## How this was produced (for reproducibility)
 
@@ -163,26 +210,16 @@ This path is a porting exercise, not a one-click build.
   AssetRipper 2.0.0 (Unity 4.1.3f3 project target, script content level 2,
   shaders as YAML, textures as PNG, audio in native formats, prefab
   outlining disabled, assembly publicizing disabled).
-* No asset values were edited by hand. The exported project is the
-  unmodified reconstruction; the only additions are this README,
+* No asset values were edited by hand. The reconstruction on `main` is the
+  unmodified export; the only additions there are this README,
   `Assets/Editor/BuildWindows.cs`, `Build-Windows.ps1` and the two
   StreamingAssets movies.
 
 ### Note on "layout mismatched" errors
 
-During reconstruction, AssetRipper's "Publicize Assemblies" option must
-stay **off** for this game. Publicizing rewrites the managed assemblies in
-memory, which changes the serialized-field layout AssetRipper computes for
+During reconstruction, AssetRipper's "Publicize Assemblies" option must stay
+**off** for this game. Publicizing rewrites the managed assemblies in memory,
+which changes the serialized-field layout AssetRipper computes for
 MonoBehaviours and causes every component with `[SerializeField]` private
-fields to be exported empty. The project in this folder was exported with
-publicizing disabled.
-
-Some MonoBehaviour blocks are legitimately empty: 4,384 of 23,463 blocks
-correspond to components whose original serialized payload is 0 bytes
-(mostly `SmoothMoves.AnimationBoneCollider` and other DLL-based components
-that store no data). That is how the shipped game stores them, not data loss.
-
-28 objects (one in each level scene) have `m_Script: {fileID: 0}`. Their
-`m_Script` pointer is null in the shipped Android data as well (a script that
-was removed before the build), so Unity shows them as "Missing (Mono Script)"
-exactly like the original. Nothing was dropped in export.
+fields to be exported empty. The project was exported with publicizing
+disabled.

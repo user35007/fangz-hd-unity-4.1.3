@@ -113,7 +113,7 @@ public class FinanceBoss : Enemy
 		}
 		EnemyGenerator.IssueEnemies();
 		PlayAnimation(IdleAnim);
-		yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 		mLastPos = mTransform.position;
 		if (mTransform.position.x < mPlayerTransform.position.x)
 		{
@@ -162,7 +162,7 @@ public class FinanceBoss : Enemy
 		}
 		if (waited)
 		{
-			yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 		}
 		if (!IsPlayerCloseEnoughToAttack(0f))
 		{
@@ -182,7 +182,7 @@ public class FinanceBoss : Enemy
 				mNavMeshAgent.Stop(true);
 			}
 			FacePlayer();
-			switch (Random.Range(0, 2))
+			switch (UnityEngine.Random.Range(0, 2))
 			{
 			case 0:
 				yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("punch1", PlayMode.StopAll)));
@@ -229,7 +229,7 @@ public class FinanceBoss : Enemy
 				mNavMeshAgent.Stop(true);
 			}
 			FacePlayer();
-			switch (Random.Range(0, 2))
+			switch (UnityEngine.Random.Range(0, 2))
 			{
 			case 0:
 				yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("graph1", PlayMode.StopAll)));
@@ -857,7 +857,7 @@ public class FinanceBoss : Enemy
 	protected override IEnumerator GetEnraged()
 	{
 		StopJob(mBlinkJobId);
-		switch (Random.Range(0, 5))
+		switch (UnityEngine.Random.Range(0, 5))
 		{
 		case 0:
 		case 1:
@@ -872,14 +872,14 @@ public class FinanceBoss : Enemy
 			break;
 		case 3:
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			EnemyGenerator.IssueEnemies();
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails1", PlayMode.StopAll)));
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails2", PlayMode.StopAll)));
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("nails3", PlayMode.StopAll)));
 			mBlinkJobId = StartJob(EnemyBlink());
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			mLastPos = mTransform.position;
 			if (mTransform.position.x < mPlayerTransform.position.x)
 			{
@@ -908,7 +908,7 @@ public class FinanceBoss : Enemy
 			break;
 		case 4:
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			EnemyGenerator.IssueEnemies();
 			StopJob(mBlinkJobId);
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("meat1", PlayMode.StopAll)));
@@ -922,7 +922,7 @@ public class FinanceBoss : Enemy
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("meat9", PlayMode.StopAll)));
 			mBlinkJobId = StartJob(EnemyBlink());
 			PlayAnimation(IdleAnim);
-			yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 			mLastPos = mTransform.position;
 			if (mTransform.position.x < mPlayerTransform.position.x)
 			{
@@ -962,9 +962,9 @@ public class FinanceBoss : Enemy
 		float randVal = 0f;
 		for (int n = 0; n < 15; n++)
 		{
-			randVal = Random.Range(0f, 1f);
-			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(Random.Range(-1.4f, 1.4f), 0f, Random.Range(-1.5f, 0.8f)));
-			yield return new WaitForSeconds(Random.Range(0.05f, 0.1f));
+			randVal = UnityEngine.Random.Range(0f, 1f);
+			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(UnityEngine.Random.Range(-1.4f, 1.4f), 0f, UnityEngine.Random.Range(-1.5f, 0.8f)));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.05f, 0.1f));
 		}
 		EnemyManagementSystem.Instance.GoneToHeaven(base.gameObject);
 		if (!EnemyManagementSystem.Instance.AreEnemiesOnScreen())

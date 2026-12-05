@@ -207,7 +207,7 @@ public class NcSpriteAnimation : NcEffectAniBehaviour
 		}
 		if (m_PlayMode == PLAYMODE.RANDOM)
 		{
-			SetIndex(Random.Range(0, m_nFrameCount - 1));
+			SetIndex(UnityEngine.Random.Range(0, m_nFrameCount - 1));
 			return;
 		}
 		InitAnimationTimer();

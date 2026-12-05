@@ -90,7 +90,7 @@ public class Collectable : Entity
 			int num = (int)((float)list.Count / 2f + 0.5f);
 			for (int j = 0; j < num; j++)
 			{
-				int index = Random.Range(0, list.Count);
+				int index = UnityEngine.Random.Range(0, list.Count);
 				DataManager.Instance.SetWeaponAmmo(list[index].Name, list[index].CurrentAmmo + (int)((float)list[index].MaxAmountOfAmmo[list[index].CurrentLevel - 1] * Ammo), mPlayer.WeaponBeingUsed == list[index].Name);
 			}
 		}

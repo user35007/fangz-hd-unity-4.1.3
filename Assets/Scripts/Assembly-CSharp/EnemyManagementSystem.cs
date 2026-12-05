@@ -204,12 +204,12 @@ public class EnemyManagementSystem : Entity
 
 	private Vector3 GetVerticalPos(int randType)
 	{
-		Vector3 result = ((!MoreEnemiesAtLeft()) ? mActorCamera.ScreenToWorldPoint(new Vector3(Random.Range(0f, mActorCamera.pixelWidth / 2f), mActorCamera.pixelHeight / 2f, 0f)) : mActorCamera.ScreenToWorldPoint(new Vector3(Random.Range(mActorCamera.pixelWidth / 2f, mActorCamera.pixelWidth), mActorCamera.pixelHeight / 2f, 0f)));
+		Vector3 result = ((!MoreEnemiesAtLeft()) ? mActorCamera.ScreenToWorldPoint(new Vector3(UnityEngine.Random.Range(0f, mActorCamera.pixelWidth / 2f), mActorCamera.pixelHeight / 2f, 0f)) : mActorCamera.ScreenToWorldPoint(new Vector3(UnityEngine.Random.Range(mActorCamera.pixelWidth / 2f, mActorCamera.pixelWidth), mActorCamera.pixelHeight / 2f, 0f)));
 		result.y = FloorHeight;
 		result.z = mPlayer.Position.z;
 		if (mPlayer.Position.z > PlayerZForLowerPlacement && mPlayer.Position.z < PlayerZForUpperPlacement)
 		{
-			if (Random.Range(0, 2) < 1)
+			if (UnityEngine.Random.Range(0, 2) < 1)
 			{
 				result.z -= Enemies[randType].LowerZOffset;
 			}
@@ -247,13 +247,13 @@ public class EnemyManagementSystem : Entity
 			result.x -= Enemies[randType].SideOffset;
 		}
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
 	private Vector3 GetFrontPos(int randType)
 	{
-		if (Random.Range(0, 3) == 0)
+		if (UnityEngine.Random.Range(0, 3) == 0)
 		{
 			return GetBackPos(randType);
 		}
@@ -269,7 +269,7 @@ public class EnemyManagementSystem : Entity
 			result.x -= Enemies[randType].SideOffset;
 		}
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
@@ -278,13 +278,13 @@ public class EnemyManagementSystem : Entity
 		Vector3 result = mActorCamera.ScreenToWorldPoint(new Vector3(mActorCamera.pixelWidth, mActorCamera.pixelHeight / 2f, 0f));
 		result.x += 2f;
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
 	private Vector3 GetBackPos(int randType)
 	{
-		if (Random.Range(0, 3) == 0)
+		if (UnityEngine.Random.Range(0, 3) == 0)
 		{
 			return GetFrontPos(randType);
 		}
@@ -300,7 +300,7 @@ public class EnemyManagementSystem : Entity
 			result.x -= Enemies[randType].SideOffset;
 		}
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
@@ -311,12 +311,12 @@ public class EnemyManagementSystem : Entity
 
 	private Vector3 GetVerticalPos(Enemy e)
 	{
-		Vector3 result = ((!MoreEnemiesAtLeft()) ? mActorCamera.ScreenToWorldPoint(new Vector3(Random.Range(0f, mActorCamera.pixelWidth / 2f), mActorCamera.pixelHeight / 2f, 0f)) : mActorCamera.ScreenToWorldPoint(new Vector3(Random.Range(mActorCamera.pixelWidth / 2f, mActorCamera.pixelWidth), mActorCamera.pixelHeight / 2f, 0f)));
+		Vector3 result = ((!MoreEnemiesAtLeft()) ? mActorCamera.ScreenToWorldPoint(new Vector3(UnityEngine.Random.Range(0f, mActorCamera.pixelWidth / 2f), mActorCamera.pixelHeight / 2f, 0f)) : mActorCamera.ScreenToWorldPoint(new Vector3(UnityEngine.Random.Range(mActorCamera.pixelWidth / 2f, mActorCamera.pixelWidth), mActorCamera.pixelHeight / 2f, 0f)));
 		result.y = FloorHeight;
 		result.z = mPlayer.Position.z;
 		if (mPlayer.Position.z > PlayerZForLowerPlacement && mPlayer.Position.z < PlayerZForUpperPlacement)
 		{
-			if (Random.Range(0, 2) < 1)
+			if (UnityEngine.Random.Range(0, 2) < 1)
 			{
 				result.z -= e.LowerZOffset;
 			}
@@ -358,13 +358,13 @@ public class EnemyManagementSystem : Entity
 			result.x -= e.SideOffset;
 		}
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
 	private Vector3 GetFrontPos(Enemy e)
 	{
-		if (Random.Range(0, 3) == 0)
+		if (UnityEngine.Random.Range(0, 3) == 0)
 		{
 			return GetBackPos(e);
 		}
@@ -380,7 +380,7 @@ public class EnemyManagementSystem : Entity
 			result.x -= e.SideOffset;
 		}
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
@@ -389,13 +389,13 @@ public class EnemyManagementSystem : Entity
 		Vector3 result = mActorCamera.ScreenToWorldPoint(new Vector3(mActorCamera.pixelWidth, mActorCamera.pixelHeight / 2f, 0f));
 		result.x += 2f;
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
 	private Vector3 GetBackPos(Enemy e)
 	{
-		if (Random.Range(0, 3) == 0)
+		if (UnityEngine.Random.Range(0, 3) == 0)
 		{
 			return GetFrontPos(e);
 		}
@@ -411,7 +411,7 @@ public class EnemyManagementSystem : Entity
 			result.x -= e.SideOffset;
 		}
 		result.y = FloorHeight;
-		result.z = Random.Range(LevelMinZ, LevelMaxZ);
+		result.z = UnityEngine.Random.Range(LevelMinZ, LevelMaxZ);
 		return result;
 	}
 
@@ -421,12 +421,12 @@ public class EnemyManagementSystem : Entity
 		{
 			if (mOnScreenEnemyList.Count < mMaxEnemiesOnScreen)
 			{
-				int randType = Random.Range(0, Enemies.Length);
+				int randType = UnityEngine.Random.Range(0, Enemies.Length);
 				Vector3 pos = Vector3.zero;
 				switch (EnemyEmissionSpot)
 				{
 				default:
-					pos = ((!(mPlayer.Position.z > PlayerZForLowerPlacement) && !(mPlayer.Position.z < PlayerZForUpperPlacement)) ? GetSidePos(randType) : ((Random.Range(0, 2) != 0) ? GetSidePos(randType) : GetVerticalPos(randType)));
+					pos = ((!(mPlayer.Position.z > PlayerZForLowerPlacement) && !(mPlayer.Position.z < PlayerZForUpperPlacement)) ? GetSidePos(randType) : ((UnityEngine.Random.Range(0, 2) != 0) ? GetSidePos(randType) : GetVerticalPos(randType)));
 					pos.z = Mathf.Clamp(pos.z, LevelMinZ, LevelMaxZ);
 					break;
 				case EnemyEmissionPlace.FromFront:
@@ -601,7 +601,7 @@ public class EnemyManagementSystem : Entity
 		switch (EnemyEmissionSpot)
 		{
 		default:
-			zero = ((!(mPlayer.Position.z > PlayerZForLowerPlacement) && !(mPlayer.Position.z < PlayerZForUpperPlacement)) ? GetSidePos(e) : ((Random.Range(0, 2) != 0) ? GetSidePos(e) : GetVerticalPos(e)));
+			zero = ((!(mPlayer.Position.z > PlayerZForLowerPlacement) && !(mPlayer.Position.z < PlayerZForUpperPlacement)) ? GetSidePos(e) : ((UnityEngine.Random.Range(0, 2) != 0) ? GetSidePos(e) : GetVerticalPos(e)));
 			zero.z = Mathf.Clamp(zero.z, LevelMinZ, LevelMaxZ);
 			break;
 		case EnemyEmissionPlace.FromFront:
@@ -686,7 +686,7 @@ public class EnemyManagementSystem : Entity
 	{
 		pos.y = FloorHeight;
 		pos = CapCollectablePos(pos);
-		GameObject gameObject = ObjectPoolController.Instantiate(FoodCollectables[Random.Range(0, FoodCollectables.Length)], pos, Quaternion.identity);
+		GameObject gameObject = ObjectPoolController.Instantiate(FoodCollectables[UnityEngine.Random.Range(0, FoodCollectables.Length)], pos, Quaternion.identity);
 		if (gameObject != null)
 		{
 			gameObject.GetComponent<Collectable>().Generate();
@@ -698,7 +698,7 @@ public class EnemyManagementSystem : Entity
 	{
 		pos.y = FloorHeight;
 		pos = CapCollectablePos(pos);
-		GameObject gameObject = ObjectPoolController.Instantiate(ValuableCollectables[Random.Range(0, ValuableCollectables.Length)], pos, Quaternion.identity);
+		GameObject gameObject = ObjectPoolController.Instantiate(ValuableCollectables[UnityEngine.Random.Range(0, ValuableCollectables.Length)], pos, Quaternion.identity);
 		if (gameObject != null)
 		{
 			gameObject.GetComponent<Collectable>().Generate();
@@ -710,7 +710,7 @@ public class EnemyManagementSystem : Entity
 	{
 		pos.y = FloorHeight;
 		pos = CapCollectablePos(pos);
-		GameObject gameObject = ObjectPoolController.Instantiate(AmmoCollectables[Random.Range(0, AmmoCollectables.Length)], pos, Quaternion.identity);
+		GameObject gameObject = ObjectPoolController.Instantiate(AmmoCollectables[UnityEngine.Random.Range(0, AmmoCollectables.Length)], pos, Quaternion.identity);
 		if (gameObject != null)
 		{
 			gameObject.GetComponent<Collectable>().Generate();

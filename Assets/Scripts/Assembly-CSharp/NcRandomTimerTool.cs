@@ -33,7 +33,7 @@ public class NcRandomTimerTool : NcTimerTool
 		bool flag = m_fUpdateTime <= GetTime();
 		if (flag)
 		{
-			m_fUpdateTime += m_fMinIntervalTime + ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+			m_fUpdateTime += m_fMinIntervalTime + ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 			m_nCallCount++;
 			if (m_nRepeatCount != 0 && m_nRepeatCount <= m_nCallCount)
 			{
@@ -45,7 +45,7 @@ public class NcRandomTimerTool : NcTimerTool
 
 	public void ResetUpdateTime()
 	{
-		m_fUpdateTime = GetTime() + m_fMinIntervalTime + ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = GetTime() + m_fMinIntervalTime + ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 	}
 
 	public int GetCallCount()
@@ -98,7 +98,7 @@ public class NcRandomTimerTool : NcTimerTool
 		Start();
 		m_nCallCount = 0;
 		m_fRandomTime = fRandomTime;
-		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 		m_fMinIntervalTime = 0f;
 		m_nRepeatCount = 0;
 	}
@@ -108,7 +108,7 @@ public class NcRandomTimerTool : NcTimerTool
 		Start();
 		m_nCallCount = 0;
 		m_fRandomTime = fRandomTime;
-		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 		m_fMinIntervalTime = fMinIntervalTime;
 		m_nRepeatCount = 0;
 	}
@@ -118,7 +118,7 @@ public class NcRandomTimerTool : NcTimerTool
 		Start();
 		m_nCallCount = 0;
 		m_fRandomTime = fRandomTime;
-		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 		m_fMinIntervalTime = fMinIntervalTime;
 		m_nRepeatCount = nRepeatCount;
 	}
@@ -128,7 +128,7 @@ public class NcRandomTimerTool : NcTimerTool
 		Start();
 		m_nCallCount = 0;
 		m_fRandomTime = fRandomTime;
-		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 		m_fMinIntervalTime = 0f;
 		m_nRepeatCount = 0;
 		m_ArgObject = arg;
@@ -139,7 +139,7 @@ public class NcRandomTimerTool : NcTimerTool
 		Start();
 		m_nCallCount = 0;
 		m_fRandomTime = fRandomTime;
-		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 		m_fMinIntervalTime = fMinIntervalTime;
 		m_nRepeatCount = 0;
 		m_ArgObject = arg;
@@ -150,7 +150,7 @@ public class NcRandomTimerTool : NcTimerTool
 		Start();
 		m_nCallCount = 0;
 		m_fRandomTime = fRandomTime;
-		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (Random.value % m_fRandomTime));
+		m_fUpdateTime = ((!(0f < m_fRandomTime)) ? 0f : (UnityEngine.Random.value % m_fRandomTime));
 		m_fMinIntervalTime = fMinIntervalTime;
 		m_nRepeatCount = nRepeatCount;
 		m_ArgObject = arg;

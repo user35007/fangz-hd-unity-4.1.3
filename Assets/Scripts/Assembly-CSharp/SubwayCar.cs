@@ -28,7 +28,7 @@ public class SubwayCar : Entity
 
 	private IEnumerator OpenDoorsCo()
 	{
-		yield return new WaitForSeconds(Random.Range(0f, 0.2f));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(0f, 0.2f));
 		AudioController.Play("SubwayOpenDoors");
 		GameObject[] leftDoors = LeftDoors;
 		foreach (GameObject go in leftDoors)

@@ -227,7 +227,7 @@ public class Mortok : Enemy
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(0.5f, 2.5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.5f));
 			if ((mCurrentState == EnemyState.Idle || mCurrentState == EnemyState.Walk) && mIsMortokv2)
 			{
 				PlayAnimation("blink_v2");
@@ -241,7 +241,7 @@ public class Mortok : Enemy
 		mGotEnraged = false;
 		EnemyGenerator.IssueEnemies();
 		PlayAnimation(IdleAnim);
-		yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 		mLastPos = mTransform.position;
 		if (IsPlayerCloseEnoughToAttack(0f))
 		{
@@ -290,7 +290,7 @@ public class Mortok : Enemy
 		mBlinkJobId = StartJob(EnemyBlink(), true, true, false);
 		EnemyGenerator.IssueEnemies();
 		PlayAnimation("idle_v2");
-		yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks * 2.5f, MaxTimeBetweenAttacks * 2.5f));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks * 2.5f, MaxTimeBetweenAttacks * 2.5f));
 		mLastPos = mTransform.position;
 		if (IsPlayerCloseEnoughToAttack(0f))
 		{
@@ -404,7 +404,7 @@ public class Mortok : Enemy
 		}
 		if (waited)
 		{
-			yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 		}
 		mCurrentState = EnemyState.Attacking;
 		mNavMeshAgent.speed = 0f;
@@ -413,7 +413,7 @@ public class Mortok : Enemy
 			mNavMeshAgent.Stop(true);
 		}
 		FacePlayer();
-		switch (Random.Range(0, 3))
+		switch (UnityEngine.Random.Range(0, 3))
 		{
 		case 0:
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("attack1_1v1", PlayMode.StopAll)));
@@ -476,7 +476,7 @@ public class Mortok : Enemy
 		}
 		if (waited)
 		{
-			yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 		}
 		mCurrentState = EnemyState.Attacking;
 		mNavMeshAgent.speed = 0f;
@@ -487,7 +487,7 @@ public class Mortok : Enemy
 		FacePlayer();
 		if (IsPlayerCloseEnoughToAttack(1.65f))
 		{
-			switch (Random.Range(0, 7))
+			switch (UnityEngine.Random.Range(0, 7))
 			{
 			case 0:
 				yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("attack2_1_v2", PlayMode.StopAll)));
@@ -547,7 +547,7 @@ public class Mortok : Enemy
 		}
 		else
 		{
-			switch (Random.Range(0, 3))
+			switch (UnityEngine.Random.Range(0, 3))
 			{
 			case 0:
 				yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("attack2_1_v2", PlayMode.StopAll)));
@@ -1141,7 +1141,7 @@ public class Mortok : Enemy
 					{
 						mIsWalking = false;
 						mCurrentState = EnemyState.Attacking;
-						if (Random.Range(0f, 1f) < 0.1f)
+						if (UnityEngine.Random.Range(0f, 1f) < 0.1f)
 						{
 							StartJob(DoViagra());
 						}
@@ -1205,9 +1205,9 @@ public class Mortok : Enemy
 		float randVal = 0f;
 		for (int n = 0; n < 15; n++)
 		{
-			randVal = Random.Range(0f, 1f);
-			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(Random.Range(-1.4f, 1.4f), 0f, Random.Range(-1.5f, 0.8f)));
-			yield return new WaitForSeconds(Random.Range(0.05f, 0.1f));
+			randVal = UnityEngine.Random.Range(0f, 1f);
+			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(UnityEngine.Random.Range(-1.4f, 1.4f), 0f, UnityEngine.Random.Range(-1.5f, 0.8f)));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.05f, 0.1f));
 		}
 		EnemyManagementSystem.Instance.GoneToHeaven(base.gameObject);
 		if (!EnemyManagementSystem.Instance.AreEnemiesOnScreen())
@@ -1267,7 +1267,9 @@ public class Mortok : Enemy
 			yield return null;
 		}
 		AudioController.SetGlobalVolume(0f);
+#if UNITY_ANDROID || UNITY_IPHONE
 		Handheld.PlayFullScreenMovie("end.m4v", new Color(0f, 0f, 0f), FullScreenMovieControlMode.Hidden);
+#endif
 		Time.timeScale = 1f;
 		DataManager.Instance.LastSubLevelPlayed = -1;
 		DataManager.Instance.SaveGame();

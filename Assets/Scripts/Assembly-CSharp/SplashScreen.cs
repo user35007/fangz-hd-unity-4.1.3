@@ -95,7 +95,9 @@ public class SplashScreen : MonoBehaviour
 			cam.backgroundColor = c;
 			yield return null;
 		}
+#if UNITY_ANDROID || UNITY_IPHONE
 		Handheld.PlayFullScreenMovie("intro.m4v", new Color(0f, 0f, 0f), FullScreenMovieControlMode.CancelOnInput);
+#endif
 		UIFadeInPanel panel = LoadingPanel.AddComponent<UIFadeInPanel>();
 		panel.FadeSpeed = 2f;
 		DataManager.Instance.PlayIntro = false;

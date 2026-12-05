@@ -1963,7 +1963,7 @@ public class Player : Actor
 					{
 						PlayAnimation(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.MeleeWeaponAirSwing01_1, PlayMode.StopAll);
 						yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.MeleeWeaponAirSwing01_1)));
-						int rand = Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.Swing01Sound.Length);
+						int rand = UnityEngine.Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.Swing01Sound.Length);
 						string swingSound = AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.Swing01Sound[rand];
 						AudioController.Play(swingSound);
 						PlayAnimation(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.MeleeWeaponAirSwing01_2);
@@ -1974,7 +1974,7 @@ public class Player : Actor
 					{
 						PlayAnimation(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.MeleeWeaponAirSwing02_1, PlayMode.StopAll);
 						yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.MeleeWeaponAirSwing02_1)));
-						int rand2 = Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.Swing02Sound.Length);
+						int rand2 = UnityEngine.Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.Swing02Sound.Length);
 						string swingSound2 = AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.Swing02Sound[rand2];
 						AudioController.Play(swingSound2);
 						PlayAnimation(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MeleeAttackAnimations.MeleeWeaponAirSwing02_2);
@@ -2019,15 +2019,15 @@ public class Player : Actor
 		float lastTime = Time.time;
 		while (Time.time - lastTime < time)
 		{
-			yield return new WaitForSeconds(Random.Range(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MinRandomKODeadInterval, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MaxRandomKODeadInterval));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MinRandomKODeadInterval, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MaxRandomKODeadInterval));
 			if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomKODeadAnimation.Length > 0)
 			{
 				if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound.Length > 0)
 				{
-					int soundNumber = Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound.Length);
+					int soundNumber = UnityEngine.Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound.Length);
 					AudioController.Play(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound[soundNumber]);
 				}
-				int animNumber = Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomKODeadAnimation.Length);
+				int animNumber = UnityEngine.Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomKODeadAnimation.Length);
 				PlayAnimation(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomKODeadAnimation[animNumber]);
 				yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomKODeadAnimation[animNumber])));
 			}
@@ -2211,7 +2211,7 @@ public class Player : Actor
 		StartJob(WeaponKODeadAnimations(0f));
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(1f, 3f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(1f, 3f));
 			PlayAnimation(BaseDeathTwitch);
 			PlayAnimation(mWeaponDeathTwitch);
 			yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(BaseDeathTwitch)));
@@ -2353,7 +2353,7 @@ public class Player : Actor
 		PlayAnimation(mWeaponDeathLoop);
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(1f, 3f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(1f, 3f));
 			PlayAnimation(BaseDeathTwitch);
 			PlayAnimation(mWeaponDeathTwitch);
 			yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(BaseDeathTwitch)));
@@ -2616,7 +2616,7 @@ public class Player : Actor
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(0.5f, 2.5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.5f));
 			if (!mIsAttacking && !mIsAirAttacking && (!mIsFiring || mDataManager.GetWeapon(mWeaponBeingUsed).CurrentAmmo <= 0) && !mIsMoving && !mIsJumping && !mIsJumpingHigher && !mIsHit && !mIsKO && !mIsDead && !mIsProcessingWeaponChangeRequest && mWeaponBeingUsed != WeaponName.Bazooka)
 			{
 				PlayAnimation(Blink);
@@ -2628,15 +2628,15 @@ public class Player : Actor
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MinRandomIdleRunInterval, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MaxRandomIdleRunInterval));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MinRandomIdleRunInterval, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.MaxRandomIdleRunInterval));
 			if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomIdleRunAnimation.Length > 0 && !mIsAttacking && !mIsAirAttacking && !mIsFiring && !mIsJumping && !mIsJumpingHigher && !mIsHit && !mIsKO && !mIsDead && !mIsProcessingWeaponChangeRequest)
 			{
 				if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound.Length > 0)
 				{
-					int soundNumber = Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound.Length);
+					int soundNumber = UnityEngine.Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound.Length);
 					AudioController.Play(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomAnimationSound[soundNumber]);
 				}
-				int animNumber = Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomIdleRunAnimation.Length);
+				int animNumber = UnityEngine.Random.Range(0, AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomIdleRunAnimation.Length);
 				PlayAnimation(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomIdleRunAnimation[animNumber]);
 				yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].FireArmAnimations.RandomIdleRunAnimation[animNumber])));
 			}
@@ -3265,7 +3265,7 @@ public class Player : Actor
 		GameParticleController.Instance.Splat(-1.5f * (0f - mTransform.localScale.x), 1.5f * (0f - mTransform.localScale.x), 1f, 4f, 6, 12, minusZ, mHeadTransform, true);
 		yield return new WaitForSeconds(0.05f);
 		AudioController.Play("Squirt");
-		Vector3 randVec = new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f), 0f);
+		Vector3 randVec = new Vector3(UnityEngine.Random.Range(-0.1f, 0.1f), UnityEngine.Random.Range(-0.1f, 0.1f), 0f);
 		GameParticleController.Instance.Splat(-1.5f * (0f - mTransform.localScale.x), 1.5f * (0f - mTransform.localScale.x), 1f, 4f, 6, 12, randVec + minusZ, mHeadTransform, true);
 	}
 

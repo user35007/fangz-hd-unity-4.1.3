@@ -2,12 +2,17 @@
 <#
     Build-Windows.ps1  -  Rebuild "Fangz HD" as a Windows Standalone player.
 
-    Prerequisite: Unity 4.1.3f3 (32-bit Windows editor) installed AND activated.
+    Prerequisite: Unity 4.5.4f1 (recommended: 64-bit player, Pro license) or
+    Unity 4.1.3f3 (32-bit player), installed AND activated.
     Installer:    https://download.unity3d.com/download_unity/UnitySetup-4.1.3.exe
 
     Unity 4.x needs a legacy serial number; a normal Unity Personal account cannot
     activate it. If the editor is not activated, the build stops with
     "Unity has not been activated with a valid License".
+
+    On Unity 4.5+ the build helper automatically produces a 64-bit player;
+    on 4.1.3 it produces the 32-bit player. Use the menu item
+    "Fangz -> Build Windows Player (32-bit)" to force 32-bit.
 
     Usage:
         .\Build-Windows.ps1

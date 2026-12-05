@@ -8,7 +8,7 @@ public class BloodSplat : MonoBehaviour
 
 	private void Start()
 	{
-		mRandom = Random.Range(0, Splat.Length);
+		mRandom = UnityEngine.Random.Range(0, Splat.Length);
 		Splat[mRandom].Play();
 	}
 }

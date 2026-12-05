@@ -121,13 +121,13 @@ public class DeathMenuSurvivalViewController : Entity
 
 	private IEnumerator Sparks()
 	{
-		int num = Random.Range(8, 16);
+		int num = UnityEngine.Random.Range(8, 16);
 		for (int i = 0; i < num; i++)
 		{
-			UnityEngine.Object.Instantiate(YellowSparksPrefab, ScoreLabelContainer.transform.position + new Vector3(Random.Range(-0.6f, 0.6f), Random.Range(-0.4f, 0f), 0f), Quaternion.identity);
-			if (Random.Range(0, 2) < 1)
+			UnityEngine.Object.Instantiate(YellowSparksPrefab, ScoreLabelContainer.transform.position + new Vector3(UnityEngine.Random.Range(-0.6f, 0.6f), UnityEngine.Random.Range(-0.4f, 0f), 0f), Quaternion.identity);
+			if (UnityEngine.Random.Range(0, 2) < 1)
 			{
-				UnityEngine.Object.Instantiate(BlueSparksPrefab, ScoreLabelContainer.transform.position + new Vector3(Random.Range(-0.6f, 0.6f), Random.Range(-0.4f, 0f), 0f), Quaternion.identity);
+				UnityEngine.Object.Instantiate(BlueSparksPrefab, ScoreLabelContainer.transform.position + new Vector3(UnityEngine.Random.Range(-0.6f, 0.6f), UnityEngine.Random.Range(-0.4f, 0f), 0f), Quaternion.identity);
 			}
 			yield return new WaitForSeconds(0.1f);
 		}

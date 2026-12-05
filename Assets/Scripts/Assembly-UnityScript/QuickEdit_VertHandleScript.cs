@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityScript.Lang;
 
 [Serializable]
 [ExecuteInEditMode]
@@ -24,10 +24,9 @@ public class QuickEdit_VertHandleScript : MonoBehaviour
 
 	public virtual void AddVertIndex(int vertIndex)
 	{
-		UnityScript.Lang.Array array = new UnityScript.Lang.Array();
-		array = myVertIndices;
-		array.Add(vertIndex);
-		myVertIndices = (int[])array.ToBuiltin(typeof(int));
+		List<int> list = new List<int>(myVertIndices);
+		list.Add(vertIndex);
+		myVertIndices = list.ToArray();
 	}
 
 	public virtual void UpdateAttachedVerts(Mesh theMesh)

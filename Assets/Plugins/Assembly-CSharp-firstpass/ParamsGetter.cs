@@ -22,8 +22,17 @@ public class ParamsGetter : MonoBehaviour
 
 	private static void InitMaxTextureSize()
 	{
+#if UNITY_ANDROID
 		AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.tagofjoy.plugins.ParamsGetter");
 		_maxTextureSize = androidJavaClass.CallStatic<int>("getMaxTextureSize", new object[0]);
+#else
+		// No Android plugin on desktop; report the device limit Unity knows about.
+		_maxTextureSize = SystemInfo.maxTextureSize;
+		if (_maxTextureSize <= 0)
+		{
+			_maxTextureSize = 4096;
+		}
+#endif
 	}
 
 	public void Awake()

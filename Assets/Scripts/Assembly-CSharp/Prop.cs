@@ -79,10 +79,10 @@ public class Prop : Entity
 
 	private void IssueCollectable()
 	{
-		float num = Random.Range(0f, 1f);
+		float num = UnityEngine.Random.Range(0f, 1f);
 		if (num < ChanceOfCollectable)
 		{
-			num = Random.Range(0f, 1f);
+			num = UnityEngine.Random.Range(0f, 1f);
 			if (num < ChanceOfValuableCollectable)
 			{
 				EnemyManagementSystem.Instance.InstantiateValuableCollectable(Sprite.transform.position + CollectableOffset);
@@ -253,8 +253,8 @@ public class Prop : Entity
 			for (int i = 0; i < 3; i++)
 			{
 				Vector3 vector = position;
-				vector.x += Random.Range(-0.1f, 0.1f);
-				vector.y += Random.Range(-0.1f, 0.1f);
+				vector.x += UnityEngine.Random.Range(-0.1f, 0.1f);
+				vector.y += UnityEngine.Random.Range(-0.1f, 0.1f);
 				GameParticleController.Instance.Sparks(vector + new Vector3(0f, -0.6f, 0f));
 			}
 		}

@@ -77,7 +77,7 @@ public class Schwarzencorpse : Enemy
 		}
 		if (waited)
 		{
-			yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 		}
 		if (!IsPlayerCloseEnoughToAttack(0f))
 		{
@@ -516,7 +516,7 @@ public class Schwarzencorpse : Enemy
 			}
 			base.Hittable = false;
 			mIsKO = true;
-			rand = Random.Range(0, KODeaths.Length);
+			rand = UnityEngine.Random.Range(0, KODeaths.Length);
 			yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationsAndWait(KODeaths[rand].AnimationNames, PlayMode.StopAll)));
 		}
 		else
@@ -526,7 +526,7 @@ public class Schwarzencorpse : Enemy
 			case WeaponName.Bird:
 			case WeaponName.Bazooka:
 			{
-				int rand3 = Random.Range(0, 2);
+				int rand3 = UnityEngine.Random.Range(0, 2);
 				if (rand3 < 1)
 				{
 					KOMove = true;
@@ -541,7 +541,7 @@ public class Schwarzencorpse : Enemy
 			}
 			case WeaponName.Chainsaw:
 			{
-				int rand2 = Random.Range(0, 3);
+				int rand2 = UnityEngine.Random.Range(0, 3);
 				if (rand2 < 1)
 				{
 					KOMove = true;
@@ -556,7 +556,7 @@ public class Schwarzencorpse : Enemy
 				{
 					weapon = WeaponName.Katana;
 					KOMove = true;
-					rand = Random.Range(0, KODeaths.Length + ChoppedDeaths.Length);
+					rand = UnityEngine.Random.Range(0, KODeaths.Length + ChoppedDeaths.Length);
 				}
 				break;
 			}
@@ -564,31 +564,31 @@ public class Schwarzencorpse : Enemy
 			case WeaponName.Katana:
 			case WeaponName.Axe:
 			case WeaponName.Lightsaber:
-				rand = ((Random.Range(0, 3) >= 1) ? Random.Range(KODeaths.Length, KODeaths.Length + ChoppedDeaths.Length) : Random.Range(0, KODeaths.Length + ChoppedDeaths.Length));
+				rand = ((UnityEngine.Random.Range(0, 3) >= 1) ? UnityEngine.Random.Range(KODeaths.Length, KODeaths.Length + ChoppedDeaths.Length) : UnityEngine.Random.Range(0, KODeaths.Length + ChoppedDeaths.Length));
 				break;
 			default:
 				if (distToPlayer < 1.6f)
 				{
-					if (Random.Range(0, 3) < 2)
+					if (UnityEngine.Random.Range(0, 3) < 2)
 					{
-						rand = Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
+						rand = UnityEngine.Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
 						higherImpact = true;
 					}
 					else
 					{
-						rand = Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
+						rand = UnityEngine.Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
 						higherImpact = false;
 					}
 				}
-				else if (Random.Range(0, 3) < 2)
+				else if (UnityEngine.Random.Range(0, 3) < 2)
 				{
 					KOMove = false;
-					rand = Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
+					rand = UnityEngine.Random.Range(0, KODeaths.Length + LowerImpactBlownDeaths.Length);
 					higherImpact = false;
 				}
 				else
 				{
-					rand = Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
+					rand = UnityEngine.Random.Range(0, KODeaths.Length + HigherImpactBlownDeaths.Length);
 					higherImpact = true;
 				}
 				break;
@@ -612,7 +612,7 @@ public class Schwarzencorpse : Enemy
 				}
 				if (rand < 0)
 				{
-					rand = ((weapon == WeaponName.Axe || weapon == WeaponName.Katana || weapon == WeaponName.Lightsaber || weapon == WeaponName.Sword) ? Random.Range(0, ChoppedDeaths.Length) : ((!higherImpact) ? Random.Range(0, LowerImpactBlownDeaths.Length) : Random.Range(0, HigherImpactBlownDeaths.Length)));
+					rand = ((weapon == WeaponName.Axe || weapon == WeaponName.Katana || weapon == WeaponName.Lightsaber || weapon == WeaponName.Sword) ? UnityEngine.Random.Range(0, ChoppedDeaths.Length) : ((!higherImpact) ? UnityEngine.Random.Range(0, LowerImpactBlownDeaths.Length) : UnityEngine.Random.Range(0, HigherImpactBlownDeaths.Length)));
 				}
 				if (KOMove)
 				{

@@ -117,14 +117,14 @@ public class Transformer : Enemy
 	{
 		mCurrentState = EnemyState.Idle;
 		mGotEnraged = false;
-		int rand = Random.Range(0, 3);
+		int rand = UnityEngine.Random.Range(0, 3);
 		if (rand >= 1)
 		{
 			EnemyGenerator.IssueEnemies();
 		}
 		mCurrentAnimation = IdleAnim;
 		PlayAnimation(IdleAnim + "_" + mCurrentAnimationState);
-		yield return new WaitForSeconds(Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(MinTimeBetweenAttacks, MaxTimeBetweenAttacks));
 		mLastPos = mTransform.position;
 		if (mTransform.position.x < mPlayerTransform.position.x)
 		{
@@ -136,7 +136,7 @@ public class Transformer : Enemy
 			Vector3 destination2 = mPlayerTransform.position + mAttackingDistanceVec;
 			mNavMeshAgent.SetDestination(destination2);
 		}
-		if (Random.Range(0, 2) == 0)
+		if (UnityEngine.Random.Range(0, 2) == 0)
 		{
 			StartJob(FlyAttack());
 		}
@@ -297,11 +297,11 @@ public class Transformer : Enemy
 
 	private IEnumerator SomeExplosions()
 	{
-		int r = Random.Range(1, 4);
+		int r = UnityEngine.Random.Range(1, 4);
 		for (int n = 0; n < r; n++)
 		{
 			Explosion();
-			yield return new WaitForSeconds(Random.Range(0.5f, 1f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 1f));
 		}
 	}
 
@@ -343,7 +343,7 @@ public class Transformer : Enemy
 			}
 			info.Damage *= 2;
 		}
-		int num = Random.Range(0, 4);
+		int num = UnityEngine.Random.Range(0, 4);
 		int num2 = num;
 		if (num2 == 1)
 		{
@@ -497,7 +497,7 @@ public class Transformer : Enemy
 				GameParticleController.Instance.CriticalHit(info.Position);
 				info.Damage *= 2;
 			}
-			int num = Random.Range(0, 4);
+			int num = UnityEngine.Random.Range(0, 4);
 			int num2 = num;
 			if (num2 == 1)
 			{
@@ -734,9 +734,9 @@ public class Transformer : Enemy
 		float randVal = 0f;
 		for (int n = 0; n < 15; n++)
 		{
-			randVal = Random.Range(0f, 1f);
-			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(Random.Range(-1.4f, 1.4f), 0f, Random.Range(-1.5f, 0.8f)));
-			yield return new WaitForSeconds(Random.Range(0.05f, 0.1f));
+			randVal = UnityEngine.Random.Range(0f, 1f);
+			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position + new Vector3(UnityEngine.Random.Range(-1.4f, 1.4f), 0f, UnityEngine.Random.Range(-1.5f, 0.8f)));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.05f, 0.1f));
 		}
 		EnemyManagementSystem.Instance.GoneToHeaven(base.gameObject);
 		if (!EnemyManagementSystem.Instance.AreEnemiesOnScreen())
@@ -757,20 +757,20 @@ public class Transformer : Enemy
 
 	private void Sparks()
 	{
-		int num = Random.Range(0, 4);
+		int num = UnityEngine.Random.Range(0, 4);
 		float num2 = 0f;
 		float num3 = 0f;
 		Transform transform = null;
 		if (num < 3)
 		{
-			num2 = Random.Range(TorsoRandomMinX, TorsoRandomMaxX);
-			num3 = Random.Range(TorsoRandomMinY, TorsoRandomMaxY);
+			num2 = UnityEngine.Random.Range(TorsoRandomMinX, TorsoRandomMaxX);
+			num3 = UnityEngine.Random.Range(TorsoRandomMinY, TorsoRandomMaxY);
 			transform = mTorsoTransform;
 		}
 		else
 		{
-			num2 = Random.Range(HeadRandomMinX, HeadRandomMaxX);
-			num3 = Random.Range(HeadRandomMinY, HeadRandomMaxY);
+			num2 = UnityEngine.Random.Range(HeadRandomMinX, HeadRandomMaxX);
+			num3 = UnityEngine.Random.Range(HeadRandomMinY, HeadRandomMaxY);
 			transform = mHeadTransform;
 		}
 		GameParticleController.Instance.Sparks(new Vector3(num2, num3, 0f) + BloodOffset, transform);
@@ -778,20 +778,20 @@ public class Transformer : Enemy
 
 	private void Explosion()
 	{
-		int num = Random.Range(0, 4);
+		int num = UnityEngine.Random.Range(0, 4);
 		float num2 = 0f;
 		float num3 = 0f;
 		Transform transform = null;
 		if (num < 3)
 		{
-			num2 = Random.Range(TorsoRandomMinX, TorsoRandomMaxX);
-			num3 = Random.Range(TorsoRandomMinY, TorsoRandomMaxY);
+			num2 = UnityEngine.Random.Range(TorsoRandomMinX, TorsoRandomMaxX);
+			num3 = UnityEngine.Random.Range(TorsoRandomMinY, TorsoRandomMaxY);
 			transform = mTorsoTransform;
 		}
 		else
 		{
-			num2 = Random.Range(HeadRandomMinX, HeadRandomMaxX);
-			num3 = Random.Range(HeadRandomMinY, HeadRandomMaxY);
+			num2 = UnityEngine.Random.Range(HeadRandomMinX, HeadRandomMaxX);
+			num3 = UnityEngine.Random.Range(HeadRandomMinY, HeadRandomMaxY);
 			transform = mHeadTransform;
 		}
 		AudioController.Play("Explosion");
@@ -800,7 +800,7 @@ public class Transformer : Enemy
 
 	private void HitEffect()
 	{
-		switch (Random.Range(0, 2))
+		switch (UnityEngine.Random.Range(0, 2))
 		{
 		case 0:
 			AudioController.Play("BulletHit");

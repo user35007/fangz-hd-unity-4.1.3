@@ -16,7 +16,7 @@ public class EnemyNavAgent : Entity
 		mStartTime = Time.time;
 		mNavMeshAgent = GetComponent<NavMeshAgent>();
 		mNavMeshAgent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance;
-		mNavMeshAgent.speed = Random.Range(0.7f, 1.5f);
+		mNavMeshAgent.speed = UnityEngine.Random.Range(0.7f, 1.5f);
 		mTarget = GameObject.FindGameObjectWithTag("Player").transform;
 		mTransform = GetComponent<Rigidbody>().transform;
 		StartJob(Navigate());
@@ -27,7 +27,7 @@ public class EnemyNavAgent : Entity
 		while (true)
 		{
 			mNavMeshAgent.SetDestination(mTarget.position);
-			yield return new WaitForSeconds(Random.Range(0.7f, 1.5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.7f, 1.5f));
 		}
 	}
 }

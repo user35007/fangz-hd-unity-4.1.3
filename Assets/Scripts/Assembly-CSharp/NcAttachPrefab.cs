@@ -125,7 +125,7 @@ public class NcAttachPrefab : NcEffectBehaviour
 			return;
 		}
 		Vector3 position = m_CreateGameObject.transform.position;
-		m_CreateGameObject.transform.position = new Vector3(Random.Range(0f - m_RandomRange.x, m_RandomRange.x) + position.x, Random.Range(0f - m_RandomRange.y, m_RandomRange.y) + position.y, Random.Range(0f - m_RandomRange.z, m_RandomRange.z) + position.z);
+		m_CreateGameObject.transform.position = new Vector3(UnityEngine.Random.Range(0f - m_RandomRange.x, m_RandomRange.x) + position.x, UnityEngine.Random.Range(0f - m_RandomRange.y, m_RandomRange.y) + position.y, UnityEngine.Random.Range(0f - m_RandomRange.z, m_RandomRange.z) + position.z);
 		m_CreateGameObject.transform.position += m_AddStartPos;
 		m_CreateGameObject.transform.localRotation *= Quaternion.Euler(m_AccumStartRot.x * (float)m_nCreateCount, m_AccumStartRot.y * (float)m_nCreateCount, m_AccumStartRot.z * (float)m_nCreateCount);
 		GameObject createGameObject = m_CreateGameObject;

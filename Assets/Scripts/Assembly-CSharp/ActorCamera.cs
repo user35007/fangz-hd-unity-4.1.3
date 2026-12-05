@@ -423,7 +423,7 @@ public class ActorCamera : Entity
 		float initShakeDistance = shakeDistance;
 		while (Time.time < startTime + shakeTime && mShakeCamera)
 		{
-			Vector3 shakeVector = Random.insideUnitSphere * shakeDistance;
+			Vector3 shakeVector = UnityEngine.Random.insideUnitSphere * shakeDistance;
 			if (Time.time > startTime + shakeTime - 1f)
 			{
 				shakeDistance -= initShakeDistance * Time.deltaTime;

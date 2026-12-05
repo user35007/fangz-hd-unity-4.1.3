@@ -636,8 +636,8 @@ public class Frank : TextureFunctionMonoBehaviour
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(1f, 2f));
-			if (Random.Range(0, 5) < 3)
+			yield return new WaitForSeconds(UnityEngine.Random.Range(1f, 2f));
+			if (UnityEngine.Random.Range(0, 5) < 3)
 			{
 				frankAnimation.Play("bird ground beep1", PlayMode.StopSameLayer);
 			}
@@ -652,8 +652,8 @@ public class Frank : TextureFunctionMonoBehaviour
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(1f, 2f));
-			if (Random.Range(0, 5) < 3)
+			yield return new WaitForSeconds(UnityEngine.Random.Range(1f, 2f));
+			if (UnityEngine.Random.Range(0, 5) < 3)
 			{
 				frankAnimation.Play("bird air beep1", PlayMode.StopSameLayer);
 			}
@@ -686,7 +686,7 @@ public class Frank : TextureFunctionMonoBehaviour
 		frankAnimation.Play(string.Concat(weapon, " idle weapon in"), PlayMode.StopSameLayer);
 		frankAnimation.Play(string.Concat(weapon, " idle"), PlayMode.StopSameLayer);
 		StartCoroutine("RandomBirdAirAnim");
-		yield return new WaitForSeconds(Random.Range(2f, 12f));
+		yield return new WaitForSeconds(UnityEngine.Random.Range(2f, 12f));
 		StopCoroutine("RandomBirdAirAnim");
 		frankAnimation.Play("bird shoot", PlayMode.StopAll);
 		yield return new WaitForSeconds(frankAnimation["bird shoot"].length);

@@ -884,7 +884,7 @@ public class AudioController : SingletonMonoBehaviour<AudioController>
 				list.Add(j);
 			}
 		}
-		return list[Random.Range(0, list.Count)];
+		return list[UnityEngine.Random.Range(0, list.Count)];
 	}
 
 	private int _GetNextMusicTrackInOrder()
@@ -1100,7 +1100,7 @@ public class AudioController : SingletonMonoBehaviour<AudioController>
 				num2 = (audioItem._lastChosen + 1) % num;
 				break;
 			case AudioPickSubItemMode.SequenceWithRandomStart:
-				num2 = ((audioItem._lastChosen != -1) ? ((audioItem._lastChosen + 1) % num) : Random.Range(0, num));
+				num2 = ((audioItem._lastChosen != -1) ? ((audioItem._lastChosen + 1) % num) : UnityEngine.Random.Range(0, num));
 				break;
 			case AudioPickSubItemMode.Random:
 				num2 = _ChooseRandomSubitem(audioItem, true);
@@ -1152,7 +1152,7 @@ public class AudioController : SingletonMonoBehaviour<AudioController>
 		{
 			max = 1f;
 		}
-		float num3 = Random.Range(0f, max);
+		float num3 = UnityEngine.Random.Range(0f, max);
 		int i;
 		for (i = 0; i < num - 1; i++)
 		{
@@ -1202,7 +1202,7 @@ public class AudioController : SingletonMonoBehaviour<AudioController>
 		float num = subItem.Volume * item.Volume * volume;
 		if (subItem.RandomVolume != 0f)
 		{
-			num += Random.Range(0f - subItem.RandomVolume, subItem.RandomVolume);
+			num += UnityEngine.Random.Range(0f - subItem.RandomVolume, subItem.RandomVolume);
 			num = Mathf.Clamp01(num);
 		}
 		float num2 = num * category.Volume;
@@ -1240,7 +1240,7 @@ public class AudioController : SingletonMonoBehaviour<AudioController>
 			component.audio.pan = subItem.Pan2D;
 			if (subItem.RandomStartPosition)
 			{
-				startTime = Random.Range(0f, component.clipLength);
+				startTime = UnityEngine.Random.Range(0f, component.clipLength);
 			}
 			component.audio.time = startTime + subItem.ClipStartTime;
 			component.audio.loop = item.Loop;
@@ -1250,11 +1250,11 @@ public class AudioController : SingletonMonoBehaviour<AudioController>
 			component._ApplyVolume();
 			if (subItem.RandomPitch != 0f)
 			{
-				component.audio.pitch *= AudioObject.TransformPitch(Random.Range(0f - subItem.RandomPitch, subItem.RandomPitch));
+				component.audio.pitch *= AudioObject.TransformPitch(UnityEngine.Random.Range(0f - subItem.RandomPitch, subItem.RandomPitch));
 			}
 			if (subItem.RandomDelay > 0f)
 			{
-				delay += Random.Range(0f, subItem.RandomDelay);
+				delay += UnityEngine.Random.Range(0f, subItem.RandomDelay);
 			}
 			gameObject2.name = "AudioObject:" + component.audio.clip.name;
 			component.Play(delay + subItem.Delay + item.Delay);

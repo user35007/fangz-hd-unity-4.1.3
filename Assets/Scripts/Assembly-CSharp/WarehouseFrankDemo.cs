@@ -58,15 +58,15 @@ public class WarehouseFrankDemo : Actor
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.MinRandomIdleRunInterval, mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.MaxRandomIdleRunInterval));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.MinRandomIdleRunInterval, mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.MaxRandomIdleRunInterval));
 			if (mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomIdleRunAnimation.Length > 0 && !mIsChangingWeapons)
 			{
 				if (mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomAnimationSound.Length > 0)
 				{
-					int soundNumber = Random.Range(0, mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomAnimationSound.Length);
+					int soundNumber = UnityEngine.Random.Range(0, mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomAnimationSound.Length);
 					AudioController.Play(mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomAnimationSound[soundNumber]);
 				}
-				int animNumber = Random.Range(0, mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomIdleRunAnimation.Length);
+				int animNumber = UnityEngine.Random.Range(0, mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomIdleRunAnimation.Length);
 				PlayAnimation(mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomIdleRunAnimation[animNumber]);
 				yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(mPlayer.GetWeapon(mCurrentDemoWeapon).FireArmAnimations.RandomIdleRunAnimation[animNumber])));
 			}
@@ -263,7 +263,7 @@ public class WarehouseFrankDemo : Actor
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(0.5f, 2.5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.5f, 2.5f));
 			if (ActorBA != null)
 			{
 				PlayAnimation("blink");
@@ -283,7 +283,7 @@ public class WarehouseFrankDemo : Actor
 			SetScaleAndOffset(mCurrentDemoWeapon, mCurrentState);
 			ActorBA.Play(mPlayer.BaseIdle);
 			ActorBA.Play(mWeaponIdle);
-			yield return new WaitForSeconds(Random.Range(2.5f, 5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(2.5f, 5f));
 			mCurrentState = State.Running;
 			if (ActorBA.IsPlaying(mWeaponInIdle))
 			{
@@ -298,7 +298,7 @@ public class WarehouseFrankDemo : Actor
 			yield return StartCoroutine(StartJobAsCoroutine(WaitForAnim(mPlayer.BaseIdleToRun)));
 			ActorBA.Play(mPlayer.BaseRun);
 			ActorBA.Play(mWeaponRun);
-			yield return new WaitForSeconds(Random.Range(2.5f, 5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(2.5f, 5f));
 			mCurrentState = State.Idle;
 			SetScaleAndOffset(mCurrentDemoWeapon, mCurrentState);
 			if (ActorBA.IsPlaying(mWeaponInRun))

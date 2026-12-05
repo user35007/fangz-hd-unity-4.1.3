@@ -82,7 +82,7 @@ public class Lawyer : Thrower
 		}
 		if (waited)
 		{
-			yield return new WaitForSeconds(Random.Range(0f, MaxWaitToAttackTime));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, MaxWaitToAttackTime));
 		}
 		mCurrentState = EnemyState.Attacking;
 		yield return StartCoroutine(StartJobAsCoroutine(PlayAnimationAndWait("billing1", PlayMode.StopAll)));
@@ -137,7 +137,7 @@ public class Lawyer : Thrower
 	{
 		if (mCurrentEnergy > 0)
 		{
-			mAnimation[BurnAnim].normalizedTime = Random.Range(0f, 1f);
+			mAnimation[BurnAnim].normalizedTime = UnityEngine.Random.Range(0f, 1f);
 			PlayAnimation(BurnAnim);
 			bool gotFirstTime = false;
 			int firstTime = 0;
@@ -239,7 +239,7 @@ public class Lawyer : Thrower
 	{
 		if (mCurrentEnergy > 0)
 		{
-			mAnimation[PlasmaAnim].normalizedTime = Random.Range(0f, 1f);
+			mAnimation[PlasmaAnim].normalizedTime = UnityEngine.Random.Range(0f, 1f);
 			PlayAnimation(PlasmaAnim);
 			bool gotFirstTime = false;
 			int firstTime = 0;

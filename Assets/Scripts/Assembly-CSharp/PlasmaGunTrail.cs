@@ -100,7 +100,7 @@ public class PlasmaGunTrail : MonoBehaviour
 				mHitPropEffect.transform.position = position;
 			}
 		}
-		buffMaterial.mainTextureOffset = new Vector2(Random.value, buffMaterial.mainTextureOffset.y);
+		buffMaterial.mainTextureOffset = new Vector2(UnityEngine.Random.value, buffMaterial.mainTextureOffset.y);
 	}
 
 	private IEnumerator WaitAndShrink()

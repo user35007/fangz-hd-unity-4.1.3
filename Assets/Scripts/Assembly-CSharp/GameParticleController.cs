@@ -478,7 +478,7 @@ public class GameParticleController : Entity
 	public void Splat(float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, int maxParticles, Vector3 pos, Transform parent, bool inCartoonPlane)
 	{
 		Vector3 zero = Vector3.zero;
-		GameObject gameObject = ObjectPoolController.Instantiate(position: (!(parent != null)) ? pos : parent.TransformPoint(pos), prefab: BloodSplats[Random.Range(0, BloodSplats.Length)], quaternion: Quaternion.identity);
+		GameObject gameObject = ObjectPoolController.Instantiate(position: (!(parent != null)) ? pos : parent.TransformPoint(pos), prefab: BloodSplats[UnityEngine.Random.Range(0, BloodSplats.Length)], quaternion: Quaternion.identity);
 		if (gameObject != null)
 		{
 			tk2dAnimatedSprite component = gameObject.GetComponent<tk2dAnimatedSprite>();
@@ -486,7 +486,7 @@ public class GameParticleController : Entity
 			gameObject.transform.parent = parent;
 			StartJob(DestroyGo(gameObject, (float)component.CurrentClip.frames.Length / component.CurrentClip.fps));
 		}
-		int num = Random.Range(minParticles, maxParticles + 1);
+		int num = UnityEngine.Random.Range(minParticles, maxParticles + 1);
 		Color32 color = Color.white;
 		for (int i = 0; i < num; i++)
 		{
@@ -504,11 +504,11 @@ public class GameParticleController : Entity
 			{
 				particle.position = pos;
 			}
-			particle.randomSeed = (uint)Random.Range(0, int.MaxValue);
+			particle.randomSeed = (uint)UnityEngine.Random.Range(0, int.MaxValue);
 			particle.rotation = 0f;
 			particle.size = BloodDropEmitter.startSize;
 			particle.startLifetime = BloodDropEmitter.startLifetime;
-			particle.velocity = new Vector3(Random.Range(minXForce, maxXForce), Random.Range(minYForce, maxYForce), Random.Range(-0.3f, 0.65f));
+			particle.velocity = new Vector3(UnityEngine.Random.Range(minXForce, maxXForce), UnityEngine.Random.Range(minYForce, maxYForce), UnityEngine.Random.Range(-0.3f, 0.65f));
 			BloodDropEmitter.Emit(particle);
 		}
 	}
@@ -518,7 +518,7 @@ public class GameParticleController : Entity
 		if (initialSplat)
 		{
 			Vector3 zero = Vector3.zero;
-			GameObject gameObject = ObjectPoolController.Instantiate(position: (!(parent != null)) ? pos : parent.TransformPoint(pos), prefab: BloodSplats[Random.Range(0, BloodSplats.Length)], quaternion: Quaternion.identity);
+			GameObject gameObject = ObjectPoolController.Instantiate(position: (!(parent != null)) ? pos : parent.TransformPoint(pos), prefab: BloodSplats[UnityEngine.Random.Range(0, BloodSplats.Length)], quaternion: Quaternion.identity);
 			if (gameObject != null)
 			{
 				tk2dAnimatedSprite component = gameObject.GetComponent<tk2dAnimatedSprite>();
@@ -536,7 +536,7 @@ public class GameParticleController : Entity
 		float delay = 1f / emissionRate;
 		while (Time.time < endTime)
 		{
-			int numParticles = (int)Random.Range(minParticles, maxParticles + 1f);
+			int numParticles = (int)UnityEngine.Random.Range(minParticles, maxParticles + 1f);
 			for (int i = 0; i < numParticles; i++)
 			{
 				ParticleSystem.Particle p = new ParticleSystem.Particle
@@ -553,11 +553,11 @@ public class GameParticleController : Entity
 				{
 					p.position = pos;
 				}
-				p.randomSeed = (uint)Random.Range(0, int.MaxValue);
+				p.randomSeed = (uint)UnityEngine.Random.Range(0, int.MaxValue);
 				p.rotation = 0f;
 				p.size = BloodDropEmitter.startSize;
 				p.startLifetime = BloodDropEmitter.startLifetime;
-				p.velocity = new Vector3(Random.Range(minXForce, maxXForce), Random.Range(minYForce, maxYForce), Random.Range(-0.3f, 0.65f));
+				p.velocity = new Vector3(UnityEngine.Random.Range(minXForce, maxXForce), UnityEngine.Random.Range(minYForce, maxYForce), UnityEngine.Random.Range(-0.3f, 0.65f));
 				BloodDropEmitter.Emit(p);
 			}
 			yield return new WaitForSeconds(delay);

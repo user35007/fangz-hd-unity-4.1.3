@@ -23,7 +23,7 @@ public class EquipItems : MonoBehaviour
 				if (invBaseItem != null)
 				{
 					InvGameItem invGameItem = new InvGameItem(num2, invBaseItem);
-					invGameItem.quality = (InvGameItem.Quality)Random.Range(0, max);
+					invGameItem.quality = (InvGameItem.Quality)UnityEngine.Random.Range(0, max);
 					invGameItem.itemLevel = NGUITools.RandomRange(invBaseItem.minItemLevel, invBaseItem.maxItemLevel);
 					invEquipment.Equip(invGameItem);
 				}

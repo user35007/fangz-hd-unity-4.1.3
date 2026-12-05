@@ -29,7 +29,7 @@ public class RandomKnight : MonoBehaviour
 		_boneAnimation = base.gameObject.GetComponent<BoneAnimation>();
 		base.gameObject.transform.localPosition = GetRandomPosition();
 		_thisTransform = base.gameObject.transform;
-		if (Random.Range(0, 2) == 0)
+		if (UnityEngine.Random.Range(0, 2) == 0)
 		{
 			_thisTransform.localScale = new Vector3(-1f, 1f, 1f);
 		}
@@ -40,7 +40,7 @@ public class RandomKnight : MonoBehaviour
 		_changeTimeLeft -= Time.deltaTime;
 		if (_changeTimeLeft <= 0f)
 		{
-			switch (Random.Range(0, 3))
+			switch (UnityEngine.Random.Range(0, 3))
 			{
 			case 0:
 				if (!_boneAnimation.IsPlaying("Stand"))
@@ -60,7 +60,7 @@ public class RandomKnight : MonoBehaviour
 				_randomDirection = (_randomDestination - _thisTransform.position).normalized;
 				if ((Mathf.Sign(_randomDirection.x) < 0f && _thisTransform.localScale.x == 1f) || (Mathf.Sign(_randomDirection.x) > 0f && _thisTransform.localScale.x == -1f))
 				{
-					if (Random.Range(0, 2) == 0)
+					if (UnityEngine.Random.Range(0, 2) == 0)
 					{
 						_boneAnimation["Walk"].speed = -1f;
 						break;
@@ -80,7 +80,7 @@ public class RandomKnight : MonoBehaviour
 				}
 				break;
 			}
-			_changeTimeLeft = Random.Range(minChangeTime, maxChangeTime);
+			_changeTimeLeft = UnityEngine.Random.Range(minChangeTime, maxChangeTime);
 		}
 		if (_walking)
 		{
@@ -115,8 +115,8 @@ public class RandomKnight : MonoBehaviour
 	public Vector3 GetRandomPosition()
 	{
 		Vector3 result = default(Vector3);
-		result.x = Random.Range(_manager.bounds.xMin, _manager.bounds.xMax);
-		result.y = Random.Range(_manager.bounds.yMin, _manager.bounds.yMax);
+		result.x = UnityEngine.Random.Range(_manager.bounds.xMin, _manager.bounds.xMax);
+		result.y = UnityEngine.Random.Range(_manager.bounds.yMin, _manager.bounds.yMax);
 		result.z = result.y;
 		return result;
 	}

@@ -55,7 +55,9 @@ public class UIInput : MonoBehaviour
 
 	private float mPosition;
 
+#if UNITY_ANDROID || UNITY_IPHONE
 	private TouchScreenKeyboard mKeyboard;
+#endif
 
 	private bool mDoInit = true;
 
@@ -190,6 +192,7 @@ public class UIInput : MonoBehaviour
 			}
 			if (Application.platform == RuntimePlatform.IPhonePlayer || Application.platform == RuntimePlatform.Android)
 			{
+#if UNITY_ANDROID || UNITY_IPHONE
 				if (isPassword)
 				{
 					mKeyboard = TouchScreenKeyboard.Open(mText, TouchScreenKeyboardType.Default, false, false, true);
@@ -198,6 +201,7 @@ public class UIInput : MonoBehaviour
 				{
 					mKeyboard = TouchScreenKeyboard.Open(mText, (TouchScreenKeyboardType)type, autoCorrect);
 				}
+#endif
 			}
 			else
 			{
@@ -211,10 +215,12 @@ public class UIInput : MonoBehaviour
 			UpdateLabel();
 			return;
 		}
+#if UNITY_ANDROID || UNITY_IPHONE
 		if (mKeyboard != null)
 		{
 			mKeyboard.active = false;
 		}
+#endif
 		if (string.IsNullOrEmpty(mText))
 		{
 			label.text = mDefaultText;
@@ -235,6 +241,7 @@ public class UIInput : MonoBehaviour
 
 	private void Update()
 	{
+#if UNITY_ANDROID || UNITY_IPHONE
 		if (mKeyboard == null)
 		{
 			return;
@@ -277,6 +284,7 @@ public class UIInput : MonoBehaviour
 			current = null;
 			selected = false;
 		}
+#endif
 	}
 
 	private void OnInput(string input)

@@ -10,7 +10,7 @@ public class RandomActivator : MonoBehaviour
 		foreach (RAContainer rAContainer in containers)
 		{
 			int max = rAContainer.GOs.Length;
-			int num = Random.Range(0, max);
+			int num = UnityEngine.Random.Range(0, max);
 			GameObject[] gOs = rAContainer.GOs;
 			foreach (GameObject gameObject in gOs)
 			{

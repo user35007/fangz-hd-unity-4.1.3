@@ -217,7 +217,7 @@ public class tk2dAnimatedSprite : tk2dSprite
 			}
 			else if (currentClip.wrapMode == tk2dSpriteAnimationClip.WrapMode.RandomFrame || currentClip.wrapMode == tk2dSpriteAnimationClip.WrapMode.RandomLoop)
 			{
-				int num = Random.Range(0, currentClip.frames.Length);
+				int num = UnityEngine.Random.Range(0, currentClip.frames.Length);
 				WarpClipToLocalTime(currentClip, num);
 				if (currentClip.wrapMode == tk2dSpriteAnimationClip.WrapMode.RandomFrame)
 				{

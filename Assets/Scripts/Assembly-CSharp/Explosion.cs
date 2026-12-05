@@ -28,7 +28,7 @@ public class Explosion : MonoBehaviour
 		mOrigin = origin;
 		mDir = dir;
 		mOffset = offset;
-		mRandom = Random.Range(0, ExplosionParticleSystem.Length);
+		mRandom = UnityEngine.Random.Range(0, ExplosionParticleSystem.Length);
 		if (dir == -1f)
 		{
 			ExplosionParticleSystem[mRandom].startRotation = (float)Math.PI;

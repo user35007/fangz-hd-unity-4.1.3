@@ -112,7 +112,7 @@ public class CFX2_Demo : MonoBehaviour
 			}
 			else
 			{
-				particles.transform.position = base.transform.position + new Vector3(Random.Range(0f - range, range), 0f, Random.Range(0f - range, range)) + new Vector3(0f, particles.transform.position.y, 0f);
+				particles.transform.position = base.transform.position + new Vector3(UnityEngine.Random.Range(0f - range, range), 0f, UnityEngine.Random.Range(0f - range, range)) + new Vector3(0f, particles.transform.position.y, 0f);
 			}
 			yield return new WaitForSeconds(float.Parse(randomSpawnsDelay));
 		}

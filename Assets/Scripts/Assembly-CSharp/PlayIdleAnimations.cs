@@ -52,11 +52,11 @@ public class PlayIdleAnimations : MonoBehaviour
 		if (mBreaks.Count == 1)
 		{
 			AnimationClip animationClip = mBreaks[0];
-			mNextBreak = Time.time + animationClip.length + Random.Range(5f, 15f);
+			mNextBreak = Time.time + animationClip.length + UnityEngine.Random.Range(5f, 15f);
 			mAnim.CrossFade(animationClip.name);
 			return;
 		}
-		int num = Random.Range(0, mBreaks.Count - 1);
+		int num = UnityEngine.Random.Range(0, mBreaks.Count - 1);
 		if (mLastIndex == num)
 		{
 			num++;
@@ -67,7 +67,7 @@ public class PlayIdleAnimations : MonoBehaviour
 		}
 		mLastIndex = num;
 		AnimationClip animationClip2 = mBreaks[num];
-		mNextBreak = Time.time + animationClip2.length + Random.Range(2f, 8f);
+		mNextBreak = Time.time + animationClip2.length + UnityEngine.Random.Range(2f, 8f);
 		mAnim.CrossFade(animationClip2.name);
 	}
 }

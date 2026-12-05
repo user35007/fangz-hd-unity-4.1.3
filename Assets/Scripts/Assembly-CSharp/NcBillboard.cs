@@ -57,7 +57,7 @@ public class NcBillboard : NcEffectBehaviour
 
 	public void UpdateBillboard()
 	{
-		m_fRndValue = Random.Range(0f, 360f);
+		m_fRndValue = UnityEngine.Random.Range(0f, 360f);
 		if (base.enabled)
 		{
 			Update();

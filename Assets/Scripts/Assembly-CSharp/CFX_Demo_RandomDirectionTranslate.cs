@@ -14,7 +14,7 @@ public class CFX_Demo_RandomDirectionTranslate : MonoBehaviour
 
 	private void Start()
 	{
-		dir = new Vector3(Random.Range(0f, 360f), Random.Range(0f, 360f), Random.Range(0f, 360f)).normalized;
+		dir = new Vector3(UnityEngine.Random.Range(0f, 360f), UnityEngine.Random.Range(0f, 360f), UnityEngine.Random.Range(0f, 360f)).normalized;
 		dir.Scale(axis);
 		dir += baseDir;
 	}

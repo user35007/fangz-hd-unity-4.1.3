@@ -14,10 +14,10 @@ public class EquipRandomItem : MonoBehaviour
 			if (items.Count != 0)
 			{
 				int max = 12;
-				int num = Random.Range(0, items.Count);
+				int num = UnityEngine.Random.Range(0, items.Count);
 				InvBaseItem invBaseItem = items[num];
 				InvGameItem invGameItem = new InvGameItem(num, invBaseItem);
-				invGameItem.quality = (InvGameItem.Quality)Random.Range(0, max);
+				invGameItem.quality = (InvGameItem.Quality)UnityEngine.Random.Range(0, max);
 				invGameItem.itemLevel = NGUITools.RandomRange(invBaseItem.minItemLevel, invBaseItem.maxItemLevel);
 				equipment.Equip(invGameItem);
 			}

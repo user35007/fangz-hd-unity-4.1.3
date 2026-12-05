@@ -20,7 +20,7 @@ public class NcAddForce : NcEffectBehaviour
 	{
 		if (base.rigidbody != null)
 		{
-			Vector3 force = new Vector3(Random.Range(0f - m_RandomRange.x, m_RandomRange.x) + m_AddForce.x, Random.Range(0f - m_RandomRange.y, m_RandomRange.y) + m_AddForce.y, Random.Range(0f - m_RandomRange.z, m_RandomRange.z) + m_AddForce.z);
+			Vector3 force = new Vector3(UnityEngine.Random.Range(0f - m_RandomRange.x, m_RandomRange.x) + m_AddForce.x, UnityEngine.Random.Range(0f - m_RandomRange.y, m_RandomRange.y) + m_AddForce.y, UnityEngine.Random.Range(0f - m_RandomRange.z, m_RandomRange.z) + m_AddForce.z);
 			base.rigidbody.AddForce(force, m_ForceMode);
 		}
 	}

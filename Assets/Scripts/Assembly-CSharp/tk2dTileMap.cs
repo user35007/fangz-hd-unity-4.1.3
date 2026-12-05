@@ -229,7 +229,7 @@ public class tk2dTileMap : MonoBehaviour, ISpriteCollectionForceBuild
 			{
 				colorChannel.ClearDirtyFlag();
 			}
-			buildKey = Random.Range(0, int.MaxValue);
+			buildKey = UnityEngine.Random.Range(0, int.MaxValue);
 			if ((bool)SpriteCollectionInst)
 			{
 				spriteCollectionKey = SpriteCollectionInst.buildKey;

@@ -29,7 +29,7 @@ public class MainMenuLightningControl : Entity
 	{
 		while (true)
 		{
-			yield return new WaitForSeconds(Random.Range(2f, 5f));
+			yield return new WaitForSeconds(UnityEngine.Random.Range(2f, 5f));
 			AudioController.Play(LightningSound);
 			LightningSprite.gameObject.SetActive(true);
 			LightningSprite.spriteName = "Lightning00";

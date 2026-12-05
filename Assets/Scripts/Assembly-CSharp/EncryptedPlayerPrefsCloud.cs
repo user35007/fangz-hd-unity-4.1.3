@@ -31,7 +31,7 @@ public class EncryptedPlayerPrefsCloud
 
 	public static void SaveEncryption(string key, string type, string value)
 	{
-		int num = (int)Mathf.Floor(Random.value * (float)keys.Length);
+		int num = (int)Mathf.Floor(UnityEngine.Random.value * (float)keys.Length);
 		string text = keys[num];
 		string value2 = Md5(key + "_" + type + "_" + privateKey + "_" + text + "_" + value);
 		JCloudData.SetString(key + "_checksum", value2);

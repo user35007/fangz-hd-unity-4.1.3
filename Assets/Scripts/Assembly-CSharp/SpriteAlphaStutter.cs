@@ -15,7 +15,7 @@ public class SpriteAlphaStutter : SpriteAlphaAnimation
 				{
 					c.a = 0f;
 				}
-				if (Random.Range(0, 4) < 2)
+				if (UnityEngine.Random.Range(0, 4) < 2)
 				{
 					break;
 				}
@@ -30,7 +30,7 @@ public class SpriteAlphaStutter : SpriteAlphaAnimation
 				{
 					c.a = 1f;
 				}
-				if (Random.Range(0, 4) < 2)
+				if (UnityEngine.Random.Range(0, 4) < 2)
 				{
 					break;
 				}
