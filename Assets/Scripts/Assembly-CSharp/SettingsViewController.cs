@@ -36,6 +36,14 @@ public class SettingsViewController : Entity
 
 	private GameObject mResetNo;
 
+	private UISprite mResetBox;
+
+	private UISprite mResetNoPill;
+
+	private UISprite mResetYesPill;
+
+	private Material mDialogMaterial;
+
 	private Collider[] mBlockedColliders;
 
 	private bool[] mBlockedColliderStates;
@@ -107,9 +115,31 @@ public class SettingsViewController : Entity
 	// Escape and the pad's B button answer the confirmation box with "no".
 	private void Update()
 	{
-		if (mResetDialog != null && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.JoystickButton1)))
+		if (mResetDialog != null)
 		{
-			CloseResetDialog(false);
+			// The box is cloned from menu widgets; keep the pieces at the
+			// sizes this screen expects even if their source animation kicks
+			// in after the dialog is built.
+			EnforceSpriteSize(mResetBox, 670f, 242f);
+			EnforceSpriteSize(mResetNoPill, 240f, 55f);
+			EnforceSpriteSize(mResetYesPill, 240f, 55f);
+			if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.JoystickButton1))
+			{
+				CloseResetDialog(false);
+			}
+		}
+	}
+
+	private static void EnforceSpriteSize(UISprite sprite, float width, float height)
+	{
+		if (sprite == null)
+		{
+			return;
+		}
+		Vector3 scale = sprite.transform.localScale;
+		if (Mathf.Abs(scale.x - width) > 0.01f || Mathf.Abs(scale.y - height) > 0.01f)
+		{
+			sprite.transform.localScale = new Vector3(width, height, 1f);
 		}
 	}
 
@@ -357,6 +387,9 @@ public class SettingsViewController : Entity
 		float x = 170f;
 		float y = -95f;
 		float z = mResetCheckbox.transform.localPosition.z;
+		// The original screens stack panels by z as well as by depth; text has
+		// to sit slightly in front of the sprite it belongs to.
+		float textZ = z - 12f;
 		GameObject root = new GameObject("Reset confirm");
 		root.layer = layer;
 		root.transform.parent = panel;
@@ -364,36 +397,35 @@ public class SettingsViewController : Entity
 		root.transform.localRotation = Quaternion.identity;
 		root.transform.localScale = Vector3.one;
 		mResetDialog = root;
-		CreateDialogSprite(root.transform, "MessageBox", x, y, z, 670f, 242f, 100);
+		mResetBox = CreateDialogSprite(root.transform, "MessageBox", x, y, z, 670f, 242f, 100);
+		// The question and its warning sit inside the red panel; the answer
+		// pills hang just below the frame, as the panel is too short to hold
+		// both a readable message and full-size buttons.
 		UILabel title = CreateMenuLabel(root.transform);
 		if (title != null)
 		{
-			title.pivot = UIWidget.Pivot.Center;
 			title.depth = 120;
 			title.text = "RESET SAVE?";
-			title.transform.localPosition = new Vector3(x, y + 55f, z);
+			title.transform.localScale = new Vector3(34f, 34f, 1f);
+			title.transform.localPosition = new Vector3(x, y + 52f, textZ);
+			ApplyDialogMaterial(title);
 		}
 		UILabel warning = CreateMenuLabel(root.transform);
 		if (warning != null)
 		{
-			warning.pivot = UIWidget.Pivot.Center;
 			warning.depth = 121;
 			warning.text = "ALL PROGRESS WILL BE LOST.";
+			warning.lineWidth = 560;
+			warning.maxLineCount = 1;
 			warning.transform.localScale = new Vector3(22f, 22f, 1f);
-			warning.transform.localPosition = new Vector3(x, y + 10f, z);
-		}
-		UILabel note = CreateMenuLabel(root.transform);
-		if (note != null)
-		{
-			note.pivot = UIWidget.Pivot.Center;
-			note.depth = 121;
-			note.text = "THIS CANNOT BE UNDONE.";
-			note.transform.localScale = new Vector3(22f, 22f, 1f);
-			note.transform.localPosition = new Vector3(x, y - 20f, z);
+			warning.transform.localPosition = new Vector3(x, y + 8f, textZ);
+			ApplyDialogMaterial(warning);
 		}
 		// No sits on the left so the pad's default pick is the safe answer.
-		mResetNo = CreateDialogButton(root.transform, "Reset no", "NO", new Vector3(x - 150f, y - 76f, z), layer, ResetNoClick);
-		mResetYes = CreateDialogButton(root.transform, "Reset yes", "YES", new Vector3(x + 150f, y - 76f, z), layer, ResetYesClick);
+		mResetNo = CreateDialogButton(root.transform, "Reset no", "NO", new Vector3(x - 130f, y - 142f, z), layer, ResetNoClick);
+		mResetYes = CreateDialogButton(root.transform, "Reset yes", "YES", new Vector3(x + 130f, y - 142f, z), layer, ResetYesClick);
+		mResetNoPill = FindSprite(mResetNo, "Button");
+		mResetYesPill = FindSprite(mResetYes, "Button");
 		BlockOptionsInput(root);
 		Debug.Log("[Reset] confirmation shown");
 		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
@@ -437,6 +469,14 @@ public class SettingsViewController : Entity
 		mResetDialog = null;
 		mResetYes = null;
 		mResetNo = null;
+		mResetBox = null;
+		mResetNoPill = null;
+		mResetYesPill = null;
+		if (mDialogMaterial != null)
+		{
+			UnityEngine.Object.Destroy(mDialogMaterial);
+			mDialogMaterial = null;
+		}
 		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
 		{
 			TakeShot(confirmed ? "uishot_reset_on.png" : "uishot_reset_off.png");
@@ -517,11 +557,18 @@ public class SettingsViewController : Entity
 
 	private UISprite CreateDialogSprite(Transform parent, string spriteName, float x, float y, float z, float width, float height, int depth)
 	{
-		UISprite proto = null;
-		Transform background = FindChild(mResetCheckbox.transform, "Background");
-		if (background != null)
+		// Prefer a real sprite that already carries the right atlas. The
+		// checkbox background belongs to the menu atlas, while MessageBox
+		// lives in the messaging atlas; borrowing the warehouse copy keeps
+		// its texture and its native size intact.
+		UISprite proto = FindLoadedSprite(spriteName);
+		if (proto == null)
 		{
-			proto = background.GetComponent<UISprite>();
+			Transform background = FindChild(mResetCheckbox.transform, "Background");
+			if (background != null)
+			{
+				proto = background.GetComponent<UISprite>();
+			}
 		}
 		if (proto == null)
 		{
@@ -529,16 +576,60 @@ public class SettingsViewController : Entity
 		}
 		GameObject go = (GameObject)UnityEngine.Object.Instantiate(proto.gameObject);
 		go.name = spriteName;
+		go.layer = parent.gameObject.layer;
 		go.transform.parent = parent;
 		go.transform.localPosition = new Vector3(x, y, z);
 		go.transform.localRotation = Quaternion.identity;
 		go.transform.localScale = new Vector3(width, height, 1f);
 		UISprite sprite = go.GetComponent<UISprite>();
+		// The original belongs to the warehouse/title screen panels, and a
+		// re-parented widget keeps that panel until it is rebuilt. Detach it
+		// and re-register so the copy draws in this screen's own panel.
+		Material panelMaterial = sprite.material;
+		sprite.material = null;
+		sprite.panel = null;
+		sprite.material = panelMaterial;
 		sprite.spriteName = spriteName;
 		sprite.depth = depth;
 		sprite.color = Color.white;
 		go.SetActive(true);
+		go.transform.localScale = new Vector3(width, height, 1f);
 		return sprite;
+	}
+
+	private static UISprite FindLoadedSprite(string spriteName)
+	{
+		UISprite[] sprites = Resources.FindObjectsOfTypeAll(typeof(UISprite)) as UISprite[];
+		if (sprites == null)
+		{
+			return null;
+		}
+		for (int i = 0; i < sprites.Length; i++)
+		{
+			UISprite candidate = sprites[i];
+			if (candidate != null && candidate.spriteName == spriteName && candidate.GetAtlasSprite() != null)
+			{
+				return candidate;
+			}
+		}
+		return null;
+	}
+
+	private static UISprite FindSprite(GameObject root, string spriteName)
+	{
+		if (root == null)
+		{
+			return null;
+		}
+		UISprite[] sprites = root.GetComponentsInChildren<UISprite>(true);
+		for (int i = 0; i < sprites.Length; i++)
+		{
+			if (sprites[i].spriteName == spriteName)
+			{
+				return sprites[i];
+			}
+		}
+		return null;
 	}
 
 	private GameObject CreateDialogButton(Transform parent, string name, string caption, Vector3 position, int layer, UIEventListener.VoidDelegate handler)
@@ -558,7 +649,9 @@ public class SettingsViewController : Entity
 			label.pivot = UIWidget.Pivot.Center;
 			label.depth = 120;
 			label.text = caption;
-			label.transform.localPosition = Vector3.zero;
+			label.transform.localScale = new Vector3(26f, 26f, 1f);
+			label.transform.localPosition = new Vector3(0f, 15f, -12f);
+			ApplyDialogMaterial(label);
 		}
 		if (pill != null)
 		{
@@ -605,18 +698,75 @@ public class SettingsViewController : Entity
 		GameObject go = (GameObject)UnityEngine.Object.Instantiate(proto.gameObject);
 		go.name = "Label";
 		go.SetActive(false);
+		go.layer = parent.gameObject.layer;
 		go.transform.parent = parent;
 		go.transform.localPosition = Vector3.zero;
 		go.transform.localRotation = Quaternion.identity;
 		go.transform.localScale = new Vector3(32f, 32f, 1f);
 		UILabel label = go.GetComponent<UILabel>();
+		UIFont menuFont = FindMenuFont();
+		if (menuFont != null)
+		{
+			label.font = menuFont;
+		}
 		label.pivot = UIWidget.Pivot.Center;
 		label.depth = 30;
 		label.lineWidth = 0;
 		label.maxLineCount = 1;
+		label.effectStyle = UILabel.Effect.None;
 		label.color = Color.white;
 		go.SetActive(true);
 		return label;
+	}
+
+	// Labels share the font material with every other caption on this screen.
+	// Because the menu panel is built from sprite art, its text draw call is
+	// created before the atlas one, so a cloned label would come out behind the
+	// message box. A material of its own forces a later draw call, putting the
+	// dialog wording in front of the box and its buttons.
+	private void ApplyDialogMaterial(UILabel label)
+	{
+		if (label == null || label.font == null || label.font.material == null)
+		{
+			return;
+		}
+		if (mDialogMaterial == null)
+		{
+			mDialogMaterial = new Material(label.font.material);
+		}
+		label.material = mDialogMaterial;
+	}
+
+	// The menu captions are drawn in Damaged Goods, not the cleaner DG face
+	// used by the store's name labels. Pick that font explicitly so the reset
+	// row and the confirmation box look like the rest of this screen.
+	private static UIFont FindMenuFont()
+	{
+		AtlasSwitch atlasSwitch = AtlasSwitch.Instance;
+		if (atlasSwitch != null && atlasSwitch.Fonts != null)
+		{
+			for (int i = 0; i < atlasSwitch.Fonts.Length; i++)
+			{
+				UIFont font = atlasSwitch.Fonts[i].dummyFont;
+				if (font != null && font.name.IndexOf("Damaged Goods", StringComparison.OrdinalIgnoreCase) >= 0)
+				{
+					return font;
+				}
+			}
+		}
+		UIFont[] fonts = Resources.FindObjectsOfTypeAll(typeof(UIFont)) as UIFont[];
+		if (fonts != null)
+		{
+			for (int j = 0; j < fonts.Length; j++)
+			{
+				UIFont candidate = fonts[j];
+				if (candidate != null && candidate.name.IndexOf("Damaged Goods", StringComparison.OrdinalIgnoreCase) >= 0)
+				{
+					return candidate;
+				}
+			}
+		}
+		return null;
 	}
 
 	private static Transform FindChild(Transform root, string name)
