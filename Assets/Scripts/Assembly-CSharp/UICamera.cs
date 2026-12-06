@@ -1300,6 +1300,26 @@ public class UICamera : MonoBehaviour
 		}
 	}
 
+	// True when the whole card fits inside the store camera's viewport. The
+	// action button sits at the bottom of a card, so a button can be on screen
+	// while most of the card is still clipped (the top of the list did this).
+	private static bool StoreCardFullyVisible(Component card, UIDraggableCamera draggable)
+	{
+		if (draggable == null)
+		{
+			return false;
+		}
+		Camera camera = draggable.GetComponent<Camera>();
+		if (camera == null)
+		{
+			return false;
+		}
+		Bounds bounds = NGUIMath.CalculateAbsoluteWidgetBounds(card.transform);
+		Vector3 vector = camera.WorldToViewportPoint(new Vector3(bounds.center.x, bounds.min.y, bounds.center.z));
+		Vector3 vector2 = camera.WorldToViewportPoint(new Vector3(bounds.center.x, bounds.max.y, bounds.center.z));
+		return vector.z >= 0f && vector2.z >= 0f && vector.y >= 0f && vector2.y <= 1f;
+	}
+
 	// Walks the store cards in content order instead of by screen position.
 	// Returns true when the press was consumed by the store.
 	private static bool MoveStoreSelection(NewWarehouseViewController warehouse, int direction, int selectedIndex)
@@ -1340,7 +1360,18 @@ public class UICamera : MonoBehaviour
 			// itself so the list keeps scrolling (locked weapon, maxed stat).
 			gameObject = list[num2].gameObject;
 		}
-		if (mPadTargets.IndexOf(gameObject) >= 0)
+		UIDraggableCamera uIDraggableCamera = warehouse.StoreItemsDraggableCamera;
+		if (uIDraggableCamera == null && warehouse.StoreCamera != null)
+		{
+			uIDraggableCamera = warehouse.StoreCamera.GetComponent<UIDraggableCamera>();
+		}
+		// Focusing without scrolling is only allowed when the whole card is
+		// inside the store viewport. The button is at the bottom of a card, so
+		// on the way up it could be highlighted while most of the card was still
+		// clipped above the viewport (which left the top card showing only its
+		// button).
+		if (mPadTargets.IndexOf(gameObject) >= 0
+			&& (uIDraggableCamera == null || StoreCardFullyVisible(list[num2], uIDraggableCamera)))
 		{
 			if (padDiagnostics)
 			{
@@ -1348,11 +1379,6 @@ public class UICamera : MonoBehaviour
 			}
 			SetPadSelection(gameObject);
 			return true;
-		}
-		UIDraggableCamera uIDraggableCamera = warehouse.StoreItemsDraggableCamera;
-		if (uIDraggableCamera == null && warehouse.StoreCamera != null)
-		{
-			uIDraggableCamera = warehouse.StoreCamera.GetComponent<UIDraggableCamera>();
 		}
 		if (uIDraggableCamera == null)
 		{
@@ -1503,7 +1529,21 @@ public class UICamera : MonoBehaviour
 			{
 				NewWarehouseViewController settleStore = ActiveWarehouse();
 				UIDraggableCamera settleCamera = (settleStore == null) ? null : settleStore.StoreItemsDraggableCamera;
-				Debug.Log("PAD STORE SETTLE found=" + storeFound + " camY=" + ((settleCamera == null) ? "?" : settleCamera.transform.position.y.ToString("F3")));
+				Component settleCard = (mSel == null) ? null : PadStoreCard(mSel);
+				string settleCardName = (settleCard == null) ? "?" : settleCard.name;
+				string settleViewport = "?";
+				if (settleCard != null && settleCamera != null)
+				{
+					Camera settleView = settleCamera.GetComponent<Camera>();
+					if (settleView != null)
+					{
+						Bounds settleBounds = NGUIMath.CalculateAbsoluteWidgetBounds(settleCard.transform);
+						Vector3 settleLow = settleView.WorldToViewportPoint(new Vector3(settleBounds.center.x, settleBounds.min.y, settleBounds.center.z));
+						Vector3 settleHigh = settleView.WorldToViewportPoint(new Vector3(settleBounds.center.x, settleBounds.max.y, settleBounds.center.z));
+						settleViewport = settleLow.y.ToString("F2") + ".." + settleHigh.y.ToString("F2");
+					}
+				}
+				Debug.Log("PAD STORE SETTLE found=" + storeFound + " camY=" + ((settleCamera == null) ? "?" : settleCamera.transform.position.y.ToString("F3")) + " card=" + settleCardName + " vp=" + settleViewport);
 			}
 		}
 		if (padDiagnostics)

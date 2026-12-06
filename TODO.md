@@ -28,11 +28,14 @@ on now; **wishlist** items are agreed but not started.
   focused and A does nothing there. When the next card is off screen the store
   camera steps by exactly that card's height (including the larger gap between
   the stats, ammo and weapon sections) and the focus follows once the step
-  settles. This works in both directions, and up past the first card returns to
-  the equipped-weapon header. Verified with the `-paddiag -padcmd` diagnostic
-  driver: down walked all 24 cards to the last one (`30WeaponContainerNew`,
-  camera at its bottom bound) and up walked back to the top. The header
-  Back/Go arrows stay on left/right.
+  settles. A card is only focused without scrolling when its whole body is
+  inside the store viewport; the button alone is not enough, so the top card
+  can no longer be left showing just its button. This works in both directions,
+  and up past the first card returns to the equipped-weapon header. Verified
+  with the `-paddiag -padcmd` diagnostic driver: down walked all 24 cards to
+  the last one (`30WeaponContainerNew`, camera at its bottom bound) and up
+  walked back to the top (`00Stats container`, viewport 0.25..1.00). The
+  header Back/Go arrows stay on left/right.
 - [x] **Campaign map scrolling.** Not needed: the map is a single screen with
   every level already visible, and the user is happy with the current
   left/right-to-arrows behaviour.
