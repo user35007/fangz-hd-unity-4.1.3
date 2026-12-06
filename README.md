@@ -161,10 +161,19 @@ and the desktop player's smaller `UnityEngine.dll`.
    `DirectionWheel` (`jMobileJoystick` + `DragSpin`). On desktop the joystick
    used to deactivate itself in `Start()`, so the wheel never received input
    and the character could not move. It now stays active (NGUI's `UICamera`
-   turns mouse drags into touches), and `Player.Update` bridges a held
-   Left/Right arrow or A/D into the same `DirectionWheel(true)` call the touch
-   handler uses, which is what starts `Moving()`. `DragSpin.Update` aims the
-   wheel at 90° (left) / 270° (right) to match the game's movement math.
+   turns mouse drags into touches), and `Player.Update` bridges held arrow keys
+   or WASD into the same `DirectionWheel(true)` call the touch handler uses,
+   which is what starts `Moving()`. `DragSpin.Update` aims the wheel at 0° (up),
+   90° (left), 180° (down) and 270° (right); diagonal combinations give the
+   intermediate angles, so the street can be walked in 8 directions.
+12. **Animation clip names** — Unity 4.5 derives an `AnimationClip`'s name from
+   its asset filename, but the export had flattened duplicate clip names to
+   unique filenames (`walk` → `walk_7`, etc.). Legacy `Animation[name]` lookups
+   then failed: `Enemy.Initialize()` threw inside `SetDifficultyFactor` before
+   the enemy colliders were enabled, so vampires walked around but could not
+   fight or be hit. Each affected clip was moved into a per-clip folder named
+   after its original `m_Name` (381 clips, GUIDs preserved), restoring the
+   legacy names for all 1,220 clips.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -203,9 +212,10 @@ Two known, harmless export artifacts remain:
 * Input uses NGUI touch handling with mouse fallbacks; the game is playable
   with a mouse. Multi-touch gestures without a mouse equivalent may not work.
 * **Controls:** click and drag the round direction wheel at the bottom-left to
-  walk (hold the drag left or right). Left/Right arrow or A/D also work as a
-  keyboard alternative. Jump and attack use the on-screen buttons; the mouse
-  can press them. All menus are mouse-driven.
+  walk in any direction. Arrow keys or WASD are the keyboard alternative:
+  Left/Right (A/D) walk along the street, Up/Down (W/S) move between the
+  sidewalk and the road, and diagonals combine. Jump and attack use the
+  on-screen buttons; the mouse can press them. All menus are mouse-driven.
 * **No Xbox 360 controller support.** The shipped game only enables NGUI's
   controller navigation on PS3/Xbox 360 builds (`UICamera.useController`) and
   gameplay reads the touch wheel only, never `Input.GetAxis`. A gamepad would
