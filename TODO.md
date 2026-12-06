@@ -92,8 +92,8 @@ on now; **wishlist** items are agreed but not started.
   Boot log verified clean of the NullReference, `WWW` error and both messages.
 - [x] Save-game backup/export and a "reset save" option. The profile is now a
   file (`FangzHD_Data\FangzHD.save`); `FangzHD.save.bak` is refreshed on exit
-  and the Options screen has a two-press RESET in the bottom-right that backs
-  up, wipes the profile (and the old registry copy) and reloads stock settings.
+  and the Options screen has a **RESET SAVE** checkbox that arms a wipe for the
+  next launch (backing the profile up and clearing the old registry copy first).
   `-restoresave` / `-resetsave` also work.
 - [ ] **Remove the small white box that appears at start-up.** A white square
   flashes briefly when the player boots (before the intro/menu). Find what

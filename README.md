@@ -205,10 +205,12 @@ the story movies.
    (`FangzHD_Data\FangzHD.save`) instead of living only in the registry;
    existing registry saves are picked up as the profile loads and written into
    the file on the first save or exit. `PlayerSave` keeps `FangzHD.save.bak` up
-   to date on exit, the Options screen gains a two-press **RESET** (write
-   backup, wipe profile and legacy registry data, reload at stock settings),
-   `-restoresave` / `-resetsave` work at launch, and losing window focus opens
-   the pause menu instead of leaving the level running behind another window.
+   to date on exit, the Options screen gains a **RESET SAVE** checkbox that
+   asks for confirmation and then arms a wipe for the next launch (write
+   backup, wipe profile and legacy registry data, then start from stock
+   settings), `-restoresave` / `-resetsave` work at launch, and losing window
+   focus opens the pause menu instead of leaving the level running behind
+   another window.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -225,9 +227,16 @@ the story movies.
 * Runtime smoke test: the player starts, initializes D3D9/Mono, loads
   `Intro → Intro2 → MainMenu`, and renders the main menu.
 * Save/reset: the registry profile migrates into `FangzHD_Data\FangzHD.save`
-  (261 values, checked against the registry), `-restoresave` puts it back from
-  `.bak`, and the Options **RESET** wipes both the file and the legacy registry
-  key while leaving `FangzHD.save.bak` intact.
+  (261 values, checked against the registry) and `-restoresave` puts it back
+  from `.bak`. The Options **RESET SAVE** checkbox opens an in-game
+  confirmation box (**NO** selected by default); **NO** leaves the profile
+  alone, while **YES** arms `FangzHD.reset`. The next launch copies the
+  pre-reset profile to `.bak`, wipes the save file and the legacy registry,
+  starts from stock data, and does not refresh the `.bak` on exit. Verified
+  end to end with the pad: the confirmation box appears and the marker is only
+  written after **YES**; the reset launch logs `[PlayerSave] Pending reset
+  applied`, changes 188 profile values, and leaves the `.bak` byte-identical
+  to the pre-reset file.
 
 Two known, harmless export artifacts remain:
 
@@ -255,12 +264,16 @@ Two known, harmless export artifacts remain:
   each value is copied into the file as the profile loads, so the first save or
   normal exit writes the whole profile out and existing progress carries over.
 * **Save backups and reset:** on exit the game refreshes
-  `FangzHD.save.bak`. The Options screen (Settings → Options) has a **RESET**
-  control in the bottom-right corner; it needs a second press to confirm,
-  copies the current profile to the `.bak` first, then wipes both the save file
-  and the legacy registry data and reloads the menu at stock settings.
-  `-restoresave` restores the `.bak` at launch and `-resetsave` wipes the
-  profile at launch (after refreshing the `.bak`).
+  `FangzHD.save.bak`. The Options screen (Settings → Options) has a **RESET
+  SAVE** checkbox in the free bottom-right slot (Cloud Sync is hidden on
+  desktop); ticking it opens an in-game **RESET SAVE? / ALL PROGRESS WILL BE
+  LOST** box whose default answer is **NO**. Confirming writes a small
+  `FangzHD.reset` marker, and the next launch copies the profile to the `.bak`,
+  wipes the save file and the legacy registry data, and starts from stock
+  settings. The reset session does not refresh the `.bak` on exit, so the
+  pre-reset profile can still be recovered. Unticking an armed checkbox
+  cancels it. `-restoresave` restores the `.bak` at launch and `-resetsave`
+  wipes the profile at launch (after refreshing the `.bak`).
 * The game pauses automatically when the window loses focus (alt-tab, clicking
   another window) and stays paused until you resume from the pause menu.
 * Input uses NGUI touch handling with mouse fallbacks; the game is playable

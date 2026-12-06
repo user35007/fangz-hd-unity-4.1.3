@@ -22,6 +22,11 @@ public static class PlayerSave
 
 	public const string BackupName = "FangzHD.save.bak";
 
+	// Written by the Options screen's reset checkbox. The profile itself is
+	// erased at the next launch, before anything reads the saved values, so
+	// every screen starts from the stock data.
+	public const string ResetMarkerName = "FangzHD.reset";
+
 	private const char IntTag = 'i';
 
 	private const char FloatTag = 'f';
@@ -37,6 +42,11 @@ public static class PlayerSave
 	private static bool sLegacyFallback;
 
 	private static bool sProcessedCommandLine;
+
+	// Set when this launch is performing a reset. The .bak then holds the
+	// profile from just before the wipe, and the quit at the end of this
+	// session must not replace it with the new stock profile.
+	private static bool sResetThisSession;
 
 	private static string sPath;
 
@@ -80,12 +90,62 @@ public static class PlayerSave
 			{
 				Backup();
 				DeleteAll();
+				sResetThisSession = true;
 			}
 		}
 		catch (Exception e)
 		{
 			Debug.LogWarning("PlayerSave command line failed: " + e.Message);
 		}
+	}
+
+	public static bool ResetPending
+	{
+		get
+		{
+			EnsureLoaded();
+			return File.Exists(ResetMarkerPath) || File.Exists(FallbackResetMarkerPath);
+		}
+	}
+
+	// Arms or cancels the wipe that happens at the next launch. The marker is a
+	// separate file so it survives the profile being deleted.
+	public static void SetResetPending(bool pending)
+	{
+		EnsureLoaded();
+		if (pending)
+		{
+			if (WriteResetMarker(ResetMarkerPath))
+			{
+				return;
+			}
+			// The player folder can be read-only; keep the marker with the
+			// fallback profile location instead.
+			if (!string.Equals(ResetMarkerPath, FallbackResetMarkerPath, StringComparison.OrdinalIgnoreCase))
+			{
+				WriteResetMarker(FallbackResetMarkerPath);
+			}
+			return;
+		}
+		TryDelete(ResetMarkerPath);
+		TryDelete(FallbackResetMarkerPath);
+	}
+
+	// Called once at startup, before the profile is read: keeps a copy of the
+	// current save as .bak, erases the profile (file and legacy registry) and
+	// drops the marker so later launches are normal.
+	public static bool ApplyPendingReset()
+	{
+		if (!ResetPending)
+		{
+			return false;
+		}
+		Backup();
+		DeleteAll();
+		SetResetPending(false);
+		sResetThisSession = true;
+		Debug.Log("[PlayerSave] Pending reset applied; profile erased.");
+		return true;
 	}
 
 	public static void SetInt(string key, int value)
@@ -249,6 +309,12 @@ public static class PlayerSave
 		EnsureLoaded();
 		// Make sure the file holds the latest values before copying it.
 		Save();
+		if (sResetThisSession)
+		{
+			// Keep the pre-reset profile in .bak instead of overwriting it
+			// with the stock profile this reset launch will save on exit.
+			return;
+		}
 		try
 		{
 			if (File.Exists(sPath))
@@ -282,6 +348,37 @@ public static class PlayerSave
 		catch (Exception e)
 		{
 			Debug.LogWarning("Save restore failed: " + e.Message);
+		}
+	}
+
+	private static string ResetMarkerPath
+	{
+		get
+		{
+			return Path.Combine(Path.GetDirectoryName(sPath), ResetMarkerName);
+		}
+	}
+
+	private static string FallbackResetMarkerPath
+	{
+		get
+		{
+			return Path.Combine(FallbackFolder, ResetMarkerName);
+		}
+	}
+
+	private static bool WriteResetMarker(string path)
+	{
+		try
+		{
+			Directory.CreateDirectory(Path.GetDirectoryName(path));
+			File.WriteAllText(path, "reset\n");
+			return true;
+		}
+		catch (Exception e)
+		{
+			Debug.LogWarning("Reset marker could not be written (" + path + "): " + e.Message);
+			return false;
 		}
 	}
 

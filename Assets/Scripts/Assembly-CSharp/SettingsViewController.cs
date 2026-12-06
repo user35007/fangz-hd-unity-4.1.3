@@ -26,20 +26,32 @@ public class SettingsViewController : Entity
 
 	private bool mHasInitialized;
 
-	private GameObject mResetButton;
-
-	private GameObject mResetLeaf;
+	private GameObject mResetCheckbox;
 
 	private UILabel mResetLabel;
 
-	private bool mResetArmed;
+	private GameObject mResetDialog;
 
-	private long mResetJobId;
+	private GameObject mResetYes;
+
+	private GameObject mResetNo;
+
+	private Collider[] mBlockedColliders;
+
+	private bool[] mBlockedColliderStates;
+
+	private AndroidBackButton[] mBlockedBackButtons;
+
+	private bool[] mBlockedBackStates;
 
 	private bool mShotTaken;
 
 	private void OnEnable()
 	{
+		if (mResetCheckbox == null)
+		{
+			CreateResetCheckbox();
+		}
 		if (!mHasInitialized)
 		{
 			mHasInitialized = true;
@@ -70,16 +82,12 @@ public class SettingsViewController : Entity
 		TutorialCheckbox.GetComponent<UICheckbox>().isChecked = !DataManager.Instance.PlayedTutorial;
 		CloudCheckbox.GetComponent<UICheckbox>().isChecked = DataManager.Instance.CloudSync;
 		WeaponCheckbox.GetComponent<UICheckbox>().isChecked = DataManager.Instance.AutoWeapon;
-		if (mResetButton == null)
+		if (mResetCheckbox != null)
 		{
-			CreateResetButton();
+			bool pending = PlayerSave.ResetPending;
+			mResetCheckbox.GetComponent<UICheckbox>().isChecked = pending;
+			SetResetLabel(pending);
 		}
-		else
-		{
-			ResetButtonLabel("RESET");
-		}
-		mResetArmed = false;
-		StopResetJob();
 		// Diagnostics helper: -uishot grabs a picture once the options screen
 		// has settled, so new controls can be checked without a second device.
 		if (!mShotTaken && Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
@@ -94,6 +102,23 @@ public class SettingsViewController : Entity
 		// Long enough for a driven run to have opened the options screen.
 		yield return new WaitForSeconds(15f);
 		TakeShot("uishot_options.png");
+	}
+
+	// Escape and the pad's B button answer the confirmation box with "no".
+	private void Update()
+	{
+		if (mResetDialog != null && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.JoystickButton1)))
+		{
+			CloseResetDialog(false);
+		}
+	}
+
+	private void OnDisable()
+	{
+		if (mResetDialog != null)
+		{
+			CloseResetDialog(false);
+		}
 	}
 
 	private void TakeShot(string name)
@@ -226,115 +251,328 @@ public class SettingsViewController : Entity
 		}
 	}
 
-	// Adds a RESET control in the empty bottom-right corner of the options
-	// screen. That screen's own wording is baked into sprites, so the back
-	// arrow's picture is replaced with the generic menu button and a text
-	// label built at runtime. Two presses are needed, and the profile is
-	// copied to FangzHD.save.bak before anything is erased.
-	private void CreateResetButton()
+	// Adds a RESET SAVE checkbox in the free bottom-right slot (Cloud Sync is
+	// hidden on desktop). Ticking it arms a wipe for the next launch, so the
+	// reset runs while the game starts and every screen loads stock data
+	// instead of having the live session tear down its own profile.
+	private void CreateResetCheckbox()
 	{
-		if (BackButton == null)
+		if (TutorialCheckbox == null || CloudCheckbox == null)
 		{
 			return;
 		}
-		// Reuse the whole BACK button ("Back static container"): its sound,
-		// press scaling and animation come along, only the looks are swapped.
-		Transform backStatic = BackButton.transform.parent.parent.parent;
-		GameObject clone = (GameObject)UnityEngine.Object.Instantiate(backStatic.gameObject);
-		clone.name = "Reset save static container";
-		clone.transform.parent = backStatic.parent;
-		clone.transform.localPosition = backStatic.localPosition;
-		clone.transform.localRotation = backStatic.localRotation;
-		clone.transform.localScale = backStatic.localScale;
-		Transform leaf = FindChild(clone.transform, "Back");
-		if (leaf == null)
+		// The tutorial row is the same checkbox the other rows use.
+		GameObject clone = (GameObject)UnityEngine.Object.Instantiate(TutorialCheckbox);
+		clone.name = "Checkbox reset";
+		Transform trans = clone.transform;
+		trans.parent = CloudCheckbox.transform.parent;
+		trans.localPosition = CloudCheckbox.transform.localPosition;
+		trans.localRotation = TutorialCheckbox.transform.localRotation;
+		trans.localScale = TutorialCheckbox.transform.localScale;
+		clone.SetActive(true);
+		bool pending = PlayerSave.ResetPending;
+		UICheckbox checkbox = clone.GetComponent<UICheckbox>();
+		if (checkbox != null)
 		{
-			UnityEngine.Object.Destroy(clone);
-			return;
+			// Start() re-applies startsChecked, so it has to match the state.
+			checkbox.startsChecked = pending;
+			checkbox.isChecked = pending;
 		}
-		// Escape/Back must not arm the reset while leaving the screen.
-		AndroidBackButton[] backButtons = clone.GetComponentsInChildren<AndroidBackButton>(true);
-		for (int i = 0; i < backButtons.Length; i++)
-		{
-			UnityEngine.Object.Destroy(backButtons[i]);
-		}
-		// This one hides the glow on Start and would also force the new
-		// background back to the arrow's square size.
-		UIFadeButton fade = leaf.GetComponent<UIFadeButton>();
-		if (fade != null)
-		{
-			UnityEngine.Object.Destroy(fade);
-		}
-		Transform background = leaf.Find("Sprite (button)");
-		UISprite backgroundSprite = ((background == null) ? null : background.GetComponent<UISprite>());
-		if (backgroundSprite == null)
-		{
-			UnityEngine.Object.Destroy(clone);
-			return;
-		}
-		// The green pill every other menu button uses, at its native size.
-		backgroundSprite.spriteName = "Button";
-		backgroundSprite.color = Color.white;
-		backgroundSprite.depth = 2;
-		background.localScale = new Vector3(339f, 77f, 1f);
-		Transform glow = leaf.Find("Sprite (buttonHightlight)");
-		if (glow != null)
-		{
-			glow.localScale = new Vector3(360f, 100f, 1f);
-		}
-		BoxCollider box = leaf.GetComponent<BoxCollider>();
-		if (box != null)
-		{
-			box.size = new Vector3(339f, 77f, 0f);
-		}
-		UILabel label = CreateResetLabel(leaf);
+		UIEventListener.Get(clone).onClick = ResetCheckboxClick;
+		mResetCheckbox = clone;
+		CreateResetLabel(clone, pending);
+	}
+
+	// Puts a runtime label where the (hidden) Cloud Sync caption sits, so the
+	// row matches the other checkbox rows on this screen. The label is
+	// left-aligned at the same place their baked words start, otherwise the
+	// wider text would run back over the checkbox.
+	private void CreateResetLabel(GameObject checkbox, bool pending)
+	{
+		Transform panel = checkbox.transform.parent.parent;
+		Transform cloudLabel = FindChild(panel, "Sprite (CloudSync)");
+		UILabel label = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel);
 		if (label == null)
 		{
-			UnityEngine.Object.Destroy(clone);
 			return;
 		}
-		label.text = "RESET";
-		UIEventListener listener = UIEventListener.Get(leaf.gameObject);
-		listener.onClick = ResetButtonClick;
-		leaf.name = "Reset";
-		// The cloned anchor would keep the container in BACK's top-left spot
-		// (the child offsets then push the leaf off-screen), so the button is
-		// placed by hand in the free bottom-right corner.
-		UIAnchor anchor = clone.GetComponent<UIAnchor>();
-		if (anchor != null)
+		float y = ((cloudLabel == null) ? -236.52f : cloudLabel.localPosition.y);
+		float z = ((cloudLabel == null) ? -193.23053f : cloudLabel.localPosition.z);
+		float left = 47f;
+		if (cloudLabel != null)
 		{
-			anchor.enabled = false;
-			UnityEngine.Object.Destroy(anchor);
+			// Sprite labels store their pixel size in the transform scale.
+			left = cloudLabel.localPosition.x - cloudLabel.localScale.x * 0.5f;
 		}
-		PlaceResetButton(clone, leaf);
-		mResetButton = clone;
-		mResetLeaf = leaf.gameObject;
+		label.pivot = UIWidget.Pivot.Left;
+		label.transform.localPosition = new Vector3(left, y, z);
+		label.text = (pending ? "RESET ON LAUNCH" : "RESET SAVE");
 		mResetLabel = label;
 	}
 
-	// Moves the cloned container so its button lands in screen pixels just
-	// inside the bottom-right corner, clear of the settings' own controls.
-	private void PlaceResetButton(GameObject clone, Transform leaf)
+	private void SetResetLabel(bool pending)
 	{
-		UICamera uiCamera = NGUITools.FindInParents<UICamera>(BackButton);
-		if (uiCamera == null || uiCamera.cachedCamera == null)
+		if (mResetLabel != null)
+		{
+			mResetLabel.text = (pending ? "RESET ON LAUNCH" : "RESET SAVE");
+		}
+	}
+
+	private void ResetCheckboxClick(GameObject go)
+	{
+		if (mResetCheckbox == null)
 		{
 			return;
 		}
-		Camera camera = uiCamera.cachedCamera;
-		Vector3 center = camera.WorldToScreenPoint(leaf.position);
-		// The UI root scales world units to pixels, so measure the button's
-		// real on-screen half size instead of assuming pixels.
-		Vector3 edge = camera.WorldToScreenPoint(leaf.TransformPoint(new Vector3(170f, 38.5f, 0f)));
-		float halfWidth = Mathf.Abs(edge.x - center.x);
-		float halfHeight = Mathf.Abs(edge.y - center.y);
-		Vector3 wanted = new Vector3(Screen.width - halfWidth - 46f, halfHeight + 62f, center.z);
-		clone.transform.position += camera.ScreenToWorldPoint(wanted) - leaf.position;
+		bool pending = mResetCheckbox.GetComponent<UICheckbox>().isChecked;
+		if (pending)
+		{
+			// Arming a wipe is destructive, so ask first. The checkbox stays
+			// ticked while the box is open and is cleared if the answer is no.
+			OpenResetDialog();
+			return;
+		}
+		// Unticking an armed reset is unambiguous, so it takes effect at once.
+		PlayerSave.SetResetPending(false);
+		SetResetLabel(false);
+		Debug.Log("[Reset] pending reset cancelled");
+		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
+		{
+			TakeShot("uishot_reset_off.png");
+		}
+	}
+
+	// Builds the "are you sure?" box from pieces this screen already draws: the
+	// MessageBox backdrop from the main menu atlas and the same pill button the
+	// title screen uses. It lives in the options panel's own space, so it sits
+	// on the wall like the checkboxes instead of floating in another camera.
+	private void OpenResetDialog()
+	{
+		if (mResetDialog != null || mResetCheckbox == null)
+		{
+			return;
+		}
+		Transform panel = mResetCheckbox.transform.parent;
+		int layer = mResetCheckbox.layer;
+		float x = 170f;
+		float y = -95f;
+		float z = mResetCheckbox.transform.localPosition.z;
+		GameObject root = new GameObject("Reset confirm");
+		root.layer = layer;
+		root.transform.parent = panel;
+		root.transform.localPosition = Vector3.zero;
+		root.transform.localRotation = Quaternion.identity;
+		root.transform.localScale = Vector3.one;
+		mResetDialog = root;
+		CreateDialogSprite(root.transform, "MessageBox", x, y, z, 670f, 242f, 100);
+		UILabel title = CreateMenuLabel(root.transform);
+		if (title != null)
+		{
+			title.pivot = UIWidget.Pivot.Center;
+			title.depth = 120;
+			title.text = "RESET SAVE?";
+			title.transform.localPosition = new Vector3(x, y + 55f, z);
+		}
+		UILabel warning = CreateMenuLabel(root.transform);
+		if (warning != null)
+		{
+			warning.pivot = UIWidget.Pivot.Center;
+			warning.depth = 121;
+			warning.text = "ALL PROGRESS WILL BE LOST.";
+			warning.transform.localScale = new Vector3(22f, 22f, 1f);
+			warning.transform.localPosition = new Vector3(x, y + 10f, z);
+		}
+		UILabel note = CreateMenuLabel(root.transform);
+		if (note != null)
+		{
+			note.pivot = UIWidget.Pivot.Center;
+			note.depth = 121;
+			note.text = "THIS CANNOT BE UNDONE.";
+			note.transform.localScale = new Vector3(22f, 22f, 1f);
+			note.transform.localPosition = new Vector3(x, y - 20f, z);
+		}
+		// No sits on the left so the pad's default pick is the safe answer.
+		mResetNo = CreateDialogButton(root.transform, "Reset no", "NO", new Vector3(x - 150f, y - 76f, z), layer, ResetNoClick);
+		mResetYes = CreateDialogButton(root.transform, "Reset yes", "YES", new Vector3(x + 150f, y - 76f, z), layer, ResetYesClick);
+		BlockOptionsInput(root);
+		Debug.Log("[Reset] confirmation shown");
+		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
+		{
+			TakeShot("uishot_reset_dialog.png");
+		}
+	}
+
+	private void ResetNoClick(GameObject go)
+	{
+		CloseResetDialog(false);
+	}
+
+	private void ResetYesClick(GameObject go)
+	{
+		CloseResetDialog(true);
+	}
+
+	private void CloseResetDialog(bool confirmed)
+	{
+		if (mResetDialog == null)
+		{
+			return;
+		}
+		RestoreBlockedInput();
+		if (confirmed)
+		{
+			PlayerSave.SetResetPending(true);
+			SetResetChecked(true);
+			SetResetLabel(true);
+			Debug.Log("[Reset] profile will be erased at next launch");
+		}
+		else
+		{
+			PlayerSave.SetResetPending(false);
+			SetResetChecked(false);
+			SetResetLabel(false);
+			Debug.Log("[Reset] reset cancelled");
+		}
+		UnityEngine.Object.Destroy(mResetDialog);
+		mResetDialog = null;
+		mResetYes = null;
+		mResetNo = null;
+		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
+		{
+			TakeShot(confirmed ? "uishot_reset_on.png" : "uishot_reset_off.png");
+		}
+	}
+
+	private void SetResetChecked(bool state)
+	{
+		if (mResetCheckbox == null)
+		{
+			return;
+		}
+		UICheckbox checkbox = mResetCheckbox.GetComponent<UICheckbox>();
+		if (checkbox != null)
+		{
+			checkbox.startsChecked = state;
+			checkbox.isChecked = state;
+		}
+	}
+
+	// Clicks and pad focus must not reach the options behind the box. Colliders
+	// are disabled (the pad target sweep only picks up enabled ones) and the
+	// pad's Back-button helpers are paused too, then everything is put back.
+	private void BlockOptionsInput(GameObject dialog)
+	{
+		Transform panel = mResetCheckbox.transform.parent;
+		mBlockedColliders = panel.GetComponentsInChildren<Collider>(true);
+		mBlockedColliderStates = new bool[mBlockedColliders.Length];
+		for (int i = 0; i < mBlockedColliders.Length; i++)
+		{
+			Collider collider = mBlockedColliders[i];
+			mBlockedColliderStates[i] = collider.enabled;
+			if (!collider.transform.IsChildOf(dialog.transform))
+			{
+				collider.enabled = false;
+			}
+		}
+		mBlockedBackButtons = panel.GetComponentsInChildren<AndroidBackButton>(true);
+		mBlockedBackStates = new bool[mBlockedBackButtons.Length];
+		for (int j = 0; j < mBlockedBackButtons.Length; j++)
+		{
+			AndroidBackButton button = mBlockedBackButtons[j];
+			mBlockedBackStates[j] = button.enabled;
+			if (!button.transform.IsChildOf(dialog.transform))
+			{
+				button.enabled = false;
+			}
+		}
+	}
+
+	private void RestoreBlockedInput()
+	{
+		if (mBlockedColliders != null && mBlockedColliderStates != null)
+		{
+			for (int i = 0; i < mBlockedColliders.Length; i++)
+			{
+				if (mBlockedColliders[i] != null)
+				{
+					mBlockedColliders[i].enabled = mBlockedColliderStates[i];
+				}
+			}
+		}
+		mBlockedColliders = null;
+		mBlockedColliderStates = null;
+		if (mBlockedBackButtons != null && mBlockedBackStates != null)
+		{
+			for (int j = 0; j < mBlockedBackButtons.Length; j++)
+			{
+				if (mBlockedBackButtons[j] != null)
+				{
+					mBlockedBackButtons[j].enabled = mBlockedBackStates[j];
+				}
+			}
+		}
+		mBlockedBackButtons = null;
+		mBlockedBackStates = null;
+	}
+
+	private UISprite CreateDialogSprite(Transform parent, string spriteName, float x, float y, float z, float width, float height, int depth)
+	{
+		UISprite proto = null;
+		Transform background = FindChild(mResetCheckbox.transform, "Background");
+		if (background != null)
+		{
+			proto = background.GetComponent<UISprite>();
+		}
+		if (proto == null)
+		{
+			return null;
+		}
+		GameObject go = (GameObject)UnityEngine.Object.Instantiate(proto.gameObject);
+		go.name = spriteName;
+		go.transform.parent = parent;
+		go.transform.localPosition = new Vector3(x, y, z);
+		go.transform.localRotation = Quaternion.identity;
+		go.transform.localScale = new Vector3(width, height, 1f);
+		UISprite sprite = go.GetComponent<UISprite>();
+		sprite.spriteName = spriteName;
+		sprite.depth = depth;
+		sprite.color = Color.white;
+		go.SetActive(true);
+		return sprite;
+	}
+
+	private GameObject CreateDialogButton(Transform parent, string name, string caption, Vector3 position, int layer, UIEventListener.VoidDelegate handler)
+	{
+		GameObject go = new GameObject(name);
+		go.layer = layer;
+		go.transform.parent = parent;
+		go.transform.localPosition = position;
+		go.transform.localRotation = Quaternion.identity;
+		go.transform.localScale = Vector3.one;
+		BoxCollider box = go.AddComponent<BoxCollider>();
+		box.size = new Vector3(240f, 62f, 1f);
+		UISprite pill = CreateDialogSprite(go.transform, "Button", 0f, 0f, 0f, 240f, 55f, 110);
+		UILabel label = CreateMenuLabel(go.transform);
+		if (label != null)
+		{
+			label.pivot = UIWidget.Pivot.Center;
+			label.depth = 120;
+			label.text = caption;
+			label.transform.localPosition = Vector3.zero;
+		}
+		if (pill != null)
+		{
+			UIButtonColor hover = go.AddComponent<UIButtonColor>();
+			hover.tweenTarget = pill.gameObject;
+			hover.hover = new Color(0.65f, 0.95f, 0.4f, 1f);
+		}
+		UIEventListener.Get(go).onClick = handler;
+		return go;
 	}
 
 	// Clones a working menu label (this screen draws all of its own wording as
-	// sprites) and sizes it like the other button captions.
-	private UILabel CreateResetLabel(Transform parent)
+	// sprites) and sizes it like the other captions.
+	private UILabel CreateMenuLabel(Transform parent)
 	{
 		UILabel proto = null;
 		UILabel[] labels = Resources.FindObjectsOfTypeAll(typeof(UILabel)) as UILabel[];
@@ -379,79 +617,6 @@ public class SettingsViewController : Entity
 		label.color = Color.white;
 		go.SetActive(true);
 		return label;
-	}
-
-	private void ResetButtonClick(GameObject go)
-	{
-		bool shots = (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0);
-		if (!mResetArmed)
-		{
-			mResetArmed = true;
-			ResetButtonLabel("CONFIRM?");
-			StopResetJob();
-			mResetJobId = StartJob(ResetConfirmWindow());
-			StartJob(RefocusResetAfterArm());
-			if (shots)
-			{
-				TakeShot("uishot_armed.png");
-			}
-			return;
-		}
-		StopResetJob();
-		mResetArmed = false;
-		PlayerSave.Backup();
-		DataManager.Instance.DeleteAll();
-		ResetButtonLabel("ERASED");
-		mResetJobId = StartJob(ResetDoneWindow());
-		if (shots)
-		{
-			TakeShot("uishot_erased.png");
-		}
-	}
-
-	private IEnumerator ResetConfirmWindow()
-	{
-		yield return new WaitForSeconds(4f);
-		mResetArmed = false;
-		ResetButtonLabel("RESET");
-		mResetJobId = 0L;
-	}
-
-	// A pad press clears the menu selection, so put it back on RESET for the
-	// confirming press; otherwise the cursor would jump to Back and leave.
-	private IEnumerator RefocusResetAfterArm()
-	{
-		yield return new WaitForSeconds(0.3f);
-		if (mResetArmed)
-		{
-			UICamera.RefocusPadTarget(mResetLeaf);
-		}
-	}
-
-	private IEnumerator ResetDoneWindow()
-	{
-		yield return new WaitForSeconds(1.5f);
-		ResetButtonLabel("RESET");
-		mResetJobId = 0L;
-		// Rebuild the menu so every screen reads the fresh defaults.
-		Application.LoadLevel(Application.loadedLevel);
-	}
-
-	private void ResetButtonLabel(string text)
-	{
-		if (mResetLabel != null)
-		{
-			mResetLabel.text = text;
-		}
-	}
-
-	private void StopResetJob()
-	{
-		if (mResetJobId != 0L)
-		{
-			StopJob(mResetJobId);
-			mResetJobId = 0L;
-		}
 	}
 
 	private static Transform FindChild(Transform root, string name)
