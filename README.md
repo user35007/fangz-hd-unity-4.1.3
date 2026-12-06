@@ -201,6 +201,14 @@ the story movies.
    `DesktopMoviePlayer` plays them on Windows with `MovieTexture`, audio,
    letterboxing and skip-on-input. The intro plays on a fresh save (or with
    `-playintro`) and the ending movie plays after the final boss.
+15. **Save file, reset and desktop focus** — the profile is now a plain file
+   (`FangzHD_Data\FangzHD.save`) instead of living only in the registry;
+   existing registry saves are picked up as the profile loads and written into
+   the file on the first save or exit. `PlayerSave` keeps `FangzHD.save.bak` up
+   to date on exit, the Options screen gains a two-press **RESET** (write
+   backup, wipe profile and legacy registry data, reload at stock settings),
+   `-restoresave` / `-resetsave` work at launch, and losing window focus opens
+   the pause menu instead of leaving the level running behind another window.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -216,6 +224,10 @@ the story movies.
   (`machine 0x8664`), 14 MB executable, 2,779 MB build tree.
 * Runtime smoke test: the player starts, initializes D3D9/Mono, loads
   `Intro → Intro2 → MainMenu`, and renders the main menu.
+* Save/reset: the registry profile migrates into `FangzHD_Data\FangzHD.save`
+  (261 values, checked against the registry), `-restoresave` puts it back from
+  `.bak`, and the Options **RESET** wipes both the file and the legacy registry
+  key while leaving `FangzHD.save.bak` intact.
 
 Two known, harmless export artifacts remain:
 
@@ -236,8 +248,21 @@ Two known, harmless export artifacts remain:
   merged into the project.
 * Online/telemetry paths degrade gracefully or fail silently without a
   network; the core game is offline.
-* Saves use `EncryptedPlayerPrefs` and are stored in the standard Unity
-  PlayerPrefs location (`HKCU\Software\GameWhizzes\Fangz HD`).
+* Saves use `EncryptedPlayerPrefs` but are now written to a plain file,
+  `FangzHD_Data\FangzHD.save`, next to the executable (the editor keeps using
+  the per-user folder). The old registry save
+  (`HKCU\Software\GameWhizzes\Fangz HD`) is still read when no file exists yet:
+  each value is copied into the file as the profile loads, so the first save or
+  normal exit writes the whole profile out and existing progress carries over.
+* **Save backups and reset:** on exit the game refreshes
+  `FangzHD.save.bak`. The Options screen (Settings → Options) has a **RESET**
+  control in the bottom-right corner; it needs a second press to confirm,
+  copies the current profile to the `.bak` first, then wipes both the save file
+  and the legacy registry data and reloads the menu at stock settings.
+  `-restoresave` restores the `.bak` at launch and `-resetsave` wipes the
+  profile at launch (after refreshing the `.bak`).
+* The game pauses automatically when the window loses focus (alt-tab, clicking
+  another window) and stays paused until you resume from the pause menu.
 * Input uses NGUI touch handling with mouse fallbacks; the game is playable
   with a mouse. Multi-touch gestures without a mouse equivalent may not work.
 * **Controls (keyboard / mouse):** click and drag the round direction wheel at

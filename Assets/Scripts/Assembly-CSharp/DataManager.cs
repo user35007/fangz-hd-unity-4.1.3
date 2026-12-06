@@ -1060,6 +1060,8 @@ public class DataManager : MonoBehaviour
 
 	private void Awake()
 	{
+		// -restoresave / -resetsave are handled before any saved value is read.
+		PlayerSave.ProcessCommandLine();
 		EncryptedPlayerPrefs.keys = new string[30];
 		EncryptedPlayerPrefs.keys[0] = "js756dhg";
 		EncryptedPlayerPrefs.keys[1] = "JAh3HJ38";
@@ -2534,7 +2536,7 @@ public class DataManager : MonoBehaviour
 
 	public void DeleteAll()
 	{
-		PlayerPrefs.DeleteAll();
+		PlayerSave.DeleteAll();
 		JCloudData.DeleteAll();
 		Awake();
 	}
@@ -2817,7 +2819,7 @@ public class DataManager : MonoBehaviour
 		EncryptedPlayerPrefs.SetInt("F11FWL", mFatWingsLevel);
 		EncryptedPlayerPrefs.SetInt("F11CML", mCoinMultiplierLevel);
 		EncryptedPlayerPrefs.SetInt("F11BFL", mBunnyFeetLevel);
-		PlayerPrefs.Save();
+		PlayerSave.Save();
 	}
 
 	public void SaveGameCloud()
@@ -3963,6 +3965,8 @@ public class DataManager : MonoBehaviour
 		{
 			SaveGame();
 		}
+		// Keep a restorable snapshot of the save next to the profile file.
+		PlayerSave.Backup();
 	}
 
 	private void OnApplicationPause(bool paused)

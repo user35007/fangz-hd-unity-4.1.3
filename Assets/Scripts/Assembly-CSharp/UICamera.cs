@@ -1001,6 +1001,23 @@ public class UICamera : MonoBehaviour
 		mPadBuiltAt = -100f;
 	}
 
+	// Puts the pad back on a target after a click that did not leave the
+	// screen (the reset button's "press again to confirm" prompt). Without this
+	// the cleared selection would snap to the menu's default button.
+	public static void RefocusPadTarget(GameObject go)
+	{
+		if (go == null)
+		{
+			return;
+		}
+		mPadBuiltAt = -100f;
+		RefreshPadTargets();
+		if (mPadTargets.IndexOf(go) >= 0)
+		{
+			selectedObject = go;
+		}
+	}
+
 	private static void MoveSelection(int direction)
 	{
 		if (mSel == null || mPadTargets.IndexOf(mSel) < 0)

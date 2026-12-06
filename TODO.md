@@ -14,7 +14,7 @@ on now; **wishlist** items are agreed but not started.
   outro after the final boss. Verified the intro visually.
 - [ ] **Desktop options screen (wishlist).**
   Fullscreen/windowed toggle, resolution list, VSync/frame cap, volume, and
-  key/pad rebinding, all saved to PlayerPrefs.
+  key/pad rebinding, all saved to the profile file.
 - [ ] **Controller glyphs (wishlist).**
   Show A/X/LB/RB prompts instead of the touch buttons while a pad is active;
   hide the mouse cursor during gameplay.
@@ -51,6 +51,10 @@ on now; **wishlist** items are agreed but not started.
   gameplay and is not a general menu-back button; the pause menu is the one
   exception, where `PadMenuButton.PressedToResume()` lets B resume the level
   (Escape/Back/Start keep working everywhere).
+- [ ] **Fit the price inside the warehouse scroll box.** The scroll viewport is
+  slightly too narrow for the right-hand price/button column on some cards, so
+  the price text is clipped or sits against the edge. Widen (or re-anchor) the
+  scroll box so every BUY/UPGRADE row shows its full price at 16:9 and 4:3.
 - [ ] **Menu navigation polish.** Wrap-around at edges, faster repeat when a
   direction is held, and remember the selection per screen.
 - [ ] **Rumble (wishlist).** XInput P/Invoke for hit/shoot feedback; Unity 4.5
@@ -86,11 +90,25 @@ on now; **wishlist** items are agreed but not started.
   the messages were always spurious there. They are now editor-only warnings,
   and the copy-paste "lightning" text on the missing-fade branch was corrected.
   Boot log verified clean of the NullReference, `WWW` error and both messages.
-- [ ] Save-game backup/export and a "reset save" option.
-- [ ] Pause when the window loses focus.
+- [x] Save-game backup/export and a "reset save" option. The profile is now a
+  file (`FangzHD_Data\FangzHD.save`); `FangzHD.save.bak` is refreshed on exit
+  and the Options screen has a two-press RESET in the bottom-right that backs
+  up, wipes the profile (and the old registry copy) and reloads stock settings.
+  `-restoresave` / `-resetsave` also work.
+- [ ] **Remove the small white box that appears at start-up.** A white square
+  flashes briefly when the player boots (before the intro/menu). Find what
+  draws it (likely the `androidLoader`/loading scene, an NGUI panel that starts
+  visible, or the Unity splash) and hide it until the first real screen is ready.
+- [x] Pause when the window loses focus. `InGameGUIViewController` now handles
+  `OnApplicationFocus` and opens the pause menu on desktop focus loss.
 
 ## Build & release
 
+- [ ] **Give the player a fitting icon.** The built `FangzHD.exe` still uses
+  Unity's default icon (`ProjectSettings.asset` has `m_BuildTargetIcons: []` and
+  the project ships no `.ico`). Crop a clean Fangz mark (the title-screen logo
+  or a vampire head) into a multi-size `.ico` and set it for StandaloneWindows
+  in Player Settings, so the EXE, taskbar and shortcut show the game.
 - [ ] **Release automation.** Checked-in `package-release.ps1` that builds,
   packs, hashes and creates the GitHub release; assert `resources.assets`
   stays below 2^31 bytes.
@@ -100,4 +118,5 @@ on now; **wishlist** items are agreed but not started.
 
 - [ ] Dialog auto-advance / hold-to-skip.
 - [ ] Level map shows which levels are completed.
-- [ ] "Continue" shortcut on the title screen.
+- [x] ~~"Continue" shortcut on the title screen.~~ Not needed: the campaign map
+  already opens on your furthest unlocked level and keeps the current sub-level.

@@ -34,38 +34,38 @@ public class EncryptedPlayerPrefs
 		int num = (int)Mathf.Floor(UnityEngine.Random.value * (float)keys.Length);
 		string text = keys[num];
 		string value2 = Md5(key + "_" + type + "_" + privateKey + "_" + text + "_" + value);
-		PlayerPrefs.SetString(key + "_checksum", value2);
-		PlayerPrefs.SetInt(key + "_used_key", num);
+		PlayerSave.SetString(key + "_checksum", value2);
+		PlayerSave.SetInt(key + "_used_key", num);
 	}
 
 	public static bool CheckEncryption(string key, string type, string value)
 	{
-		int num = PlayerPrefs.GetInt(key + "_used_key");
+		int num = PlayerSave.GetInt(key + "_used_key");
 		string text = keys[num];
 		string text2 = Md5(key + "_" + type + "_" + privateKey + "_" + text + "_" + value);
-		if (!PlayerPrefs.HasKey(key + "_checksum"))
+		if (!PlayerSave.HasKey(key + "_checksum"))
 		{
 			return false;
 		}
-		string text3 = PlayerPrefs.GetString(key + "_checksum");
+		string text3 = PlayerSave.GetString(key + "_checksum");
 		return text3 == text2;
 	}
 
 	public static void SetInt(string key, int value)
 	{
-		PlayerPrefs.SetInt(key, value);
+		PlayerSave.SetInt(key, value);
 		SaveEncryption(key, "int", value.ToString());
 	}
 
 	public static void SetFloat(string key, float value)
 	{
-		PlayerPrefs.SetFloat(key, value);
+		PlayerSave.SetFloat(key, value);
 		SaveEncryption(key, "float", Mathf.Floor(value * 1000f).ToString());
 	}
 
 	public static void SetString(string key, string value)
 	{
-		PlayerPrefs.SetString(key, value);
+		PlayerSave.SetString(key, value);
 		SaveEncryption(key, "string", value);
 	}
 
@@ -86,7 +86,7 @@ public class EncryptedPlayerPrefs
 
 	public static int GetInt(string key, int defaultValue)
 	{
-		int result = PlayerPrefs.GetInt(key);
+		int result = PlayerSave.GetInt(key);
 		if (!CheckEncryption(key, "int", result.ToString()))
 		{
 			return defaultValue;
@@ -96,7 +96,7 @@ public class EncryptedPlayerPrefs
 
 	public static float GetFloat(string key, float defaultValue)
 	{
-		float num = PlayerPrefs.GetFloat(key);
+		float num = PlayerSave.GetFloat(key);
 		if (!CheckEncryption(key, "float", Mathf.Floor(num * 1000f).ToString()))
 		{
 			return defaultValue;
@@ -106,7 +106,7 @@ public class EncryptedPlayerPrefs
 
 	public static string GetString(string key, string defaultValue)
 	{
-		string text = PlayerPrefs.GetString(key);
+		string text = PlayerSave.GetString(key);
 		if (!CheckEncryption(key, "string", text))
 		{
 			return defaultValue;
@@ -116,13 +116,13 @@ public class EncryptedPlayerPrefs
 
 	public static bool HasKey(string key)
 	{
-		return PlayerPrefs.HasKey(key);
+		return PlayerSave.HasKey(key);
 	}
 
 	public static void DeleteKey(string key)
 	{
-		PlayerPrefs.DeleteKey(key);
-		PlayerPrefs.DeleteKey(key + "_checksum");
-		PlayerPrefs.DeleteKey(key + "_used_key");
+		PlayerSave.DeleteKey(key);
+		PlayerSave.DeleteKey(key + "_checksum");
+		PlayerSave.DeleteKey(key + "_used_key");
 	}
 }

@@ -467,6 +467,21 @@ public class InGameGUIViewController : Entity
 		}
 	}
 
+	private void OnApplicationFocus(bool focused)
+	{
+		if (focused)
+		{
+			return;
+		}
+		// Desktop alt-tab / clicking away: pause right away instead of letting
+		// the level run (and the pad keep shooting) behind another window.
+		// Mobile backgrounding is handled by OnApplicationPause below.
+		if (Time.timeScale > 0f && mPlayer != null && !mLoadingCantStop)
+		{
+			PauseButtonOnClick(base.gameObject);
+		}
+	}
+
 	private void OnApplicationPause(bool paused)
 	{
 		if (paused)
