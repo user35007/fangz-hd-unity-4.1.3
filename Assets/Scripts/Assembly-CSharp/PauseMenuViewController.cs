@@ -34,6 +34,8 @@ public class PauseMenuViewController : MonoBehaviour
 
 	private FadeScreen mPauseFadeScreen;
 
+	private float mShownTime = -1f;
+
 	public Transform ButtonsPanel;
 
 	public void Initialize()
@@ -164,6 +166,7 @@ public class PauseMenuViewController : MonoBehaviour
 	{
 		mPauseFadeScreen.FadeIn();
 		ActivateButtons(true);
+		mShownTime = Time.realtimeSinceStartup;
 	}
 
 	private void ResumeButtonPress(GameObject go)
@@ -255,11 +258,27 @@ public class PauseMenuViewController : MonoBehaviour
 		God.Instance.LoadLevel("level" + level + ".0");
 	}
 
+	// Escape is the keyboard equivalent of the pad's Back button (button 7).
+	// In the pause menu it backs out of the menu again (resumes the level)
+	// instead of dropping the player all the way out to the main menu.
 	private void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape))
+		if (!PadMenuButton.Pressed())
 		{
-			QuitButtonPress(base.gameObject);
+			return;
+		}
+		if (Time.realtimeSinceStartup - mShownTime < 0.4f)
+		{
+			// Ignore the very key press that opened the menu this frame.
+			return;
+		}
+		if (ResumeButton != null)
+		{
+			Collider component = ResumeButton.GetComponent<Collider>();
+			if (component != null && component.enabled)
+			{
+				ResumeButtonPress(base.gameObject);
+			}
 		}
 	}
 }

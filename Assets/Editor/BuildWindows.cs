@@ -120,11 +120,20 @@ public static class BuildWindows
             target,
             BuildOptions.None);
         Debug.Log("[BuildWindows] BuildPlayer returned: " + report);
+        if (report != null && report.StartsWith("Error"))
+        {
+            throw new Exception("[BuildWindows] " + report);
+        }
 #endif
 
         if (!File.Exists(OutputExe))
         {
             throw new Exception("[BuildWindows] Build failed, player executable was not produced.");
+        }
+        string dataDir = Path.Combine(OutputDir, "FangzHD_Data");
+        if (!Directory.Exists(dataDir) || !File.Exists(Path.Combine(dataDir, "mainData")))
+        {
+            throw new Exception("[BuildWindows] Build failed, player data folder is incomplete: " + Path.GetFullPath(dataDir));
         }
 
         Debug.Log("[BuildWindows] OK -> " + Path.GetFullPath(OutputExe));

@@ -51,8 +51,12 @@ public class MessageBox : Entity
 		}
 	}
 
+	// Set while the box is on screen so desktop gamepad input can advance it.
+	public bool IsOpen;
+
 	public void Show()
 	{
+		IsOpen = true;
 		Transform transform = base.transform;
 		int i = 0;
 		for (int childCount = transform.childCount; i < childCount; i++)
@@ -133,6 +137,7 @@ public class MessageBox : Entity
 		mCurrentTextIndex++;
 		if (mCurrentTextIndex >= Text.Length)
 		{
+			IsOpen = false;
 			mEnding = true;
 			GetComponent<Collider>().enabled = false;
 			StopJob(mJobId);
@@ -202,6 +207,7 @@ public class MessageBox : Entity
 
 	public void Cleanup()
 	{
+		IsOpen = false;
 		TypewriterEffectWithText component = MBLabel.GetComponent<TypewriterEffectWithText>();
 		if (component != null)
 		{

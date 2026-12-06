@@ -88,7 +88,7 @@ public class SubmenuTransition : MonoBehaviour
 
 	private void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape) && AndroidBackButtonActivated)
+		if (PadMenuButton.Pressed() && AndroidBackButtonActivated)
 		{
 			if (DeactivateOnStart)
 			{

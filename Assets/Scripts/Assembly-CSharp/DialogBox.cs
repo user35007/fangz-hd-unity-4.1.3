@@ -55,8 +55,12 @@ public class DialogBox : Entity
 		uIEventListener.onClick = (UIEventListener.VoidDelegate)Delegate.Combine(uIEventListener.onClick, new UIEventListener.VoidDelegate(OnSkip));
 	}
 
+	// Set while the box is on screen so desktop gamepad input can advance it.
+	public bool IsOpen;
+
 	public void Show()
 	{
+		IsOpen = true;
 		Transform transform = base.transform;
 		int i = 0;
 		for (int childCount = transform.childCount; i < childCount; i++)
@@ -101,6 +105,7 @@ public class DialogBox : Entity
 
 	private void LeaveDialogBox()
 	{
+		IsOpen = false;
 		mEnding = true;
 		GetComponent<Collider>().enabled = false;
 		StopJob(mJobId);

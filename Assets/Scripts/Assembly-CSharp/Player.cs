@@ -3444,9 +3444,21 @@ public class Player : Actor
 		}
 	}
 
-	// Desktop keyboard fallback: mirrors DirectionWheelPressed() so that an
-	// arrow-key/D-key press starts the same Moving() job the on-screen wheel does.
+	// Desktop fallback: mirrors DirectionWheelPressed() and the on-screen
+	// buttons so keyboard and Xbox 360 controller can play without touch.
 	private bool mDesktopWheelPressed;
+
+	private bool mDesktopPadJump;
+
+	private bool mDesktopPadAttack;
+
+	private void OnDisable()
+	{
+		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
+		{
+			UICamera.gamepadMenuMode = true;
+		}
+	}
 
 	private void Update()
 	{
@@ -3454,22 +3466,122 @@ public class Player : Actor
 		{
 			return;
 		}
+		bool pauseOpen = Time.timeScale < 0.01f;
+		bool deathOpen = mInGameGUIViewController != null && mInGameGUIViewController.DeathMenu != null && mInGameGUIViewController.DeathMenu.activeSelf;
+		bool dialogOpen = UICamera.ActiveDialog() != null;
+		bool menuOpen = pauseOpen || deathOpen || dialogOpen;
+		UICamera.gamepadMenuMode = menuOpen;
 		bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
 		bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
 		bool up = Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W);
 		bool down = Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S);
 		float kx = (right ? 1f : 0f) - (left ? 1f : 0f);
 		float ky = (up ? 1f : 0f) - (down ? 1f : 0f);
-		bool pressed = kx != 0f || ky != 0f;
-		if (pressed == mDesktopWheelPressed)
+		float padX = Input.GetAxisRaw("PadHorizontal");
+		float padY = Input.GetAxisRaw("PadVertical");
+		float dpadX = Input.GetAxisRaw("PadDpadHorizontal");
+		float dpadY = Input.GetAxisRaw("PadDpadVertical");
+		if (Mathf.Abs(dpadX) > Mathf.Abs(padX))
+		{
+			padX = dpadX;
+		}
+		if (Mathf.Abs(dpadY) > Mathf.Abs(padY))
+		{
+			padY = dpadY;
+		}
+		if (menuOpen)
+		{
+			kx = 0f;
+			ky = 0f;
+		}
+		else if (Mathf.Abs(padX) > 0.3f || Mathf.Abs(padY) > 0.3f)
+		{
+			kx = padX;
+			ky = padY;
+		}
+		bool pressed = Mathf.Abs(kx) > 0.05f || Mathf.Abs(ky) > 0.05f;
+		if (pressed != mDesktopWheelPressed)
+		{
+			if (!DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f))
+			{
+				if (UICamera.padDiagnostics)
+				{
+					Debug.Log("PAD MOVE " + pressed + " x=" + kx.ToString("F2") + " y=" + ky.ToString("F2"));
+				}
+				mDesktopWheelPressed = pressed;
+				mIsDirectionWheelPressed = pressed;
+				DirectionWheel(pressed);
+			}
+		}
+		else if (menuOpen && mDesktopWheelPressed)
+		{
+			mDesktopWheelPressed = false;
+			mIsDirectionWheelPressed = false;
+			DirectionWheel(false);
+		}
+		if (menuOpen)
 		{
 			return;
 		}
-		if (!DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f))
+		if (UICamera.selectedObject != null)
 		{
-			mDesktopWheelPressed = pressed;
-			mIsDirectionWheelPressed = pressed;
-			DirectionWheel(pressed);
+			UICamera.selectedObject = null;
+		}
+		if (mInGameGUIViewController != null && !DontAnswerToInput && PadMenuButton.Pressed())
+		{
+			if (UICamera.padDiagnostics)
+			{
+				Debug.Log("PAD PAUSE");
+			}
+			mInGameGUIViewController.PauseButtonOnClick(base.gameObject);
+			if (mInGameGUIViewController.PauseMenu != null)
+			{
+				PauseMenuViewController component = mInGameGUIViewController.PauseMenu.GetComponent<PauseMenuViewController>();
+				if (component != null && component.ResumeButton != null)
+				{
+					UICamera.selectedObject = component.ResumeButton;
+				}
+			}
+			return;
+		}
+		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0);
+		if (jumpPressed != mDesktopPadJump)
+		{
+			if (UICamera.padDiagnostics)
+			{
+				Debug.Log("PAD JUMP " + jumpPressed);
+			}
+			mDesktopPadJump = jumpPressed;
+			JumpButtonPressed(base.gameObject, jumpPressed);
+		}
+		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1);
+		if (attackPressed != mDesktopPadAttack)
+		{
+			if (UICamera.padDiagnostics)
+			{
+				Debug.Log("PAD ATTACK " + attackPressed);
+			}
+			mDesktopPadAttack = attackPressed;
+			AttackButtonPressed(base.gameObject, attackPressed);
+		}
+		if (mWeaponShift != null && mWeaponShift.gameObject.activeInHierarchy && !DontAnswerToInput)
+		{
+			if (Input.GetKeyDown(KeyCode.JoystickButton5))
+			{
+				if (UICamera.padDiagnostics)
+				{
+					Debug.Log("PAD WEAPON NEXT");
+				}
+				mWeaponShift.GamepadShift(true);
+			}
+			if (Input.GetKeyDown(KeyCode.JoystickButton4))
+			{
+				if (UICamera.padDiagnostics)
+				{
+					Debug.Log("PAD WEAPON PREV");
+				}
+				mWeaponShift.GamepadShift(false);
+			}
 		}
 	}
 

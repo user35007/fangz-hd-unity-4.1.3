@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 
 [AddComponentMenu("NGUI/UI/Camera")]
@@ -134,6 +135,16 @@ public class UICamera : MonoBehaviour
 	private static MouseOrTouch mController = new MouseOrTouch();
 
 	private static float mNextEvent = 0f;
+
+	// Desktop gamepad menu navigation. Player sets this to false while normal
+	// gameplay is active so the pad drives Frank instead of the UI.
+	public static bool gamepadMenuMode = true;
+
+	public static bool padDiagnostics = Array.IndexOf(Environment.GetCommandLineArgs(), "-paddiag") >= 0;
+
+	private static int mGamepadFrame = -1;
+
+	private static float mGamepadNextNav = 0f;
 
 	private static Dictionary<int, MouseOrTouch> mTouches = new Dictionary<int, MouseOrTouch>();
 
@@ -510,6 +521,14 @@ public class UICamera : MonoBehaviour
 		{
 			mIsEditor = true;
 		}
+		if (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.OSXPlayer || Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.OSXEditor)
+		{
+			// Desktop gamepad support is handled explicitly (see ProcessGamepad).
+			// Stop NGUI from also treating the pad's A/B as submit/cancel.
+			gamepadMenuMode = true;
+			submitKey1 = KeyCode.None;
+			cancelKey1 = KeyCode.None;
+		}
 		mMouse[0].pos.x = Input.mousePosition.x;
 		mMouse[0].pos.y = Input.mousePosition.y;
 		lastTouchPosition = mMouse[0].pos;
@@ -561,6 +580,7 @@ public class UICamera : MonoBehaviour
 		{
 			onCustomInput();
 		}
+		ProcessGamepad();
 		if (useMouse && mSel != null && ((cancelKey0 != KeyCode.None && Input.GetKeyDown(cancelKey0)) || (cancelKey1 != KeyCode.None && Input.GetKeyDown(cancelKey1))))
 		{
 			selectedObject = null;
@@ -603,6 +623,584 @@ public class UICamera : MonoBehaviour
 			}
 		}
 		current = null;
+	}
+
+	private static Vector3 ScreenPosition(GameObject go)
+	{
+		UICamera uICamera = FindCameraForLayer(go.layer);
+		if (uICamera == null || uICamera.cachedCamera == null)
+		{
+			return new Vector3(0f, 0f, -1f);
+		}
+		return uICamera.cachedCamera.WorldToScreenPoint(go.transform.position);
+	}
+
+	private static readonly Dictionary<Type, bool> mClickHandlerTypes = new Dictionary<Type, bool>();
+
+	private static bool HasClickHandler(GameObject go)
+	{
+		MonoBehaviour[] components = go.GetComponents<MonoBehaviour>();
+		for (int i = 0; i < components.Length; i++)
+		{
+			MonoBehaviour monoBehaviour = components[i];
+			if (monoBehaviour == null)
+			{
+				continue;
+			}
+			Type type = monoBehaviour.GetType();
+			bool value;
+			if (!mClickHandlerTypes.TryGetValue(type, out value))
+			{
+				value = type.GetMethod("OnClick", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null) != null;
+				mClickHandlerTypes[type] = value;
+			}
+			if (value)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static List<GameObject> mPadTargets = new List<GameObject>();
+
+	private static List<Vector2> mPadPositions = new List<Vector2>();
+
+	private static float mPadBuiltAt = -100f;
+
+	// This project has several UI cameras, so projecting a transform into screen
+	// space can pick the wrong one. Instead sweep the screen with the same raycast
+	// the mouse uses and record what is actually under each point. Targets are
+	// colliders with an OnClick receiver, so custom buttons (Play, Settings) work
+	// even when they have no UIButton or UIEventListener component.
+	private static void BuildPadTargets()
+	{
+		mPadBuiltAt = Time.realtimeSinceStartup;
+		mPadTargets.Clear();
+		mPadPositions.Clear();
+		float num = Screen.width;
+		float num2 = Screen.height;
+		if (num <= 0f || num2 <= 0f)
+		{
+			return;
+		}
+		Dictionary<GameObject, Vector4> dictionary = new Dictionary<GameObject, Vector4>();
+		RaycastHit hit = default(RaycastHit);
+		float num3 = 48f;
+		for (float num4 = num3 * 0.5f; num4 < num2; num4 += num3)
+		{
+			for (float num5 = num3 * 0.5f; num5 < num; num5 += num3)
+			{
+				if (!Raycast(new Vector3(num5, num4, 0f), ref hit) || hit.collider == null)
+				{
+					continue;
+				}
+				GameObject gameObject = hit.collider.gameObject;
+				if (!HasClickHandler(gameObject))
+				{
+					continue;
+				}
+				Vector4 value;
+				if (dictionary.TryGetValue(gameObject, out value))
+				{
+					value.x = Mathf.Min(value.x, num5);
+					value.y = Mathf.Min(value.y, num4);
+					value.z = Mathf.Max(value.z, num5);
+					value.w = Mathf.Max(value.w, num4);
+					dictionary[gameObject] = value;
+				}
+				else
+				{
+					dictionary[gameObject] = new Vector4(num5, num4, num5, num4);
+				}
+			}
+		}
+		foreach (KeyValuePair<GameObject, Vector4> item in dictionary)
+		{
+			float num6 = item.Value.z - item.Value.x;
+			float num7 = item.Value.w - item.Value.y;
+			if (num6 > num * 0.7f && num7 > num2 * 0.7f)
+			{
+				continue;
+			}
+			mPadTargets.Add(item.Key);
+			mPadPositions.Add(new Vector2((item.Value.x + item.Value.z) * 0.5f, (item.Value.y + item.Value.w) * 0.5f));
+		}
+		if (padDiagnostics)
+		{
+			Debug.Log("PAD TARGETS " + mPadTargets.Count);
+			for (int i = 0; i < mPadTargets.Count && i < 16; i++)
+			{
+				Debug.Log("PAD TARGET " + mPadTargets[i].name + " at " + mPadPositions[i]);
+			}
+		}
+	}
+
+	// During menu fades the sweep finds nothing; rebuilding it every frame is
+	// expensive (a few thousand raycasts), so only retry a few times a second.
+	private static void RefreshPadTargets()
+	{
+		if (Time.realtimeSinceStartup - mPadBuiltAt < 0.2f)
+		{
+			return;
+		}
+		BuildPadTargets();
+	}
+
+	// The level map has two page arrows and a set of level nodes. Its controller
+	// knows exactly which GameObjects those are, which is more reliable than
+	// guessing by name (the same scene also contains several other Back buttons).
+	private static MapViewController ActiveMap()
+	{
+		MapViewController[] array = (MapViewController[])UnityEngine.Object.FindObjectsOfType(typeof(MapViewController));
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (array[i] != null && array[i].enabled && NGUITools.GetActive(array[i].gameObject))
+			{
+				return array[i];
+			}
+		}
+		return null;
+	}
+
+	// The warehouse never deactivates its root (the game keeps it loaded), so
+	// treat it as on screen only while its controls are collider-enabled.
+	private static NewWarehouseViewController ActiveWarehouse()
+	{
+		NewWarehouseViewController[] array = (NewWarehouseViewController[])UnityEngine.Object.FindObjectsOfType(typeof(NewWarehouseViewController));
+		for (int i = 0; i < array.Length; i++)
+		{
+			NewWarehouseViewController newWarehouseViewController = array[i];
+			if (newWarehouseViewController == null || newWarehouseViewController.GoButton == null)
+			{
+				continue;
+			}
+			Collider component = newWarehouseViewController.GoButton.GetComponent<Collider>();
+			if (component != null && component.enabled)
+			{
+				return newWarehouseViewController;
+			}
+		}
+		return null;
+	}
+
+	private static void SelectDefaultButton()
+	{
+		if (mPadTargets.Count == 0)
+		{
+			RefreshPadTargets();
+		}
+		if (mPadTargets.Count == 0)
+		{
+			return;
+		}
+		// On the level map start on the level that would actually be launched,
+		// not on a page arrow.
+		MapViewController map = ActiveMap();
+		if (map != null && map.LevelSelectors != null && map.LevelSelectors.Length > 0)
+		{
+			int num = ((DataManager.Instance != null) ? DataManager.Instance.LastLevelPlayed : 0);
+			num = Mathf.Clamp(num, 0, map.LevelSelectors.Length - 1);
+			int num2 = mPadTargets.IndexOf(map.LevelSelectors[num]);
+			for (int i = 0; i < map.LevelSelectors.Length && num2 < 0; i++)
+			{
+				num2 = mPadTargets.IndexOf(map.LevelSelectors[i]);
+			}
+			if (num2 >= 0)
+			{
+				if (padDiagnostics)
+				{
+					Debug.Log("PAD SELECT " + mPadTargets[num2].name + " at " + mPadPositions[num2]);
+				}
+				SetPadSelection(mPadTargets[num2]);
+				return;
+			}
+		}
+		// In the warehouse start on an equipped weapon slot rather than on a
+		// header arrow, so left/right arm immediately reach both arrows.
+		NewWarehouseViewController warehouse = ActiveWarehouse();
+		if (warehouse != null && warehouse.EquippedWeaponSlots != null && warehouse.EquippedWeaponSlots.Length > 0)
+		{
+			int slot = ((DataManager.Instance != null) ? DataManager.Instance.CurrentlySelectedEquippedWeaponIndex : 0);
+			slot = Mathf.Clamp(slot, 0, warehouse.EquippedWeaponSlots.Length - 1);
+			int slotTarget = mPadTargets.IndexOf(warehouse.EquippedWeaponSlots[slot].gameObject);
+			for (int i = 0; i < warehouse.EquippedWeaponSlots.Length && slotTarget < 0; i++)
+			{
+				slotTarget = mPadTargets.IndexOf(warehouse.EquippedWeaponSlots[i].gameObject);
+			}
+			if (slotTarget >= 0)
+			{
+				if (padDiagnostics)
+				{
+					Debug.Log("PAD SELECT " + mPadTargets[slotTarget].name + " at " + mPadPositions[slotTarget]);
+				}
+				SetPadSelection(mPadTargets[slotTarget]);
+				return;
+			}
+		}
+		int num3 = -1;
+		for (int j = 0; j < mPadTargets.Count; j++)
+		{
+			string text = mPadTargets[j].name.ToLower();
+			if (text == "play" || text.Contains("resume") || text.Contains("continue"))
+			{
+				num3 = j;
+				break;
+			}
+		}
+		if (num3 < 0)
+		{
+			bool flag = false;
+			for (int k = 0; k < mPadPositions.Count; k++)
+			{
+				if (mPadPositions[k].x < (float)Screen.width * 0.5f)
+				{
+					flag = true;
+					break;
+				}
+			}
+			float num4 = float.MinValue;
+			float num5 = float.MaxValue;
+			for (int l = 0; l < mPadTargets.Count; l++)
+			{
+				Vector2 vector = mPadPositions[l];
+				if (flag && vector.x >= (float)Screen.width * 0.5f)
+				{
+					continue;
+				}
+				if (vector.y > num4 || (Mathf.Approximately(vector.y, num4) && vector.x < num5))
+				{
+					num4 = vector.y;
+					num5 = vector.x;
+					num3 = l;
+				}
+			}
+			if (num3 < 0)
+			{
+				num3 = 0;
+			}
+		}
+		if (padDiagnostics)
+		{
+			Debug.Log("PAD SELECT " + mPadTargets[num3].name + " at " + mPadPositions[num3]);
+		}
+		SetPadSelection(mPadTargets[num3]);
+	}
+
+	private static void SetPadSelection(GameObject go)
+	{
+		if (mSel == go)
+		{
+			return;
+		}
+		if (mSel != null)
+		{
+			Notify(mSel, "OnHover", false);
+			HighlightPadTarget(mSel, false);
+		}
+		selectedObject = go;
+		if (go != null)
+		{
+			Notify(go, "OnHover", true);
+			HighlightPadTarget(go, true);
+		}
+	}
+
+	// Level nodes on the map have no hover script of their own, so give the
+	// selected node a small pop so the player can see where the D-pad is.
+	private static void HighlightPadTarget(GameObject go, bool isSelected)
+	{
+		if (go == null || !go.name.EndsWith("selector collider"))
+		{
+			return;
+		}
+		UIPanel component = go.GetComponentInChildren<UIPanel>();
+		if (component == null || component.gameObject == go)
+		{
+			return;
+		}
+		TweenScale.Begin(component.gameObject, 0.12f, isSelected ? (Vector3.one * 1.15f) : Vector3.one);
+	}
+
+	private static void PadClick(GameObject go)
+	{
+		if (go == null)
+		{
+			return;
+		}
+		if (padDiagnostics)
+		{
+			Debug.Log("PAD CLICK " + go.name);
+		}
+		Notify(go, "OnPress", true);
+		Notify(go, "OnClick", null);
+		Notify(go, "OnPress", false);
+		// The screen usually changes after a click; forget the selection so the
+		// next input rebuilds the target list for the new menu.
+		selectedObject = null;
+		mPadTargets.Clear();
+		mPadPositions.Clear();
+		mPadBuiltAt = -100f;
+	}
+
+	private static void MoveSelection(int direction)
+	{
+		if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+		{
+			RefreshPadTargets();
+			SelectDefaultButton();
+			return;
+		}
+		// Left and right always reach the header arrows of the level map and the
+		// warehouse. Up and down keep walking the content.
+		GameObject gameObject = null;
+		MapViewController map = ActiveMap();
+		if (map != null)
+		{
+			if (direction == 2)
+			{
+				gameObject = map.ForwardButton;
+			}
+			else if (direction == -2)
+			{
+				gameObject = map.BackButton;
+			}
+		}
+		else
+		{
+			NewWarehouseViewController warehouse = ActiveWarehouse();
+			if (warehouse != null)
+			{
+				if (direction == 2)
+				{
+					gameObject = warehouse.GoButton;
+				}
+				else if (direction == -2)
+				{
+					gameObject = warehouse.BackButton;
+				}
+			}
+		}
+		if (gameObject != null)
+		{
+			int arrowIndex = mPadTargets.IndexOf(gameObject);
+			if (arrowIndex >= 0)
+			{
+				if (mSel != gameObject)
+				{
+					if (padDiagnostics)
+					{
+						Debug.Log("PAD NAV " + mSel.name + " -> " + gameObject.name);
+					}
+					SetPadSelection(gameObject);
+				}
+				return;
+			}
+		}
+		int num = mPadTargets.IndexOf(mSel);
+		Vector2 vector = mPadPositions[num];
+		int num2 = -1;
+		float num3 = float.MaxValue;
+		for (int i = 0; i < mPadTargets.Count; i++)
+		{
+			if (i == num)
+			{
+				continue;
+			}
+			Vector2 vector2 = mPadPositions[i];
+			float num4 = vector2.x - vector.x;
+			float num5 = vector2.y - vector.y;
+			float num6;
+			float num7;
+			switch (direction)
+			{
+			case 1:
+				num6 = num5;
+				num7 = num4;
+				break;
+			case -1:
+				num6 = 0f - num5;
+				num7 = num4;
+				break;
+			case 2:
+				num6 = num4;
+				num7 = num5;
+				break;
+			default:
+				num6 = 0f - num4;
+				num7 = num5;
+				break;
+			}
+			if (num6 <= 8f)
+			{
+				continue;
+			}
+			float num8 = num6 + Mathf.Abs(num7) * 1.5f;
+			if (num8 < num3)
+			{
+				num3 = num8;
+				num2 = i;
+			}
+		}
+		if (num2 >= 0)
+		{
+			if (padDiagnostics)
+			{
+				Debug.Log("PAD NAV " + mSel.name + " -> " + mPadTargets[num2].name);
+			}
+			SetPadSelection(mPadTargets[num2]);
+		}
+	}
+
+	private static MonoBehaviour sActiveDialog;
+
+	private static int sActiveDialogFrame = -1;
+
+	// Dialog boxes and message boxes are advanced by tapping their collider, not
+	// by a UIButton, so the gamepad has to target them explicitly. Kept in a
+	// shared cache because both Player.Update and ProcessGamepad ask for it.
+	public static MonoBehaviour ActiveDialog()
+	{
+		if (sActiveDialogFrame >= 0 && Time.frameCount - sActiveDialogFrame < 5)
+		{
+			return sActiveDialog;
+		}
+		sActiveDialogFrame = Time.frameCount;
+		sActiveDialog = null;
+		DialogBox[] array = (DialogBox[])UnityEngine.Object.FindObjectsOfType(typeof(DialogBox));
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (array[i].IsOpen && array[i].enabled)
+			{
+				sActiveDialog = array[i];
+				return sActiveDialog;
+			}
+		}
+		MessageBox[] array2 = (MessageBox[])UnityEngine.Object.FindObjectsOfType(typeof(MessageBox));
+		for (int j = 0; j < array2.Length; j++)
+		{
+			if (array2[j].IsOpen)
+			{
+				sActiveDialog = array2[j];
+				break;
+			}
+		}
+		return sActiveDialog;
+	}
+
+	private static void ProcessGamepad()
+	{
+		if (Application.platform == RuntimePlatform.IPhonePlayer || Application.platform == RuntimePlatform.Android)
+		{
+			return;
+		}
+		if (mGamepadFrame == Time.frameCount)
+		{
+			return;
+		}
+		mGamepadFrame = Time.frameCount;
+		if (padDiagnostics && Time.frameCount % 180 == 0)
+		{
+			Debug.Log("PAD TICK mode=" + gamepadMenuMode + " sel=" + ((selectedObject == null) ? "none" : selectedObject.name));
+		}
+		bool flag2 = Input.GetKey(KeyCode.JoystickButton0) || (padDiagnostics && (Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.KeypadEnter)));
+		bool flag3 = Input.GetKeyDown(KeyCode.JoystickButton0) || (padDiagnostics && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)));
+		bool flag4 = Input.GetKeyDown(KeyCode.JoystickButton1) || (padDiagnostics && Input.GetKeyDown(KeyCode.Escape));
+		MonoBehaviour monoBehaviour = ActiveDialog();
+		if (monoBehaviour != null)
+		{
+			if (flag3)
+			{
+				if (padDiagnostics)
+				{
+					Debug.Log("PAD DIALOG CLICK " + monoBehaviour.name);
+				}
+				Notify(monoBehaviour.gameObject, "OnClick", null);
+			}
+			else if (flag4)
+			{
+				DialogBox dialogBox = monoBehaviour as DialogBox;
+				if (dialogBox != null)
+				{
+					if (padDiagnostics)
+					{
+						Debug.Log("PAD DIALOG SKIP " + dialogBox.name);
+					}
+					dialogBox.OnSkip(dialogBox.gameObject);
+				}
+			}
+			return;
+		}
+		if (!gamepadMenuMode)
+		{
+			mGamepadNextNav = 0f;
+			return;
+		}
+		float axis = Input.GetAxisRaw("PadHorizontal");
+		float axis2 = Input.GetAxisRaw("PadVertical");
+		float axis3 = Input.GetAxisRaw("PadDpadHorizontal");
+		float axis4 = Input.GetAxisRaw("PadDpadVertical");
+		if (Mathf.Abs(axis3) > Mathf.Abs(axis))
+		{
+			axis = axis3;
+		}
+		if (Mathf.Abs(axis4) > Mathf.Abs(axis2))
+		{
+			axis2 = axis4;
+		}
+		if (padDiagnostics && Mathf.Abs(axis) < 0.5f && Mathf.Abs(axis2) < 0.5f)
+		{
+			axis = ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) ? 1f : 0f) - ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) ? 1f : 0f);
+			axis2 = ((Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) ? 1f : 0f) - ((Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) ? 1f : 0f);
+		}
+		bool flag = Mathf.Abs(axis) > 0.5f || Mathf.Abs(axis2) > 0.5f;
+		if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+		{
+			if (flag || flag2)
+			{
+				BuildPadTargets();
+				SelectDefaultButton();
+				if (mSel != null && !flag && flag3)
+				{
+					PadClick(mSel);
+				}
+			}
+			return;
+		}
+		float realtimeSinceStartup = Time.realtimeSinceStartup;
+		if (realtimeSinceStartup >= mGamepadNextNav)
+		{
+			int num = 0;
+			if (axis2 > 0.6f)
+			{
+				num = 1;
+			}
+			else if (axis2 < -0.6f)
+			{
+				num = -1;
+			}
+			else if (axis > 0.6f)
+			{
+				num = 2;
+			}
+			else if (axis < -0.6f)
+			{
+				num = -2;
+			}
+			if (num != 0)
+			{
+				MoveSelection(num);
+				mGamepadNextNav = realtimeSinceStartup + 0.25f;
+			}
+		}
+		else if (Mathf.Abs(axis) < 0.3f && Mathf.Abs(axis2) < 0.3f)
+		{
+			mGamepadNextNav = 0f;
+		}
+		if (flag3)
+		{
+			PadClick(mSel);
+		}
 	}
 
 	public void ProcessMouse()

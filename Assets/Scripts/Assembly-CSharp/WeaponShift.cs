@@ -152,6 +152,17 @@ public class WeaponShift : Entity
 		FillIconList(weaponName);
 	}
 
+	public void GamepadShift(bool up)
+	{
+		if (mPlayer == null || mPlayer.DontAnswerToInput)
+		{
+			return;
+		}
+		Slide(up);
+		StopJob(mActivateWeaponJobId);
+		mActivateWeaponJobId = StartJob(ActivateWeapon());
+	}
+
 	private void RefreshWeaponNameToIndexList()
 	{
 		mWeaponNameToIndex.Clear();

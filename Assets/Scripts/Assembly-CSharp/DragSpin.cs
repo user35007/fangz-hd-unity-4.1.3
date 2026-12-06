@@ -114,10 +114,11 @@ public class DragSpin : MonoBehaviour
 
 	private void Update()
 	{
-		// Desktop keyboard fallback: arrow keys or WASD steer the wheel in 8 directions.
-		// DragSpin only *aims* (TargetAngle); Player.Update turns the press into
-		// movement via DirectionWheel(true). 270 = right, 90 = left, 0 = up, 180 = down.
-		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
+		// Desktop fallback: keyboard and Xbox 360 controller steer the wheel in
+		// 8 directions. DragSpin only *aims* (TargetAngle); Player.Update turns
+		// the press into movement via DirectionWheel(true).
+		// 270 = right, 90 = left, 0 = up, 180 = down.
+		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android && !UICamera.gamepadMenuMode)
 		{
 			float kx = 0f;
 			float ky = 0f;
@@ -137,7 +138,36 @@ public class DragSpin : MonoBehaviour
 			{
 				ky -= 1f;
 			}
-			if (kx != 0f || ky != 0f)
+			float padX = Input.GetAxisRaw("PadHorizontal");
+			float padY = Input.GetAxisRaw("PadVertical");
+			float dpadX = Input.GetAxisRaw("PadDpadHorizontal");
+			float dpadY = Input.GetAxisRaw("PadDpadVertical");
+			if (Mathf.Abs(dpadX) > Mathf.Abs(padX))
+			{
+				padX = dpadX;
+			}
+			if (Mathf.Abs(dpadY) > Mathf.Abs(padY))
+			{
+				padY = dpadY;
+			}
+			bool keyboard = kx != 0f || ky != 0f;
+			bool pad = Mathf.Abs(padX) > 0.3f || Mathf.Abs(padY) > 0.3f;
+			if (pad)
+			{
+				mKeyboardJoystickPress = true;
+				mIsPressed = true;
+				float padAngle = 57.29578f * Mathf.Atan2(padY, padX) - 90f;
+				if (padAngle < 0f)
+				{
+					padAngle += 360f;
+				}
+				TargetAngle = padAngle;
+				if (UICamera.padDiagnostics && Time.frameCount % 30 == 0)
+				{
+					Debug.Log("PAD AXIS x=" + padX.ToString("F2") + " y=" + padY.ToString("F2") + " angle=" + padAngle.ToString("F0"));
+				}
+			}
+			else if (keyboard)
 			{
 				mKeyboardJoystickPress = true;
 				mIsPressed = true;

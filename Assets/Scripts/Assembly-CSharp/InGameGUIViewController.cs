@@ -579,7 +579,7 @@ public class InGameGUIViewController : Entity
 
 	private void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape))
+		if (PadMenuButton.Pressed())
 		{
 			Collider component = mPauseButton.GetComponent<Collider>();
 			if (component != null && component.enabled)

@@ -4,7 +4,7 @@ public class AndroidBackButton : MonoBehaviour
 {
 	private void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape))
+		if (PadMenuButton.Pressed())
 		{
 			Collider component = GetComponent<Collider>();
 			if (component != null && component.enabled)

@@ -55,7 +55,7 @@ project. `Build/` is not checked in.
 ### Build output
 
 * `Build/FangzHD.exe` — 64-bit Windows player (~14 MB).
-* `Build/FangzHD_Data/` — ~1.8 GB, of which `resources.assets` is ~1.4 GB.
+* `Build/FangzHD_Data/` — ~1.8 GB, of which `resources.assets` is ~2.1 GB.
 
 Unity 4 writes the length of a serialized file into a **signed 32-bit** header
 field. If `resources.assets` passes 2 GB the value wraps negative and the
@@ -71,7 +71,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v1.0-windows`). Download both zip files and extract them into the same
+(`v2.0-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -84,9 +84,9 @@ executable).
 
 The Unity upgrade itself (opening the project in 4.5.4f1) re-serialized 918
 assets, almost all animation clips, and upgraded `ProjectSettings/`. On top of
-that, the following source changes were needed. None of them changes gameplay;
-they only make the decompiled code compile with Unity 4.5's older C# compiler
-and the desktop player's smaller `UnityEngine.dll`.
+that, the following source changes were needed. Most only make the decompiled
+code compile with Unity 4.5's older C# compiler and the desktop player's
+smaller `UnityEngine.dll`; items 11-13 restore desktop input and gameplay.
 
 1. **`UnityScript.Lang.Array` removal** — `QuickEdit_VertHandleScript.cs` used
    the UnityScript runtime array, which does not exist once everything is C#.
@@ -174,6 +174,18 @@ and the desktop player's smaller `UnityEngine.dll`.
    fight or be hit. Each affected clip was moved into a per-clip folder named
    after its original `m_Name` (381 clips, GUIDs preserved), restoring the
    legacy names for all 1,220 clips.
+13. **Desktop Xbox 360 controller support** — the pad's left stick and D-pad
+   drive `DragSpin.TargetAngle` through four new `InputManager` axes
+   (`PadHorizontal`, `PadVertical`, `PadDpadHorizontal`, `PadDpadVertical`),
+   A jumps, X/B attacks and LB/RB switch weapons. `Player.Update` also bridges
+   the pad into the same `DirectionWheel` / on-screen-button calls the touch
+   controls use. NGUI menu navigation is handled by `UICamera.ProcessGamepad`:
+   A activates the highlighted control, the stick/D-pad moves the highlight,
+   and on the level map and warehouse left/right jump directly to the
+   Back/Forward arrows. Text boxes advance and close with A. Escape and the
+   pad's Back/Start/L3 buttons are treated as the same menu/back action
+   (`PadMenuButton`): they open and close the pause menu and back out of the
+   menus.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -211,15 +223,21 @@ Two known, harmless export artifacts remain:
   PlayerPrefs location (`HKCU\Software\GameWhizzes\Fangz HD`).
 * Input uses NGUI touch handling with mouse fallbacks; the game is playable
   with a mouse. Multi-touch gestures without a mouse equivalent may not work.
-* **Controls:** click and drag the round direction wheel at the bottom-left to
-  walk in any direction. Arrow keys or WASD are the keyboard alternative:
-  Left/Right (A/D) walk along the street, Up/Down (W/S) move between the
-  sidewalk and the road, and diagonals combine. Jump and attack use the
-  on-screen buttons; the mouse can press them. All menus are mouse-driven.
-* **No Xbox 360 controller support.** The shipped game only enables NGUI's
-  controller navigation on PS3/Xbox 360 builds (`UICamera.useController`) and
-  gameplay reads the touch wheel only, never `Input.GetAxis`. A gamepad would
-  need new input mapping.
+* **Controls (keyboard / mouse):** click and drag the round direction wheel at
+  the bottom-left to walk in any direction. Arrow keys or WASD are the keyboard
+  alternative: Left/Right (A/D) walk along the street, Up/Down (W/S) move
+  between the sidewalk and the road, and diagonals combine. Jump and attack use
+  the on-screen buttons; the mouse can press them. **Escape** opens and closes
+  the pause menu.
+* **Controls (Xbox 360 pad):** left stick or D-pad walks (8 directions),
+  **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
+  (or Back/L3) pauses and backs out of menus. In menus the left stick/D-pad
+  moves the selection, **A** activates, and left/right jumps straight to the
+  Back/Forward arrows on the level map and warehouse screens. Text boxes
+  advance with **A**.
+* Gamepad support was added for the desktop build: the pad is read through
+  `Input.GetAxis` / `Input.GetKey` and drives the same `DirectionWheel` and
+  `DragSpin` code the touch controls use.
 
 ## What is in the project
 

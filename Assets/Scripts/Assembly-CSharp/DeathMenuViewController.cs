@@ -273,7 +273,7 @@ public class DeathMenuViewController : MonoBehaviour
 
 	private void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape))
+		if (PadMenuButton.Pressed())
 		{
 			QuitButtonPress(base.gameObject);
 		}
