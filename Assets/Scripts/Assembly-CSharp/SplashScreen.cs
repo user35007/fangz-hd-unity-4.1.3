@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -51,7 +52,7 @@ public class SplashScreen : MonoBehaviour
 		splashLogoPos.y = 0f;
 		splashLogoPos.width = Screen.width;
 		splashLogoPos.height = Screen.height;
-		if (DataManager.Instance.PlayIntro)
+		if (DataManager.Instance.PlayIntro || Array.IndexOf(Environment.GetCommandLineArgs(), "-playintro") >= 0)
 		{
 			StartCoroutine(FadeMovieAndLoad());
 		}
@@ -97,6 +98,8 @@ public class SplashScreen : MonoBehaviour
 		}
 #if UNITY_ANDROID || UNITY_IPHONE
 		Handheld.PlayFullScreenMovie("intro.m4v", new Color(0f, 0f, 0f), FullScreenMovieControlMode.CancelOnInput);
+#else
+		yield return StartCoroutine(DesktopMoviePlayer.Play("intro.ogv", true));
 #endif
 		UIFadeInPanel panel = LoadingPanel.AddComponent<UIFadeInPanel>();
 		panel.FadeSpeed = 2f;

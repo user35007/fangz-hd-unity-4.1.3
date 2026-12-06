@@ -1269,6 +1269,8 @@ public class Mortok : Enemy
 		AudioController.SetGlobalVolume(0f);
 #if UNITY_ANDROID || UNITY_IPHONE
 		Handheld.PlayFullScreenMovie("end.m4v", new Color(0f, 0f, 0f), FullScreenMovieControlMode.Hidden);
+#else
+		yield return StartCoroutine(DesktopMoviePlayer.Play("end.ogv", false));
 #endif
 		Time.timeScale = 1f;
 		DataManager.Instance.LastSubLevelPlayed = -1;
