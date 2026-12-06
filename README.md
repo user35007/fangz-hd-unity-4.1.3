@@ -189,7 +189,7 @@ the story movies.
    exactly that card's height, so the list scrolls both ways (one press per
    card, including the gap between the stats, ammo and weapon sections) and
    the focus follows every time. Text boxes advance and close with A. Escape
-   and the pad's Back/Start/L3 buttons are treated as the same menu/back
+   and the pad's Back/Start buttons are treated as the same menu/back
    action (`PadMenuButton`): they open and close the pause menu and back out
    of the menus.
 14. **Desktop story movies** — the original `intro.m4v` / `end.m4v` only played
@@ -245,7 +245,7 @@ Two known, harmless export artifacts remain:
   the pause menu.
 * **Controls (Xbox 360 pad):** left stick or D-pad walks (8 directions),
   **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
-  (or Back/L3) pauses and backs out of menus. In menus the left stick/D-pad
+  (or Back) pauses and backs out of menus. In menus the left stick/D-pad
   moves the selection, **A** activates, and left/right jumps straight to the
   Back/Forward arrows on the level map and warehouse screens. In the warehouse
   the store list scrolls one card per up/down press and follows the focus, in
