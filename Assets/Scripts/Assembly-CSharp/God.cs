@@ -53,7 +53,10 @@ public class God : Entity
 		}
 		else
 		{
-			MonoBehaviour.print("ERROR: No actor camera found!");
+#if UNITY_EDITOR
+			// The menu scene has no actor camera; only gameplay levels do.
+			Debug.LogWarning("No actor camera found in this scene.");
+#endif
 		}
 		mLightningGO = GameObject.FindGameObjectWithTag("Lightning");
 		if (mLightningGO != null)
@@ -63,7 +66,10 @@ public class God : Entity
 		}
 		else
 		{
-			MonoBehaviour.print("ERROR: No lightning plane found!");
+#if UNITY_EDITOR
+			// Lightning only exists in gameplay levels.
+			Debug.LogWarning("No lightning plane found in this scene.");
+#endif
 		}
 		mFadeGO = GameObject.FindGameObjectWithTag("Fade");
 		if (mFadeGO != null)
@@ -75,7 +81,10 @@ public class God : Entity
 		}
 		else
 		{
-			MonoBehaviour.print("ERROR: No lightning plane found!");
+#if UNITY_EDITOR
+			// Fade is optional in scenes that have nothing to fade from.
+			Debug.LogWarning("No fade plane found in this scene.");
+#endif
 		}
 	}
 

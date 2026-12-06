@@ -77,7 +77,11 @@ public class MainMenuViewController : Entity
 
 	private new IEnumerator Start()
 	{
-		if (!DataManager.Instance.RegisteredAtGamewhizzes)
+		// RegisterPlay posts the device details to the mobile backend. There is
+		// no desktop endpoint, so the request only produced a "necessary data
+		// rewind" WWW error on Windows. Skip it outside mobile.
+		bool mobile = Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
+		if (mobile && !DataManager.Instance.RegisteredAtGamewhizzes)
 		{
 			StartJob(RegisterPlay());
 		}

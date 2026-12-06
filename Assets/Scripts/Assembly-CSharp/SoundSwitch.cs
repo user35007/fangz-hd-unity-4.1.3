@@ -35,16 +35,28 @@ public class SoundSwitch : MonoBehaviour
 
 	private void OnEnable()
 	{
-		if (DataManager.Instance.MusicOn && PlayMusicAtStart)
+		// OnEnable can run before DataManager has finished waking up, and
+		// AudioController.Play returns null when the audio item or listener is
+		// not ready yet. Touching either used to throw a NullReferenceException
+		// on startup; skip the work instead.
+		DataManager dataManager = DataManager.Instance;
+		if (dataManager == null)
+		{
+			return;
+		}
+		if (dataManager.MusicOn && PlayMusicAtStart)
 		{
 			AudioObject audioObject = AudioController.Play(Music);
-			audioObject.audio.priority = 0;
+			if (audioObject != null && audioObject.audio != null)
+			{
+				audioObject.audio.priority = 0;
+			}
 		}
 		else
 		{
 			AudioController.Stop(Music);
 		}
-		if (DataManager.Instance.SoundOn)
+		if (dataManager.SoundOn)
 		{
 			AudioCategory category = AudioController.GetCategory("GUI");
 			if (category != null)

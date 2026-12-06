@@ -44,8 +44,9 @@ on now; **wishlist** items are agreed but not started.
 - [x] **Campaign map scrolling.** Not needed: the map is a single screen with
   every level already visible, and the user is happy with the current
   left/right-to-arrows behaviour.
-- [ ] **Verify the D-pad vertical direction** on the physical pad (axis invert
-  was changed from 1 to 0).
+- [x] **Verify the D-pad vertical direction** on the physical pad (axis invert
+  was changed from 1 to 0). User confirmed D-pad and left stick move the
+  highlight correctly in every menu and in gameplay.
 - [x] **B resumes from the pause menu.** B stays attack / dialog-skip in
   gameplay and is not a general menu-back button; the pause menu is the one
   exception, where `PadMenuButton.PressedToResume()` lets B resume the level
@@ -73,10 +74,18 @@ on now; **wishlist** items are agreed but not started.
 
 ## Stability & correctness
 
-- [ ] Fix `SoundSwitch.OnEnable` NullReferenceException.
-- [ ] Disable the online/telemetry `WWW` calls on desktop (source of the
-  "necessary data rewind" error and possible hitches).
-- [ ] Quiet or fix "No actor camera found" / "No lightning plane found".
+- [x] Fix `SoundSwitch.OnEnable` NullReferenceException. `OnEnable` can run
+  before `DataManager` is ready, and `AudioController.Play` can return null;
+  both are now guarded, so startup no longer throws.
+- [x] Disable the online/telemetry `WWW` calls on desktop (source of the
+  "necessary data rewind" error and possible hitches). The device-registration
+  POST now only runs on Android/iOS, which is the only platform the endpoint
+  supports; the Windows player makes no network request.
+- [x] Quiet or fix "No actor camera found" / "No lightning plane found". Those
+  objects only exist in gameplay levels while `God` lives in the menu scene, so
+  the messages were always spurious there. They are now editor-only warnings,
+  and the copy-paste "lightning" text on the missing-fade branch was corrected.
+  Boot log verified clean of the NullReference, `WWW` error and both messages.
 - [ ] Save-game backup/export and a "reset save" option.
 - [ ] Pause when the window loses focus.
 
