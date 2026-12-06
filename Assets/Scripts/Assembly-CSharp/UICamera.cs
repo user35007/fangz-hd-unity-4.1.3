@@ -684,6 +684,10 @@ public class UICamera : MonoBehaviour
 
 	private static float mPadCommandAt = -100f;
 
+	// Original scale of a store card that is focused without a usable button,
+	// so the focus can be seen and cleanly undone.
+	private static Dictionary<GameObject, Vector3> mStoreCardScales = new Dictionary<GameObject, Vector3>();
+
 	// This project has several UI cameras, so projecting a transform into screen
 	// space can pick the wrong one. Instead sweep the screen with the same raycast
 	// the mouse uses and record what is actually under each point. Targets are
@@ -742,6 +746,7 @@ public class UICamera : MonoBehaviour
 			mPadTargets.Add(item.Key);
 			mPadPositions.Add(new Vector2((item.Value.x + item.Value.z) * 0.5f, (item.Value.y + item.Value.w) * 0.5f));
 		}
+		AddLockedStoreCardTargets();
 		if (padDiagnostics)
 		{
 			Debug.Log("PAD TARGETS " + mPadTargets.Count);
@@ -926,22 +931,59 @@ public class UICamera : MonoBehaviour
 	// selected node a small pop so the player can see where the D-pad is.
 	private static void HighlightPadTarget(GameObject go, bool isSelected)
 	{
-		if (go == null || !go.name.EndsWith("selector collider"))
+		if (go == null)
 		{
 			return;
 		}
-		UIPanel component = go.GetComponentInChildren<UIPanel>();
-		if (component == null || component.gameObject == go)
+		// Store cards without a usable button are focused as the card itself, so
+		// pop the whole card to show where the D-pad is.
+		Component component = PadStoreCard(go);
+		if (component != null && component.gameObject == go)
+		{
+			Vector3 localScale;
+			if (mStoreCardScales.TryGetValue(go, out localScale))
+			{
+				if (!isSelected)
+				{
+					component.transform.localScale = localScale;
+					mStoreCardScales.Remove(go);
+				}
+			}
+			else if (isSelected)
+			{
+				localScale = component.transform.localScale;
+				mStoreCardScales[go] = localScale;
+				component.transform.localScale = new Vector3(localScale.x * 1.06f, localScale.y * 1.06f, localScale.z);
+			}
+			return;
+		}
+		if (!go.name.EndsWith("selector collider"))
 		{
 			return;
 		}
-		TweenScale.Begin(component.gameObject, 0.12f, isSelected ? (Vector3.one * 1.15f) : Vector3.one);
+		UIPanel component2 = go.GetComponentInChildren<UIPanel>();
+		if (component2 == null || component2.gameObject == go)
+		{
+			return;
+		}
+		TweenScale.Begin(component2.gameObject, 0.12f, isSelected ? (Vector3.one * 1.15f) : Vector3.one);
 	}
 
 	private static void PadClick(GameObject go)
 	{
 		if (go == null)
 		{
+			return;
+		}
+		// A card with no usable button was focused only so the list could be
+		// scrolled; pressing A there should not reset the focus.
+		Component component = PadStoreCard(go);
+		if (component != null && StoreCardButton(component) == null)
+		{
+			if (padDiagnostics)
+			{
+				Debug.Log("PAD STORE LOCKED " + component.name);
+			}
 			return;
 		}
 		if (padDiagnostics)
@@ -1165,31 +1207,97 @@ public class UICamera : MonoBehaviour
 		StoreStats[] array = warehouse.GetComponentsInChildren<StoreStats>();
 		for (int i = 0; i < array.Length; i++)
 		{
-			if (StoreCardButton(array[i]) != null)
-			{
-				cards.Add(array[i]);
-			}
+			cards.Add(array[i]);
 		}
 		StoreWeapon[] array2 = warehouse.GetComponentsInChildren<StoreWeapon>();
 		for (int j = 0; j < array2.Length; j++)
 		{
-			if (StoreCardButton(array2[j]) != null)
-			{
-				cards.Add(array2[j]);
-			}
+			cards.Add(array2[j]);
 		}
 		StoreAmmo[] array3 = warehouse.GetComponentsInChildren<StoreAmmo>();
 		for (int k = 0; k < array3.Length; k++)
 		{
-			if (StoreCardButton(array3[k]) != null)
-			{
-				cards.Add(array3[k]);
-			}
+			cards.Add(array3[k]);
 		}
 		cards.Sort(delegate(Component a, Component b)
 		{
 			return b.transform.position.y.CompareTo(a.transform.position.y);
 		});
+	}
+
+	// Background sprite of a store card, used as its screen-space anchor when
+	// the card has no active button to target.
+	private static UISprite StoreCardBackground(Component card)
+	{
+		StoreStats storeStats = card as StoreStats;
+		if (storeStats != null)
+		{
+			return storeStats.Background;
+		}
+		StoreWeapon storeWeapon = card as StoreWeapon;
+		if (storeWeapon != null)
+		{
+			return storeWeapon.Background;
+		}
+		StoreAmmo storeAmmo = card as StoreAmmo;
+		if (storeAmmo != null)
+		{
+			return storeAmmo.Background;
+		}
+		return null;
+	}
+
+	// Cards with no active button (a weapon the player cannot use yet, a maxed
+	// stat) still exist in the list the player can see. The raycast sweep cannot
+	// find them because the only colliders on a card belong to its buttons, so
+	// add the card itself as a target. Without this, up/down stopped at the last
+	// purchasable card and the store could never be scrolled to the bottom.
+	private static void AddLockedStoreCardTargets()
+	{
+		NewWarehouseViewController warehouse = ActiveWarehouse();
+		if (warehouse == null)
+		{
+			return;
+		}
+		Camera camera = null;
+		UIDraggableCamera draggableCamera = warehouse.StoreItemsDraggableCamera;
+		if (draggableCamera == null && warehouse.StoreCamera != null)
+		{
+			draggableCamera = warehouse.StoreCamera.GetComponent<UIDraggableCamera>();
+		}
+		if (draggableCamera != null)
+		{
+			camera = draggableCamera.GetComponent<Camera>();
+		}
+		if (camera == null)
+		{
+			return;
+		}
+		List<Component> list = new List<Component>();
+		CollectStoreCards(warehouse, list);
+		for (int i = 0; i < list.Count; i++)
+		{
+			Component component = list[i];
+			if (StoreCardButton(component) != null)
+			{
+				// The sweep already found this card's button.
+				continue;
+			}
+			GameObject gameObject = component.gameObject;
+			if (mPadTargets.IndexOf(gameObject) >= 0)
+			{
+				continue;
+			}
+			UISprite uISprite = StoreCardBackground(component);
+			Vector3 position = ((uISprite == null) ? component.transform.position : uISprite.transform.position);
+			Vector3 vector = camera.WorldToViewportPoint(position);
+			if (vector.z < 0f || vector.x < 0f || vector.x > 1f || vector.y < 0f || vector.y > 1f)
+			{
+				continue;
+			}
+			mPadTargets.Add(gameObject);
+			mPadPositions.Add(new Vector2(vector.x * (float)Screen.width, vector.y * (float)Screen.height));
+		}
 	}
 
 	// Walks the store cards in content order instead of by screen position.
@@ -1228,7 +1336,9 @@ public class UICamera : MonoBehaviour
 		GameObject gameObject = StoreCardButton(list[num2]);
 		if (gameObject == null)
 		{
-			return false;
+			// No usable button on this card: still move the focus onto the card
+			// itself so the list keeps scrolling (locked weapon, maxed stat).
+			gameObject = list[num2].gameObject;
 		}
 		if (mPadTargets.IndexOf(gameObject) >= 0)
 		{
@@ -1263,7 +1373,7 @@ public class UICamera : MonoBehaviour
 		mStoreScrollAt = Time.realtimeSinceStartup + 0.15f;
 		if (padDiagnostics)
 		{
-			Debug.Log("PAD STORE STEP " + direction + " dy=" + deltaY.ToString("F3") + " camY=" + uIDraggableCamera.transform.position.y.ToString("F3"));
+			Debug.Log("PAD STORE STEP " + direction + " " + list[num2].name + " dy=" + deltaY.ToString("F3") + " camY=" + uIDraggableCamera.transform.position.y.ToString("F3") + " n=" + list.Count);
 		}
 		return true;
 	}

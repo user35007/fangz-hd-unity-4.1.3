@@ -71,7 +71,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.3-windows`). Download both zip files and extract them into the same
+(`v2.4-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -184,11 +184,13 @@ the story movies.
    controls use. NGUI menu navigation is handled by `UICamera.ProcessGamepad`:
    A activates the highlighted control, the stick/D-pad moves the highlight,
    and on the level map and warehouse left/right jump directly to the
-   Back/Forward arrows. In the warehouse, up/down walks the store cards in
-   list order; when the next card is off screen the store camera steps by
-   exactly that card's height, so the list scrolls both ways (one press per
-   card, including the gap between the stats, ammo and weapon sections) and
-   the focus follows every time. Text boxes advance and close with A. Escape
+   Back/Forward arrows. In the warehouse, up/down walks every store card in
+   list order, including cards whose action button is hidden (locked weapons,
+   maxed stats); the card itself highlights and pressing A there does nothing.
+   When the next card is off screen the store camera steps by exactly that
+   card's height, so the list scrolls both ways (one press per card, including
+   the gap between the stats, ammo and weapon sections) and the focus follows
+   every time. Text boxes advance and close with A. Escape
    and the pad's Back/Start buttons are the same menu/back action
    (`PadMenuButton`): they open and close the pause menu and back out of the
    menus. B stays attack / dialog-skip everywhere except the pause menu,
@@ -251,7 +253,8 @@ Two known, harmless export artifacts remain:
   moves the selection, **A** activates, and left/right jumps straight to the
   Back/Forward arrows on the level map and warehouse screens. In the warehouse
   the store list scrolls one card per up/down press and follows the focus, in
-  both directions. Text boxes advance with **A**.
+  both directions; cards you cannot buy yet still highlight so the list can be
+  scrolled all the way to the bottom. Text boxes advance with **A**.
 * Gamepad support was added for the desktop build: the pad is read through
   `Input.GetAxis` / `Input.GetKey` and drives the same `DirectionWheel` and
   `DragSpin` code the touch controls use.

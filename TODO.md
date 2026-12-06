@@ -22,13 +22,17 @@ on now; **wishlist** items are agreed but not started.
 ## Controller
 
 - [x] **Scroll the warehouse store with the controller.**
-  Up/down on the stick/D-pad walks the store cards in list order. When the next
-  card is off screen the store camera steps by exactly that card's height
-  (including the larger gap between the stats, ammo and weapon sections) and
-  the focus follows once the step settles. This works in both directions, and
-  up past the first card returns to the equipped-weapon header. Verified with
-  the `-paddiag -padcmd` diagnostic driver: down moved the camera -0.6 per
-  card, up moved it back +0.6. The header Back/Go arrows stay on left/right.
+  Up/down on the stick/D-pad walks every store card in list order. Cards whose
+  action button is hidden (locked weapons, maxed stats) are still targets, so
+  the list can always be scrolled to the bottom; the card itself pops when
+  focused and A does nothing there. When the next card is off screen the store
+  camera steps by exactly that card's height (including the larger gap between
+  the stats, ammo and weapon sections) and the focus follows once the step
+  settles. This works in both directions, and up past the first card returns to
+  the equipped-weapon header. Verified with the `-paddiag -padcmd` diagnostic
+  driver: down walked all 24 cards to the last one (`30WeaponContainerNew`,
+  camera at its bottom bound) and up walked back to the top. The header
+  Back/Go arrows stay on left/right.
 - [x] **Campaign map scrolling.** Not needed: the map is a single screen with
   every level already visible, and the user is happy with the current
   left/right-to-arrows behaviour.
