@@ -71,7 +71,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.1-windows`). Download both zip files and extract them into the same
+(`v2.2-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
