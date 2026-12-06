@@ -114,24 +114,39 @@ public class DragSpin : MonoBehaviour
 
 	private void Update()
 	{
-		// Desktop keyboard fallback: Left/Right arrows or A/D steer the wheel.
+		// Desktop keyboard fallback: arrow keys or WASD steer the wheel in 8 directions.
 		// DragSpin only *aims* (TargetAngle); Player.Update turns the press into
-		// movement via DirectionWheel(true). 270 = drag right, 90 = drag left.
+		// movement via DirectionWheel(true). 270 = right, 90 = left, 0 = up, 180 = down.
 		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
 		{
-			bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
-			bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
-			if (left && !right)
+			float kx = 0f;
+			float ky = 0f;
+			if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
 			{
-				mKeyboardJoystickPress = true;
-				mIsPressed = true;
-				TargetAngle = 90f;
+				kx -= 1f;
 			}
-			else if (right && !left)
+			if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
+			{
+				kx += 1f;
+			}
+			if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
+			{
+				ky += 1f;
+			}
+			if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
+			{
+				ky -= 1f;
+			}
+			if (kx != 0f || ky != 0f)
 			{
 				mKeyboardJoystickPress = true;
 				mIsPressed = true;
-				TargetAngle = 270f;
+				float keyAngle = 57.29578f * Mathf.Atan2(ky, kx) - 90f;
+				if (keyAngle < 0f)
+				{
+					keyAngle += 360f;
+				}
+				TargetAngle = keyAngle;
 			}
 			else if (mKeyboardJoystickPress)
 			{

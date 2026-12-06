@@ -1,0 +1,1217 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: rise
+  serializedVersion: 4
+  m_AnimationType: 1
+  m_Compressed: 0
+  m_UseHighQualityCurve: 1
+  m_RotationCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: .220697433, w: .975342333}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: -.0758492202, w: .997119308}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: -.0487140119, w: -.00456302147}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: -.110644944, w: .993860006}
+        inSlope: {x: 0, y: 0, z: -.0487140119, w: -.00456302147}
+        outSlope: {x: 0, y: 0, z: -.124613881, w: -.0195911527}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: -.199654862, w: .979866326}
+        inSlope: {x: 0, y: 0, z: -.124613881, w: -.0195911527}
+        outSlope: {x: 0, y: 0, z: -.166520044, w: -.0447668023}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: -.318597734, w: .947890043}
+        inSlope: {x: 0, y: 0, z: -.166520044, w: -.0447668023}
+        outSlope: {x: 0, y: 0, z: -.173646554, w: -.0716606751}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.442631006, w: .896703839}
+        inSlope: {x: 0, y: 0, z: -.173646554, w: -.0716606751}
+        outSlope: {x: 0, y: 0, z: -.149627194, w: -.0857011527}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.549507558, w: .835488737}
+        inSlope: {x: 0, y: 0, z: -.149627194, w: -.0857011527}
+        outSlope: {x: 0, y: 0, z: -.10216257, w: -.0739951134}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.62248081, w: .782635093}
+        inSlope: {x: 0, y: 0, z: -.10216257, w: -.0739951134}
+        outSlope: {x: 0, y: 0, z: -.037754029, w: -.0311206989}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: -.649447978, w: .760406017}
+        inSlope: {x: 0, y: 0, z: -.037754029, w: -.0311206989}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: -.104528479, w: .994521916}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/torso
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: .0836777911, w: .996492863}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/torso/feet
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: .577144563, w: .816641986}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: -.0289147142, w: .0202532168}
+        tangentMode: 0
+      - time: .238095239
+        value: {x: 0, y: 0, z: .570260108, w: .821464181}
+        inSlope: {x: 0, y: 0, z: -.0289147142, w: .0202532168}
+        outSlope: {x: 0, y: 0, z: -.0818267241, w: .0553891174}
+        tangentMode: 0
+      - time: .476190478
+        value: {x: 0, y: 0, z: .550777555, w: .834652066}
+        inSlope: {x: 0, y: 0, z: -.0818267241, w: .0553891174}
+        outSlope: {x: 0, y: 0, z: -.128082946, w: .0812391713}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: .520281613, w: .853994727}
+        inSlope: {x: 0, y: 0, z: -.128082946, w: .0812391713}
+        outSlope: {x: 0, y: 0, z: -.167868301, w: .0970303491}
+        tangentMode: 0
+      - time: .952380955
+        value: {x: 0, y: 0, z: .480312973, w: .877097189}
+        inSlope: {x: 0, y: 0, z: -.167868301, w: .0970303491}
+        outSlope: {x: 0, y: 0, z: -.200594932, w: .102948874}
+        tangentMode: 0
+      - time: 1.19047618
+        value: {x: 0, y: 0, z: .432552278, w: .901608825}
+        inSlope: {x: 0, y: 0, z: -.200594932, w: .102948874}
+        outSlope: {x: 0, y: 0, z: -.225194246, w: .100021377}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: .378934592, w: .925423443}
+        inSlope: {x: 0, y: 0, z: -.225194246, w: .100021377}
+        outSlope: {x: 0, y: 0, z: -.240424886, w: .0899697915}
+        tangentMode: 0
+      - time: 1.66666663
+        value: {x: 0, y: 0, z: .321690589, w: .946844816}
+        inSlope: {x: 0, y: 0, z: -.240424886, w: .0899697915}
+        outSlope: {x: 0, y: 0, z: -.245146915, w: .0750249848}
+        tangentMode: 0
+      - time: 1.90476191
+        value: {x: 0, y: 0, z: .263322264, w: .964707911}
+        inSlope: {x: 0, y: 0, z: -.245146915, w: .0750249848}
+        outSlope: {x: 0, y: 0, z: -.23216261, w: .0563274063}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: .208045468, w: .978119195}
+        inSlope: {x: 0, y: 0, z: -.23216261, w: .0563274063}
+        outSlope: {x: 0, y: 0, z: -.193484485, w: .0364359058}
+        tangentMode: 0
+      - time: 2.38095236
+        value: {x: 0, y: 0, z: .161977723, w: .986794412}
+        inSlope: {x: 0, y: 0, z: -.193484485, w: .0364359058}
+        outSlope: {x: 0, y: 0, z: -.168870702, w: .0242083259}
+        tangentMode: 0
+      - time: 2.61904764
+        value: {x: 0, y: 0, z: .121770404, w: .9925583}
+        inSlope: {x: 0, y: 0, z: -.168870702, w: .0242083259}
+        outSlope: {x: 0, y: 0, z: -.162866443, w: .0167659838}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: .0829926729, w: .996550202}
+        inSlope: {x: 0, y: 0, z: -.162866443, w: .0167659838}
+        outSlope: {x: 0, y: 0, z: -.168734923, w: .010637424}
+        tangentMode: 0
+      - time: 3.09523821
+        value: {x: 0, y: 0, z: .042817682, w: .999082923}
+        inSlope: {x: 0, y: 0, z: -.168734923, w: .010637424}
+        outSlope: {x: 0, y: 0, z: -.124158539, w: .00348272617}
+        tangentMode: 0
+      - time: 3.33333325
+        value: {x: 0, y: 0, z: .0132561494, w: .999912143}
+        inSlope: {x: 0, y: 0, z: -.124158539, w: .00348272617}
+        outSlope: {x: 0, y: 0, z: -.0740282908, w: .000328946044}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.00436963839, w: .999990463}
+        inSlope: {x: 0, y: 0, z: -.0740282908, w: .000328946044}
+        outSlope: {x: 0, y: 0, z: -.0342091098, w: -.000288891752}
+        tangentMode: 0
+      - time: 3.80952382
+        value: {x: 0, y: 0, z: -.0125146657, w: .999921679}
+        inSlope: {x: 0, y: 0, z: -.0342091098, w: -.000288891752}
+        outSlope: {x: 0, y: 0, z: -.00475295773, w: -6.20842475e-05}
+        tangentMode: 0
+      - time: 4.04761887
+        value: {x: 0, y: 0, z: -.0136463214, w: .999906898}
+        inSlope: {x: 0, y: 0, z: -.00475295773, w: -6.20842475e-05}
+        outSlope: {x: 0, y: 0, z: .014340207, w: .000171232197}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.0102319857, w: .999947667}
+        inSlope: {x: 0, y: 0, z: .014340207, w: .000171232197}
+        outSlope: {x: 0, y: 0, z: .0230726749, w: .000172734231}
+        tangentMode: 0
+      - time: 4.52380943
+        value: {x: 0, y: 0, z: -.00473849056, w: .999988794}
+        inSlope: {x: 0, y: 0, z: .0230726749, w: .000172734231}
+        outSlope: {x: 0, y: 0, z: .0214432143, w: 4.68134785e-05}
+        tangentMode: 0
+      - time: 4.76190472
+        value: {x: 0, y: 0, z: .00036703769, w: .99999994}
+        inSlope: {x: 0, y: 0, z: .0214432143, w: 4.68134785e-05}
+        outSlope: {x: 0, y: 0, z: .00945046265, w: -1.40190095e-05}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: .00261714822, w: .999996603}
+        inSlope: {x: 0, y: 0, z: .00945046265, w: -1.40190095e-05}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/right arm
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: .568560958, w: .822641134}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: -.0035027503, w: .00241694436}
+        tangentMode: 0
+      - time: .357142866
+        value: {x: 0, y: 0, z: .567309976, w: .823504329}
+        inSlope: {x: 0, y: 0, z: -.0035027503, w: .00241694436}
+        outSlope: {x: 0, y: 0, z: -.0118180271, w: .00809698086}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: .563089252, w: .826396108}
+        inSlope: {x: 0, y: 0, z: -.0118180271, w: .00809698086}
+        outSlope: {x: 0, y: 0, z: -.0221633948, w: .0149471061}
+        tangentMode: 0
+      - time: 1.07142854
+        value: {x: 0, y: 0, z: .555173755, w: .831734359}
+        inSlope: {x: 0, y: 0, z: -.0221633948, w: .0149471061}
+        outSlope: {x: 0, y: 0, z: -.0346671753, w: .0227707103}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: .542792618, w: .839866757}
+        inSlope: {x: 0, y: 0, z: -.0346671753, w: .0227707103}
+        outSlope: {x: 0, y: 0, z: -.0495101511, w: .0312684104}
+        tangentMode: 0
+      - time: 1.78571427
+        value: {x: 0, y: 0, z: .525110424, w: .851034045}
+        inSlope: {x: 0, y: 0, z: -.0495101511, w: .0312684104}
+        outSlope: {x: 0, y: 0, z: -.0669224337, w: .040017277}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: .501209557, w: .865325928}
+        inSlope: {x: 0, y: 0, z: -.0669224337, w: .040017277}
+        outSlope: {x: 0, y: 0, z: -.0871734545, w: .0484396853}
+        tangentMode: 0
+      - time: 2.5
+        value: {x: 0, y: 0, z: .470076174, w: .882625818}
+        inSlope: {x: 0, y: 0, z: -.0871734545, w: .0484396853}
+        outSlope: {x: 0, y: 0, z: -.110543065, w: .055772461}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: .430596501, w: .902544558}
+        inSlope: {x: 0, y: 0, z: -.110543065, w: .055772461}
+        outSlope: {x: 0, y: 0, z: -.143222556, w: .0634746104}
+        tangentMode: 0
+      - time: 3.21428561
+        value: {x: 0, y: 0, z: .379445612, w: .925214052}
+        inSlope: {x: 0, y: 0, z: -.143222556, w: .0634746104}
+        outSlope: {x: 0, y: 0, z: -.190000057, w: .0700087622}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: .311588436, w: .950217187}
+        inSlope: {x: 0, y: 0, z: -.190000057, w: .0700087622}
+        outSlope: {x: 0, y: 0, z: -.209261462, w: .0597198121}
+        tangentMode: 0
+      - time: 3.92857146
+        value: {x: 0, y: 0, z: .236852184, w: .971545696}
+        inSlope: {x: 0, y: 0, z: -.209261462, w: .0597198121}
+        outSlope: {x: 0, y: 0, z: -.194117859, w: .0401024073}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: .167524412, w: .985867977}
+        inSlope: {x: 0, y: 0, z: -.194117859, w: .0401024073}
+        outSlope: {x: 0, y: 0, z: -.142813951, w: .0204972941}
+        tangentMode: 0
+      - time: 4.64285707
+        value: {x: 0, y: 0, z: .116519421, w: .993188441}
+        inSlope: {x: 0, y: 0, z: -.142813951, w: .0204972941}
+        outSlope: {x: 0, y: 0, z: -.0554570109, w: .00594673026}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: .0967133418, w: .995312274}
+        inSlope: {x: 0, y: 0, z: -.0554570109, w: .00594673026}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/left arm
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: -.135715604, w: .990747869}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: -.00164667075, w: -.000226056582}
+        tangentMode: 0
+      - time: .238095239
+        value: {x: 0, y: 0, z: -.136107668, w: .990694046}
+        inSlope: {x: 0, y: 0, z: -.00164667075, w: -.000226056582}
+        outSlope: {x: 0, y: 0, z: -.00360795553, w: -.000497174275}
+        tangentMode: 0
+      - time: .476190478
+        value: {x: 0, y: 0, z: -.136966705, w: .990575671}
+        inSlope: {x: 0, y: 0, z: -.00360795553, w: -.000497174275}
+        outSlope: {x: 0, y: 0, z: -.00357159344, w: -.000495421875}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: -.137817085, w: .990457714}
+        inSlope: {x: 0, y: 0, z: -.00357159344, w: -.000495421875}
+        outSlope: {x: 0, y: 0, z: -.00153839891, w: -.000214290631}
+        tangentMode: 0
+      - time: .952380955
+        value: {x: 0, y: 0, z: -.13818337, w: .990406692}
+        inSlope: {x: 0, y: 0, z: -.00153839891, w: -.000214290631}
+        outSlope: {x: 0, y: 0, z: .00249131629, w: .000346720248}
+        tangentMode: 0
+      - time: 1.19047618
+        value: {x: 0, y: 0, z: -.1375902, w: .990489244}
+        inSlope: {x: 0, y: 0, z: .00249131629, w: .000346720248}
+        outSlope: {x: 0, y: 0, z: .00851980317, w: .00117459276}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: -.135561675, w: .990768909}
+        inSlope: {x: 0, y: 0, z: .00851980317, w: .00117459276}
+        outSlope: {x: 0, y: 0, z: .0165517032, w: .00223127683}
+        tangentMode: 0
+      - time: 1.66666663
+        value: {x: 0, y: 0, z: -.131620795, w: .991300166}
+        inSlope: {x: 0, y: 0, z: .0165517032, w: .00223127683}
+        outSlope: {x: 0, y: 0, z: .0265966896, w: .00344492123}
+        tangentMode: 0
+      - time: 1.90476191
+        value: {x: 0, y: 0, z: -.125288248, w: .992120385}
+        inSlope: {x: 0, y: 0, z: .0265966896, w: .00344492123}
+        outSlope: {x: 0, y: 0, z: .0431737229, w: .00522533804}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: -.115008794, w: .993364513}
+        inSlope: {x: 0, y: 0, z: .0431737229, w: .00522533804}
+        outSlope: {x: 0, y: 0, z: .0717741996, w: .00768517097}
+        tangentMode: 0
+      - time: 2.38095236
+        value: {x: 0, y: 0, z: -.0979196951, w: .995194316}
+        inSlope: {x: 0, y: 0, z: .0717741996, w: .00768517097}
+        outSlope: {x: 0, y: 0, z: .0848729908, w: .0074826465}
+        tangentMode: 0
+      - time: 2.61904764
+        value: {x: 0, y: 0, z: -.0777118355, w: .996975899}
+        inSlope: {x: 0, y: 0, z: .0848729908, w: .0074826465}
+        outSlope: {x: 0, y: 0, z: .0798000991, w: .00545614865}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.0587118082, w: .998274982}
+        inSlope: {x: 0, y: 0, z: .0798000991, w: .00545614865}
+        outSlope: {x: 0, y: 0, z: .0601478256, w: .00310496031}
+        tangentMode: 0
+      - time: 3.09523821
+        value: {x: 0, y: 0, z: -.0443908945, w: .999014258}
+        inSlope: {x: 0, y: 0, z: .0601478256, w: .00310496031}
+        outSlope: {x: 0, y: 0, z: .0610269867, w: .00226732669}
+        tangentMode: 0
+      - time: 3.33333325
+        value: {x: 0, y: 0, z: -.0298606716, w: .999554098}
+        inSlope: {x: 0, y: 0, z: .0610269867, w: .00226732669}
+        outSlope: {x: 0, y: 0, z: .0654670596, w: .00144495931}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.0142732728, w: .999898136}
+        inSlope: {x: 0, y: 0, z: .0654670596, w: .00144495931}
+        outSlope: {x: 0, y: 0, z: .0660254806, w: .000423574354}
+        tangentMode: 0
+      - time: 3.80952382
+        value: {x: 0, y: 0, z: .00144708215, w: .999998987}
+        inSlope: {x: 0, y: 0, z: .0660254806, w: .000423574354}
+        outSlope: {x: 0, y: 0, z: .062698096, w: -.000558758213}
+        tangentMode: 0
+      - time: 4.04761887
+        value: {x: 0, y: 0, z: .0163751878, w: .999865949}
+        inSlope: {x: 0, y: 0, z: .062698096, w: -.000558758213}
+        outSlope: {x: 0, y: 0, z: .0554895326, w: -.00127572985}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: .0295869838, w: .999562204}
+        inSlope: {x: 0, y: 0, z: .0554895326, w: -.00127572985}
+        outSlope: {x: 0, y: 0, z: .044410605, w: -.00154960121}
+        tangentMode: 0
+      - time: 4.52380943
+        value: {x: 0, y: 0, z: .0401609391, w: .999193251}
+        inSlope: {x: 0, y: 0, z: .044410605, w: -.00154960121}
+        outSlope: {x: 0, y: 0, z: .0294726361, w: -.00128824683}
+        tangentMode: 0
+      - time: 4.76190472
+        value: {x: 0, y: 0, z: .0471782349, w: .998886526}
+        inSlope: {x: 0, y: 0, z: .0294726361, w: -.00128824683}
+        outSlope: {x: 0, y: 0, z: .0106811086, w: -.000518202665}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: .0497213565, w: .998763144}
+        inSlope: {x: 0, y: 0, z: .0106811086, w: -.000518202665}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/head
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: .321439683, w: .946930051}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: -.0574989356, w: .0181471109}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: .280369014, w: .959892273}
+        inSlope: {x: 0, y: 0, z: -.0574989356, w: .0181471109}
+        outSlope: {x: 0, y: 0, z: -.151383892, w: .0352284424}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: .172237664, w: .985055447}
+        inSlope: {x: 0, y: 0, z: -.151383892, w: .0352284424}
+        outSlope: {x: 0, y: 0, z: -.21142824, w: .0206071995}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: .0212175101, w: .999774873}
+        inSlope: {x: 0, y: 0, z: -.21142824, w: .0206071995}
+        outSlope: {x: 0, y: 0, z: -.230974257, w: -.0142280431}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.143764138, w: .989611983}
+        inSlope: {x: 0, y: 0, z: -.230974257, w: -.0142280431}
+        outSlope: {x: 0, y: 0, z: -.207300499, w: -.0464010201}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.291835904, w: .956468403}
+        inSlope: {x: 0, y: 0, z: -.207300499, w: -.0464010201}
+        outSlope: {x: 0, y: 0, z: -.145915613, w: -.0535421222}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.396061331, w: .918224037}
+        inSlope: {x: 0, y: 0, z: -.145915613, w: -.0535421222}
+        outSlope: {x: 0, y: 0, z: -.0548370257, w: -.0250670742}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: -.435230643, w: .90031898}
+        inSlope: {x: 0, y: 0, z: -.0548370257, w: -.0250670742}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/right leg
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: -.673012316, w: .739631236}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: .014963042, w: .0134202838}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: -.662324429, w: .749217153}
+        inSlope: {x: 0, y: 0, z: .014963042, w: .0134202838}
+        outSlope: {x: 0, y: 0, z: .0394634344, w: .0336058252}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: -.63413626, w: .773221314}
+        inSlope: {x: 0, y: 0, z: .0394634344, w: .0336058252}
+        outSlope: {x: 0, y: 0, z: .0559187606, w: .0435403064}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: -.594194293, w: .804321527}
+        inSlope: {x: 0, y: 0, z: .0559187606, w: .0435403064}
+        outSlope: {x: 0, y: 0, z: .0633481517, w: .0441511199}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.548945606, w: .835858047}
+        inSlope: {x: 0, y: 0, z: .0633481517, w: .0441511199}
+        outSlope: {x: 0, y: 0, z: .0602035746, w: .0373923816}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.50594306, w: .862566888}
+        inSlope: {x: 0, y: 0, z: .0602035746, w: .0373923816}
+        outSlope: {x: 0, y: 0, z: .045187708, w: .0253926069}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.473666131, w: .880704463}
+        inSlope: {x: 0, y: 0, z: .045187708, w: .0253926069}
+        outSlope: {x: 0, y: 0, z: .0177698042, w: .00939323753}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: -.460973412, w: .887413919}
+        inSlope: {x: 0, y: 0, z: .0177698042, w: .00939323753}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/right leg/right foot
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: .432872623, w: .901455104}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: -.0563958138, w: .0255619157}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: .392589897, w: .919713616}
+        inSlope: {x: 0, y: 0, z: -.0563958138, w: .0255619157}
+        outSlope: {x: 0, y: 0, z: -.150129721, w: .0541918278}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: .285354376, w: .958422065}
+        inSlope: {x: 0, y: 0, z: -.150129721, w: .0541918278}
+        outSlope: {x: 0, y: 0, z: -.213284954, w: .0457700789}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: .133008003, w: .991114974}
+        inSlope: {x: 0, y: 0, z: -.213284954, w: .0457700789}
+        outSlope: {x: 0, y: 0, z: -.237351999, w: .0115046836}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.0365291759, w: .999332607}
+        inSlope: {x: 0, y: 0, z: -.237351999, w: .0115046836}
+        outSlope: {x: 0, y: 0, z: -.21671173, w: -.0249277279}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.191323251, w: .98152709}
+        inSlope: {x: 0, y: 0, z: -.21671173, w: -.0249277279}
+        outSlope: {x: 0, y: 0, z: -.15466699, w: -.0394180492}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.301799655, w: .953371346}
+        inSlope: {x: 0, y: 0, z: -.15466699, w: -.0394180492}
+        outSlope: {x: 0, y: 0, z: -.0586038418, w: -.0199878532}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: -.34365955, w: .939094305}
+        inSlope: {x: 0, y: 0, z: -.0586038418, w: -.0199878532}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/left leg
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: -.695912421, w: .718126655}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: .0155692808, w: .0148573155}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: -.684791505, w: .728739023}
+        inSlope: {x: 0, y: 0, z: .0155692808, w: .0148573155}
+        outSlope: {x: 0, y: 0, z: .0411886908, w: .0371953584}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: -.65537101, w: .755307138}
+        inSlope: {x: 0, y: 0, z: .0411886908, w: .0371953584}
+        outSlope: {x: 0, y: 0, z: .0586396195, w: .0481583178}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: -.613485575, w: .789705932}
+        inSlope: {x: 0, y: 0, z: .0586396195, w: .0481583178}
+        outSlope: {x: 0, y: 0, z: .0667571053, w: .0487692989}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: -.565801919, w: .824541152}
+        inSlope: {x: 0, y: 0, z: .0667571053, w: .0487692989}
+        outSlope: {x: 0, y: 0, z: .0637069941, w: .0412219949}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: -.520296931, w: .853985429}
+        inSlope: {x: 0, y: 0, z: .0637069941, w: .0412219949}
+        outSlope: {x: 0, y: 0, z: .0479573384, w: .0279302988}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: -.486041695, w: .87393564}
+        inSlope: {x: 0, y: 0, z: .0479573384, w: .0279302988}
+        outSlope: {x: 0, y: 0, z: .0188876539, w: .0103150709}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: -.472550511, w: .881303549}
+        inSlope: {x: 0, y: 0, z: .0188876539, w: .0103150709}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/left leg/left foot
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: .714285731
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 1.42857146
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.14285707
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 2.85714293
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 3.57142854
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 4.28571415
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: 0, w: 1}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/shadow
+  m_CompressedRotationCurves: []
+  m_PositionCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 0, y: 0, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .338436514, y: .107427634, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 3
+        value: {x: .197632819, y: .107427634, z: 0}
+        inSlope: {x: -.03127864, y: 0, z: 0}
+        outSlope: {x: -.03127864, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .181289554, y: .107427634, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .0712882429, y: .0480114445, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .482832521, y: -.0786408484, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -.062092457, y: .57065624, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: -.062092457, y: .57065624, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/torso
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -.0329112485, y: .0522207282, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: -.0329112485, y: .0522207282, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/torso/feet
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .0322932638, y: .85171622, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 2
+        value: {x: -.049542658, y: .772452474, z: 0}
+        inSlope: {x: -.00907979254, y: -.0136480434, z: 0}
+        outSlope: {x: -.00907979254, y: -.0136480434, z: 0}
+        tangentMode: 0
+      - time: 3
+        value: {x: -.042189844, y: .770672143, z: 0}
+        inSlope: {x: -.00774070388, y: -.00867542531, z: 0}
+        outSlope: {x: -.00774070388, y: -.00867542531, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: -.0826497898, y: .726648152, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/right arm
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .159515202, y: .857050478, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 3
+        value: {x: .114783168, y: .865555406, z: 0}
+        inSlope: {x: -.0293345731, y: -.000656532473, z: 0}
+        outSlope: {x: -.0293345731, y: -.000656532473, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .0584453084, y: .82706517, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/left arm
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00144924223, y: .935921371, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 2
+        value: {x: -.0370409116, y: .994564772, z: 0}
+        inSlope: {x: -.0386878401, y: -8.20046189e-05, z: 0}
+        outSlope: {x: -.0386878401, y: -8.20046189e-05, z: 0}
+        tangentMode: 0
+      - time: 3
+        value: {x: -.0863862857, y: .978566468, z: 0}
+        inSlope: {x: -.0391356833, y: .000229753496, z: 0}
+        outSlope: {x: -.0391356833, y: .000229753496, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: -.133390039, y: .989427745, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/head
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .0838301927, y: .548736989, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .821924746, y: .127833545, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/right leg
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -.774916232, y: .00549528282, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: -.770977795, y: .0044123698, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/right leg/right foot
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .0968648344, y: .556037724, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .756359994, y: .108486094, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/left leg
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -.772791743, y: .00102533947, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: -.766782999, y: .00943971984, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/left leg/left foot
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -.0155867646, y: .0137874698, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .847127914, y: .0137874698, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/shadow
+  m_ScaleCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/torso/torso_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/right arm/right arm_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/left arm/left arm_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/upperbody/head/head_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/right leg/right leg_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/right leg/right foot/right foot_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/left leg/left leg_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .00249999994, y: .00249999994, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/body/left leg/left foot/left foot_Sprite
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: .0028964805, y: .00236600987, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5
+        value: {x: .0028964805, y: .00236600987, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Root/motion/shadow/shadow_Sprite
+  m_FloatCurves: []
+  m_PPtrCurves: []
+  m_SampleRate: 60
+  m_WrapMode: 1
+  m_Bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_ClipBindingConstant:
+    genericBindings: []
+    pptrCurveMapping: []
+  m_AnimationClipSettings:
+    serializedVersion: 2
+    m_StartTime: 0
+    m_StopTime: 0
+    m_OrientationOffsetY: 0
+    m_Level: 0
+    m_CycleOffset: 0
+    m_LoopTime: 0
+    m_LoopBlend: 0
+    m_LoopBlendOrientation: 0
+    m_LoopBlendPositionY: 0
+    m_LoopBlendPositionXZ: 0
+    m_KeepOriginalOrientation: 0
+    m_KeepOriginalPositionY: 0
+    m_KeepOriginalPositionXZ: 0
+    m_HeightFromFeet: 0
+    m_Mirror: 0
+  m_EditorCurves: []
+  m_EulerEditorCurves: []
+  m_Events: []

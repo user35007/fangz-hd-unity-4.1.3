@@ -3456,7 +3456,11 @@ public class Player : Actor
 		}
 		bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
 		bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
-		bool pressed = (left && !right) || (right && !left);
+		bool up = Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W);
+		bool down = Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S);
+		float kx = (right ? 1f : 0f) - (left ? 1f : 0f);
+		float ky = (up ? 1f : 0f) - (down ? 1f : 0f);
+		bool pressed = kx != 0f || ky != 0f;
 		if (pressed == mDesktopWheelPressed)
 		{
 			return;
