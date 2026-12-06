@@ -71,7 +71,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.0-windows`). Download both zip files and extract them into the same
+(`v2.1-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -86,7 +86,8 @@ The Unity upgrade itself (opening the project in 4.5.4f1) re-serialized 918
 assets, almost all animation clips, and upgraded `ProjectSettings/`. On top of
 that, the following source changes were needed. Most only make the decompiled
 code compile with Unity 4.5's older C# compiler and the desktop player's
-smaller `UnityEngine.dll`; items 11-13 restore desktop input and gameplay.
+smaller `UnityEngine.dll`; items 11-14 restore desktop input, gameplay and
+the story movies.
 
 1. **`UnityScript.Lang.Array` removal** — `QuickEdit_VertHandleScript.cs` used
    the UnityScript runtime array, which does not exist once everything is C#.
@@ -108,7 +109,8 @@ smaller `UnityEngine.dll`; items 11-13 restore desktop input and gameplay.
    * `UIInput.cs` — touch keyboard code is mobile-only; desktop typing uses
      the existing `OnInput` path.
    * `SplashScreen.cs`, `Mortok.cs` — `Handheld.PlayFullScreenMovie` is
-     mobile-only (it was already a no-op on desktop).
+     mobile-only, so the desktop build plays the transcoded Ogg Theora movies
+     through `DesktopMoviePlayer` instead (see item 14).
 5. **Desktop startup** — the first build-settings scene, `androidLoader`,
    contains only `DownloadObb`, which returned immediately off-Android and
    left a black screen. On non-Android platforms it now loads `Intro`, the
@@ -182,10 +184,20 @@ smaller `UnityEngine.dll`; items 11-13 restore desktop input and gameplay.
    controls use. NGUI menu navigation is handled by `UICamera.ProcessGamepad`:
    A activates the highlighted control, the stick/D-pad moves the highlight,
    and on the level map and warehouse left/right jump directly to the
-   Back/Forward arrows. Text boxes advance and close with A. Escape and the
-   pad's Back/Start/L3 buttons are treated as the same menu/back action
-   (`PadMenuButton`): they open and close the pause menu and back out of the
-   menus.
+   Back/Forward arrows. In the warehouse, up/down walks the store cards in
+   list order; when the next card is off screen the store camera steps by
+   exactly that card's height, so the list scrolls both ways (one press per
+   card, including the gap between the stats, ammo and weapon sections) and
+   the focus follows every time. Text boxes advance and close with A. Escape
+   and the pad's Back/Start/L3 buttons are treated as the same menu/back
+   action (`PadMenuButton`): they open and close the pause menu and back out
+   of the menus.
+14. **Desktop story movies** — the original `intro.m4v` / `end.m4v` only played
+   through the mobile-only `Handheld.PlayFullScreenMovie`. Both were converted
+   to Ogg Theora (`intro.ogv`, `end.ogv`, still in `StreamingAssets`) and
+   `DesktopMoviePlayer` plays them on Windows with `MovieTexture`, audio,
+   letterboxing and skip-on-input. The intro plays on a fresh save (or with
+   `-playintro`) and the ending movie plays after the final boss.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -213,8 +225,10 @@ Two known, harmless export artifacts remain:
 
 ## Runtime behaviour on desktop
 
-* The intro/end `.m4v` movies do not play (mobile-only API); the game
-  continues to `Intro2 → MainMenu`.
+* The intro and ending movies play from the converted `intro.ogv` / `end.ogv`
+  files through `DesktopMoviePlayer` (the original `.m4v` files are still in
+  `StreamingAssets` for mobile builds). The intro can be skipped with any
+  button or key.
 * The OBB download/expansion check is skipped; the OBB content is already
   merged into the project.
 * Online/telemetry paths degrade gracefully or fail silently without a
@@ -233,8 +247,9 @@ Two known, harmless export artifacts remain:
   **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
   (or Back/L3) pauses and backs out of menus. In menus the left stick/D-pad
   moves the selection, **A** activates, and left/right jumps straight to the
-  Back/Forward arrows on the level map and warehouse screens. Text boxes
-  advance with **A**.
+  Back/Forward arrows on the level map and warehouse screens. In the warehouse
+  the store list scrolls one card per up/down press and follows the focus, in
+  both directions. Text boxes advance with **A**.
 * Gamepad support was added for the desktop build: the pad is read through
   `Input.GetAxis` / `Input.GetKey` and drives the same `DirectionWheel` and
   `DragSpin` code the touch controls use.
@@ -259,8 +274,8 @@ Two known, harmless export artifacts remain:
 * `Assets/GameObject/…` (81 prefabs), `Assets/AnimationClip`, `Assets/Mesh`,
   `Assets/Material`, `Assets/Shader`, `Assets/Texture2D`, `Assets/NavMesh` —
   recovered assets with their original GUIDs.
-* `Assets/StreamingAssets/intro.m4v`, `end.m4v` — the two movies the game
-  plays through `Handheld.PlayFullScreenMovie`.
+* `Assets/StreamingAssets/intro.m4v`, `end.m4v` — the original mobile movies —
+  plus `intro.ogv`, `end.ogv`, the Ogg Theora versions the desktop player uses.
 * `ProjectSettings/` — reconstructed project settings, including the scene
   list, `Game Whizzes` / `Fangz HD` names and the 4.5 player settings.
 

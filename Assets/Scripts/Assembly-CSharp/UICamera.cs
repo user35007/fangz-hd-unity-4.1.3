@@ -668,6 +668,22 @@ public class UICamera : MonoBehaviour
 
 	private static float mPadBuiltAt = -100f;
 
+	// While the warehouse store is scrolled by the pad the camera is moving, so
+	// the cached screen positions are stale. Rebuild after the scroll settles and
+	// keep the focus on whatever is now nearest the old focus point instead of
+	// snapping back to the default item.
+	private static bool mStoreScrollPending;
+
+	private static Vector2 mStoreScrollAnchor;
+
+	private static GameObject mStoreScrollTarget;
+
+	private static float mStoreScrollAt = -100f;
+
+	private static string mPadCommandPath;
+
+	private static float mPadCommandAt = -100f;
+
 	// This project has several UI cameras, so projecting a transform into screen
 	// space can pick the wrong one. Instead sweep the screen with the same raycast
 	// the mouse uses and record what is actually under each point. Targets are
@@ -999,6 +1015,18 @@ public class UICamera : MonoBehaviour
 		}
 		int num = mPadTargets.IndexOf(mSel);
 		Vector2 vector = mPadPositions[num];
+		// Up/down inside the warehouse store walks the cards in content order.
+		// The generic geometry search would otherwise jump to the fixed header
+		// (equipped weapon slots) as soon as the list was scrolled down, which
+		// made it impossible to scroll back up.
+		if ((direction == 1 || direction == -1) && PadStoreCard(mSel) != null)
+		{
+			NewWarehouseViewController store = ActiveWarehouse();
+			if (store != null && MoveStoreSelection(store, direction, num))
+			{
+				return;
+			}
+		}
 		int num2 = -1;
 		float num3 = float.MaxValue;
 		for (int i = 0; i < mPadTargets.Count; i++)
@@ -1049,7 +1077,195 @@ public class UICamera : MonoBehaviour
 				Debug.Log("PAD NAV " + mSel.name + " -> " + mPadTargets[num2].name);
 			}
 			SetPadSelection(mPadTargets[num2]);
+			return;
 		}
+	}
+
+	// Returns the StoreStats / StoreWeapon / StoreAmmo card a target belongs to,
+	// so store navigation can tell the scrollable cards apart from the header.
+	private static Component PadStoreCard(GameObject go)
+	{
+		if (go == null)
+		{
+			return null;
+		}
+		Transform transform = go.transform;
+		while (transform != null)
+		{
+			Component component = transform.GetComponent<StoreStats>();
+			if (component == null)
+			{
+				component = transform.GetComponent<StoreWeapon>();
+			}
+			if (component == null)
+			{
+				component = transform.GetComponent<StoreAmmo>();
+			}
+			if (component != null)
+			{
+				return component;
+			}
+			transform = transform.parent;
+		}
+		return null;
+	}
+
+	private static int NearestPadTarget(Vector2 point)
+	{
+		int result = -1;
+		float num = float.MaxValue;
+		for (int i = 0; i < mPadPositions.Count; i++)
+		{
+			float sqrMagnitude = (mPadPositions[i] - point).sqrMagnitude;
+			if (sqrMagnitude < num)
+			{
+				num = sqrMagnitude;
+				result = i;
+			}
+		}
+		return result;
+	}
+
+	// Primary button of a store card: TRAIN for stats, BUY for ammo, and BUY
+	// (or EQUIP when there is nothing left to buy) for weapons.
+	private static GameObject StoreCardButton(Component card)
+	{
+		StoreStats storeStats = card as StoreStats;
+		if (storeStats != null)
+		{
+			if (storeStats.TrainButton != null && storeStats.TrainButton.activeInHierarchy)
+			{
+				return storeStats.TrainButton;
+			}
+			return null;
+		}
+		StoreWeapon storeWeapon = card as StoreWeapon;
+		if (storeWeapon != null)
+		{
+			if (storeWeapon.BuyUpgradeButton != null && storeWeapon.BuyUpgradeButton.activeInHierarchy)
+			{
+				return storeWeapon.BuyUpgradeButton;
+			}
+			if (storeWeapon.EquipUnequipButton != null && storeWeapon.EquipUnequipButton.activeInHierarchy)
+			{
+				return storeWeapon.EquipUnequipButton;
+			}
+			return null;
+		}
+		StoreAmmo storeAmmo = card as StoreAmmo;
+		if (storeAmmo != null && storeAmmo.BuyButton != null && storeAmmo.BuyButton.activeInHierarchy)
+		{
+			return storeAmmo.BuyButton;
+		}
+		return null;
+	}
+
+	private static void CollectStoreCards(NewWarehouseViewController warehouse, List<Component> cards)
+	{
+		StoreStats[] array = warehouse.GetComponentsInChildren<StoreStats>();
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (StoreCardButton(array[i]) != null)
+			{
+				cards.Add(array[i]);
+			}
+		}
+		StoreWeapon[] array2 = warehouse.GetComponentsInChildren<StoreWeapon>();
+		for (int j = 0; j < array2.Length; j++)
+		{
+			if (StoreCardButton(array2[j]) != null)
+			{
+				cards.Add(array2[j]);
+			}
+		}
+		StoreAmmo[] array3 = warehouse.GetComponentsInChildren<StoreAmmo>();
+		for (int k = 0; k < array3.Length; k++)
+		{
+			if (StoreCardButton(array3[k]) != null)
+			{
+				cards.Add(array3[k]);
+			}
+		}
+		cards.Sort(delegate(Component a, Component b)
+		{
+			return b.transform.position.y.CompareTo(a.transform.position.y);
+		});
+	}
+
+	// Walks the store cards in content order instead of by screen position.
+	// Returns true when the press was consumed by the store.
+	private static bool MoveStoreSelection(NewWarehouseViewController warehouse, int direction, int selectedIndex)
+	{
+		if (mStoreScrollPending)
+		{
+			// Let the previous scroll settle before moving another card.
+			return true;
+		}
+		Component component = PadStoreCard(mSel);
+		if (component == null)
+		{
+			return false;
+		}
+		List<Component> list = new List<Component>();
+		CollectStoreCards(warehouse, list);
+		int num = list.IndexOf(component);
+		if (num < 0)
+		{
+			return false;
+		}
+		// direction 1 is up (towards the top of the list), -1 is down.
+		int num2 = num + ((direction != 1) ? 1 : -1);
+		if (num2 < 0)
+		{
+			// Top of the list: let the normal navigation reach the header.
+			return false;
+		}
+		if (num2 >= list.Count)
+		{
+			// Bottom of the list: consume the press so it does not bounce.
+			return true;
+		}
+		GameObject gameObject = StoreCardButton(list[num2]);
+		if (gameObject == null)
+		{
+			return false;
+		}
+		if (mPadTargets.IndexOf(gameObject) >= 0)
+		{
+			if (padDiagnostics)
+			{
+				Debug.Log("PAD STORE CARD " + gameObject.name);
+			}
+			SetPadSelection(gameObject);
+			return true;
+		}
+		UIDraggableCamera uIDraggableCamera = warehouse.StoreItemsDraggableCamera;
+		if (uIDraggableCamera == null && warehouse.StoreCamera != null)
+		{
+			uIDraggableCamera = warehouse.StoreCamera.GetComponent<UIDraggableCamera>();
+		}
+		if (uIDraggableCamera == null)
+		{
+			return false;
+		}
+		// Move the store camera by exactly the world distance between the two
+		// cards, so the next card lands where the current one was. Scroll() adds
+		// momentum and used to overshoot to the end of the list, which is what
+		// made scrolling down work but scrolling back up impossible.
+		float deltaY = list[num2].transform.position.y - component.transform.position.y;
+		uIDraggableCamera.Press(true);
+		uIDraggableCamera.transform.position += new Vector3(0f, deltaY, 0f);
+		uIDraggableCamera.currentMomentum = Vector2.zero;
+		uIDraggableCamera.Press(false);
+		mStoreScrollPending = true;
+		mStoreScrollAnchor = mPadPositions[selectedIndex];
+		mStoreScrollTarget = gameObject;
+		mStoreScrollAt = Time.realtimeSinceStartup + 0.15f;
+		if (padDiagnostics)
+		{
+			Debug.Log("PAD STORE STEP " + direction + " dy=" + deltaY.ToString("F3") + " camY=" + uIDraggableCamera.transform.position.y.ToString("F3"));
+		}
+		return true;
 	}
 
 	private static MonoBehaviour sActiveDialog;
@@ -1154,6 +1370,41 @@ public class UICamera : MonoBehaviour
 			axis2 = ((Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) ? 1f : 0f) - ((Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) ? 1f : 0f);
 		}
 		bool flag = Mathf.Abs(axis) > 0.5f || Mathf.Abs(axis2) > 0.5f;
+		if (mStoreScrollPending && Time.realtimeSinceStartup >= mStoreScrollAt)
+		{
+			mStoreScrollPending = false;
+			GameObject storeTarget = mStoreScrollTarget;
+			mStoreScrollTarget = null;
+			BuildPadTargets();
+			bool storeFound = storeTarget != null && mPadTargets.IndexOf(storeTarget) >= 0;
+			if (storeFound)
+			{
+				SetPadSelection(storeTarget);
+			}
+			else if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+			{
+				int nearest = NearestPadTarget(mStoreScrollAnchor);
+				if (nearest >= 0)
+				{
+					SetPadSelection(mPadTargets[nearest]);
+				}
+			}
+			if (padDiagnostics)
+			{
+				NewWarehouseViewController settleStore = ActiveWarehouse();
+				UIDraggableCamera settleCamera = (settleStore == null) ? null : settleStore.StoreItemsDraggableCamera;
+				Debug.Log("PAD STORE SETTLE found=" + storeFound + " camY=" + ((settleCamera == null) ? "?" : settleCamera.transform.position.y.ToString("F3")));
+			}
+		}
+		if (padDiagnostics)
+		{
+			string padCommand = ReadPadCommand();
+			if (padCommand != null)
+			{
+				RunPadCommand(padCommand);
+				return;
+			}
+		}
 		if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
 		{
 			if (flag || flag2)
@@ -1200,6 +1451,94 @@ public class UICamera : MonoBehaviour
 		if (flag3)
 		{
 			PadClick(mSel);
+		}
+	}
+
+	// Diagnostic only (-paddiag -padcmd <file>): a tiny file-based command
+	// channel so automated tests can drive the real navigation code even when
+	// the game window cannot be focused. The file contains one word:
+	// up, down, left, right or a. It is deleted once read.
+	private static string ReadPadCommand()
+	{
+		if (Time.realtimeSinceStartup - mPadCommandAt < 0.1f)
+		{
+			return null;
+		}
+		mPadCommandAt = Time.realtimeSinceStartup;
+		if (mPadCommandPath == null)
+		{
+			string[] args = Environment.GetCommandLineArgs();
+			mPadCommandPath = string.Empty;
+			for (int i = 0; i < args.Length - 1; i++)
+			{
+				if (args[i] == "-padcmd")
+				{
+					mPadCommandPath = args[i + 1];
+					break;
+				}
+			}
+		}
+		if (mPadCommandPath.Length == 0)
+		{
+			return null;
+		}
+		try
+		{
+			if (!System.IO.File.Exists(mPadCommandPath))
+			{
+				return null;
+			}
+			string text = System.IO.File.ReadAllText(mPadCommandPath).Trim().ToLowerInvariant();
+			System.IO.File.Delete(mPadCommandPath);
+			return (text.Length == 0) ? null : text;
+		}
+		catch (Exception)
+		{
+			return null;
+		}
+	}
+
+	private static void RunPadCommand(string command)
+	{
+		if (command == "a" || command == "click")
+		{
+			if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+			{
+				BuildPadTargets();
+				SelectDefaultButton();
+			}
+			if (mSel != null)
+			{
+				PadClick(mSel);
+			}
+			return;
+		}
+		int num = 0;
+		if (command == "up")
+		{
+			num = 1;
+		}
+		else if (command == "down")
+		{
+			num = -1;
+		}
+		else if (command == "right")
+		{
+			num = 2;
+		}
+		else if (command == "left")
+		{
+			num = -2;
+		}
+		if (num != 0)
+		{
+			if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+			{
+				BuildPadTargets();
+				SelectDefaultButton();
+			}
+			mGamepadNextNav = 0f;
+			MoveSelection(num);
 		}
 	}
 

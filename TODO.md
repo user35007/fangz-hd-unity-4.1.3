@@ -1,0 +1,80 @@
+# Fangz HD — wishlist / work queue
+
+Priority order is top to bottom. Items marked **in progress** are being worked
+on now; **wishlist** items are agreed but not started.
+
+## Story & presentation
+
+- [x] **Restore the intro and outro movies.**
+  The original `intro.m4v` / `end.m4v` only play through
+  `Handheld.PlayFullScreenMovie`, which is mobile-only. Both were transcoded
+  to Ogg Theora (`intro.ogv`, `end.ogv`) and a desktop `MovieTexture` player
+  (`DesktopMoviePlayer`) now plays them full-screen with audio, letterboxing,
+  and skip-on-input for the intro. The intro plays on a fresh save and the
+  outro after the final boss. Verified the intro visually.
+- [ ] **Desktop options screen (wishlist).**
+  Fullscreen/windowed toggle, resolution list, VSync/frame cap, volume, and
+  key/pad rebinding, all saved to PlayerPrefs.
+- [ ] **Controller glyphs (wishlist).**
+  Show A/X/LB/RB prompts instead of the touch buttons while a pad is active;
+  hide the mouse cursor during gameplay.
+
+## Controller
+
+- [x] **Scroll the warehouse store with the controller.**
+  Up/down on the stick/D-pad walks the store cards in list order. When the next
+  card is off screen the store camera steps by exactly that card's height
+  (including the larger gap between the stats, ammo and weapon sections) and
+  the focus follows once the step settles. This works in both directions, and
+  up past the first card returns to the equipped-weapon header. Verified with
+  the `-paddiag -padcmd` diagnostic driver: down moved the camera -0.6 per
+  card, up moved it back +0.6. The header Back/Go arrows stay on left/right.
+- [x] **Campaign map scrolling.** Not needed: the map is a single screen with
+  every level already visible, and the user is happy with the current
+  left/right-to-arrows behaviour.
+- [ ] **Verify the D-pad vertical direction** on the physical pad (axis invert
+  was changed from 1 to 0).
+- [ ] **B backs out of menus.** B is attack in gameplay and dialog-skip now;
+  in menus it should also act as Back.
+- [ ] **Menu navigation polish.** Wrap-around at edges, faster repeat when a
+  direction is held, and remember the selection per screen.
+- [ ] **Rumble (wishlist).** XInput P/Invoke for hit/shoot feedback; Unity 4.5
+  has no built-in pad rumble API.
+- [ ] **Hot-plug / reconnect.** Fall back to keyboard when no pad is present.
+
+## Hidden cheats menu (wishlist)
+
+- [ ] **Hidden cheats menu.**
+  A screen that is not shown in normal navigation, opened with a secret
+  button/key sequence on the title screen (or a launch flag). Planned toggles:
+  - unlock all levels / mark campaign complete
+  - add coins and XP
+  - unlock and equip every weapon
+  - invincibility / one-hit kills
+  - freeze timer / infinite time
+  - skip to any level or sub-level
+  - reset progress (with confirmation)
+  Cheats should be off by default, survive only in the save when explicitly
+  enabled, and be labelled so they cannot be mistaken for normal progress.
+
+## Stability & correctness
+
+- [ ] Fix `SoundSwitch.OnEnable` NullReferenceException.
+- [ ] Disable the online/telemetry `WWW` calls on desktop (source of the
+  "necessary data rewind" error and possible hitches).
+- [ ] Quiet or fix "No actor camera found" / "No lightning plane found".
+- [ ] Save-game backup/export and a "reset save" option.
+- [ ] Pause when the window loses focus.
+
+## Build & release
+
+- [ ] **Release automation.** Checked-in `package-release.ps1` that builds,
+  packs, hashes and creates the GitHub release; assert `resources.assets`
+  stays below 2^31 bytes.
+- [ ] Add the new release assets/notes flow to the README.
+
+## Smaller gameplay QoL
+
+- [ ] Dialog auto-advance / hold-to-skip.
+- [ ] Level map shows which levels are completed.
+- [ ] "Continue" shortcut on the title screen.
