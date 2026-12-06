@@ -36,6 +36,11 @@ on now; **wishlist** items are agreed but not started.
   the last one (`30WeaponContainerNew`, camera at its bottom bound) and up
   walked back to the top (`00Stats container`, viewport 0.25..1.00). The
   header Back/Go arrows stay on left/right.
+- [x] **Reach both buttons on a weapon card.** A weapon card shows
+  EQUIP/UNEQUIP above BUY/UPGRADE, but the list only ever focused the lower
+  button, so EQUIP/UNEQUIP could not be used. Entering a card from above lands
+  on the upper button and entering from below on the lower one; up/down then
+  steps between the two before leaving the card. User-confirmed fixed.
 - [x] **Campaign map scrolling.** Not needed: the map is a single screen with
   every level already visible, and the user is happy with the current
   left/right-to-arrows behaviour.

@@ -1202,6 +1202,34 @@ public class UICamera : MonoBehaviour
 		return null;
 	}
 
+	// Which button of a card the focus should land on when the list moves onto
+	// it. A weapon card can show two stacked buttons: EQUIP/UNEQUIP above
+	// BUY/UPGRADE. Entering from above should land on the upper one and entering
+	// from below on the lower one, so walking the list spatially visits both.
+	private static GameObject StoreCardEntryButton(Component card, int direction)
+	{
+		StoreWeapon storeWeapon = card as StoreWeapon;
+		if (storeWeapon == null)
+		{
+			return StoreCardButton(card);
+		}
+		bool buy = storeWeapon.BuyUpgradeButton != null && storeWeapon.BuyUpgradeButton.activeInHierarchy;
+		bool equip = storeWeapon.EquipUnequipButton != null && storeWeapon.EquipUnequipButton.activeInHierarchy;
+		if (buy && equip)
+		{
+			return (direction != -1) ? storeWeapon.BuyUpgradeButton : storeWeapon.EquipUnequipButton;
+		}
+		if (buy)
+		{
+			return storeWeapon.BuyUpgradeButton;
+		}
+		if (equip)
+		{
+			return storeWeapon.EquipUnequipButton;
+		}
+		return null;
+	}
+
 	private static void CollectStoreCards(NewWarehouseViewController warehouse, List<Component> cards)
 	{
 		StoreStats[] array = warehouse.GetComponentsInChildren<StoreStats>();
@@ -1334,6 +1362,38 @@ public class UICamera : MonoBehaviour
 		{
 			return false;
 		}
+		// A weapon card carries two stacked buttons: BUY/UPGRADE at the bottom
+		// and EQUIP/UNEQUIP above it. Walk them spatially before leaving the
+		// card, otherwise only the lower button is ever reachable.
+		StoreWeapon weaponCard = component as StoreWeapon;
+		if (weaponCard != null)
+		{
+			GameObject sibling = null;
+			if (direction == 1 && mSel == weaponCard.BuyUpgradeButton)
+			{
+				sibling = weaponCard.EquipUnequipButton;
+			}
+			else if (direction == -1 && mSel == weaponCard.EquipUnequipButton)
+			{
+				sibling = weaponCard.BuyUpgradeButton;
+			}
+			if (sibling != null && sibling.activeInHierarchy)
+			{
+				if (mPadTargets.IndexOf(sibling) < 0)
+				{
+					BuildPadTargets();
+				}
+				if (mPadTargets.IndexOf(sibling) >= 0)
+				{
+					if (padDiagnostics)
+					{
+						Debug.Log("PAD STORE BTN " + mSel.name + " -> " + sibling.name + " card=" + weaponCard.name);
+					}
+					SetPadSelection(sibling);
+					return true;
+				}
+			}
+		}
 		List<Component> list = new List<Component>();
 		CollectStoreCards(warehouse, list);
 		int num = list.IndexOf(component);
@@ -1353,7 +1413,7 @@ public class UICamera : MonoBehaviour
 			// Bottom of the list: consume the press so it does not bounce.
 			return true;
 		}
-		GameObject gameObject = StoreCardButton(list[num2]);
+		GameObject gameObject = StoreCardEntryButton(list[num2], direction);
 		if (gameObject == null)
 		{
 			// No usable button on this card: still move the focus onto the card
@@ -1543,7 +1603,7 @@ public class UICamera : MonoBehaviour
 						settleViewport = settleLow.y.ToString("F2") + ".." + settleHigh.y.ToString("F2");
 					}
 				}
-				Debug.Log("PAD STORE SETTLE found=" + storeFound + " camY=" + ((settleCamera == null) ? "?" : settleCamera.transform.position.y.ToString("F3")) + " card=" + settleCardName + " vp=" + settleViewport);
+				Debug.Log("PAD STORE SETTLE found=" + storeFound + " camY=" + ((settleCamera == null) ? "?" : settleCamera.transform.position.y.ToString("F3")) + " card=" + settleCardName + " vp=" + settleViewport + " sel=" + ((mSel == null) ? "none" : mSel.name));
 			}
 		}
 		if (padDiagnostics)
