@@ -34,8 +34,10 @@ on now; **wishlist** items are agreed but not started.
   left/right-to-arrows behaviour.
 - [ ] **Verify the D-pad vertical direction** on the physical pad (axis invert
   was changed from 1 to 0).
-- [ ] **B backs out of menus.** B is attack in gameplay and dialog-skip now;
-  in menus it should also act as Back.
+- [x] **B resumes from the pause menu.** B stays attack / dialog-skip in
+  gameplay and is not a general menu-back button; the pause menu is the one
+  exception, where `PadMenuButton.PressedToResume()` lets B resume the level
+  (Escape/Back/Start keep working everywhere).
 - [ ] **Menu navigation polish.** Wrap-around at edges, faster repeat when a
   direction is held, and remember the selection per screen.
 - [ ] **Rumble (wishlist).** XInput P/Invoke for hit/shoot feedback; Unity 4.5

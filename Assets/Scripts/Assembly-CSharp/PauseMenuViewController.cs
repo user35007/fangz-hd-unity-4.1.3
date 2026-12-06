@@ -259,11 +259,12 @@ public class PauseMenuViewController : MonoBehaviour
 	}
 
 	// Escape is the keyboard equivalent of the pad's Back button (button 7).
-	// In the pause menu it backs out of the menu again (resumes the level)
-	// instead of dropping the player all the way out to the main menu.
+	// The pause menu is the only menu where B also works: there it resumes the
+	// level. Everywhere else B stays attack / dialog-skip, and Back/Start or
+	// Escape are the way out.
 	private void Update()
 	{
-		if (!PadMenuButton.Pressed())
+		if (!PadMenuButton.PressedToResume())
 		{
 			return;
 		}
