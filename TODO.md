@@ -113,10 +113,15 @@ on now; **wishlist** items are agreed but not started.
   copies the profile to `.bak`, erases the save and the legacy registry, and
   restarts the game from stock settings. `-restoresave` / `-resetsave` also
   work.
-- [ ] **Remove the small white box that appears at start-up.** A white square
-  flashes briefly when the player boots (before the intro/menu). Find what
-  draws it (likely the `androidLoader`/loading scene, an NGUI panel that starts
-  visible, or the Unity splash) and hide it until the first real screen is ready.
+- [x] **Remove the small white box that appears at start-up.** The white square
+  was not drawn by the game: it was the player's 320x240 boot window, shown by
+  the engine before it resizes to the desktop and before any managed code runs.
+  `LoadLibrary` cannot be injected from managed code that early, so
+  `BuildWindows` now patches the exe's entry point to load `FangzBootFix.dll`
+  (native, checked in under `Tools/BootFix`). It subclasses the window class,
+  blocks and hides the small show, paints the client black and re-shows it only
+  at the full 1920x1080 size. Cold-start captures now first show the window at
+  1920x1080; no small/white frame is ever painted.
 - [x] Pause when the window loses focus. `InGameGUIViewController` now handles
   `OnApplicationFocus` and opens the pause menu on desktop focus loss.
 

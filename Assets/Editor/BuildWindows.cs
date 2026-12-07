@@ -147,6 +147,18 @@ public static class BuildWindows
             Debug.LogWarning("[BuildWindows] Player icon not applied: " + e.Message);
         }
 
+        // Hide the 320x240 startup window: the player loads FangzBootFix.dll
+        // from its entry point, long before any engine or managed code runs.
+        try
+        {
+            BootFix.Apply(OutputExe);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[BuildWindows] Boot fix not applied: " + e.Message);
+            throw;
+        }
+
         Debug.Log("[BuildWindows] OK -> " + Path.GetFullPath(OutputExe));
     }
 
