@@ -329,8 +329,10 @@ public class SettingsViewController : Entity
 	{
 		Transform panel = checkbox.transform.parent.parent;
 		Transform cloudLabel = FindChild(panel, "Sprite (CloudSync)");
-		UILabel label = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel, FindHandDrawnFont());
-		if (label == null)
+		UIFont font = FindHandDrawnFont();
+		UILabel initial = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel, font);
+		UILabel label = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel, font);
+		if (initial == null || label == null)
 		{
 			return;
 		}
@@ -342,13 +344,23 @@ public class SettingsViewController : Entity
 			// Sprite labels store their pixel size in the transform scale.
 			left = cloudLabel.localPosition.x - cloudLabel.localScale.x * 0.5f;
 		}
+		// The supplied row art draws the initial a third larger than the rest
+		// of the words, so the R gets its own label: 21.6x is the 49 px body
+		// height at 1080p, 28.65x makes the R 65 px tall like the reference.
+		const float bodyScale = 21.6f;
+		const float initialScale = 28.65f;
+		initial.pivot = UIWidget.Pivot.Left;
+		initial.transform.localScale = new Vector3(initialScale, initialScale, 1f);
+		initial.text = "R";
 		label.pivot = UIWidget.Pivot.Left;
-		// The row art supplied for this port is about two thirds the size of a
-		// cloned caption (49 px cap at 1080p against 73 px), so the SETTINGS
-		// prototype's 32x scale is scaled down to match it.
-		label.transform.localScale = new Vector3(21.6f, 21.6f, 1f);
-		label.transform.localPosition = new Vector3(left, y + 4f, z);
-		label.text = (pending ? "RESET ARMED" : "RESET SAVE");
+		label.transform.localScale = new Vector3(bodyScale, bodyScale, 1f);
+		// Both captions share the font, so matching the line boxes keeps the
+		// baselines together even though the initial is taller.
+		float drop = 0.5f - (float)font.bmFont.baseOffset / (float)font.bmFont.charSize;
+		initial.transform.localPosition = new Vector3(left, y + 4f + drop * (bodyScale - initialScale), z);
+		float initialWidth = font.CalculatePrintedSize("R", initial.supportEncoding, initial.symbolStyle).x * initialScale;
+		label.transform.localPosition = new Vector3(left + initialWidth, y + 4f, z);
+		label.text = (pending ? "ESET ARMED" : "ESET SAVE");
 		mResetLabel = label;
 	}
 
@@ -356,7 +368,7 @@ public class SettingsViewController : Entity
 	{
 		if (mResetLabel != null)
 		{
-			mResetLabel.text = (pending ? "RESET ARMED" : "RESET SAVE");
+			mResetLabel.text = (pending ? "ESET ARMED" : "ESET SAVE");
 		}
 	}
 

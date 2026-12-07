@@ -29,9 +29,12 @@ on now; **wishlist** items are agreed but not started.
   pixel. Verified in the options screenshot: the reset label's edge ramp
   matches the baked `TUTORIAL` label. The row was also oversized: it was drawn
   at the 32x scale of a cloned caption (a 73 px cap at 1080p), and now uses
-  21.6x to match the supplied reference lettering (a 49 px cap). The hand-drawn
-  confirmation box text still uses the Disgusting Behavior face, so it needs
-  the same treatment only if it is ever moved onto this face.
+  21.6x to match the supplied reference lettering (a 49 px cap). The supplied
+  art also sets the leading `R` a third larger (65 px), so the label is split
+  into two captions and the initial is drawn at 28.65x with both baselines
+  lined up. The hand-drawn confirmation box text still uses the Disgusting
+  Behavior face, so it needs the same treatment only if it is ever moved onto
+  this face.
 
 ## Controller
 
