@@ -343,6 +343,10 @@ public class SettingsViewController : Entity
 			left = cloudLabel.localPosition.x - cloudLabel.localScale.x * 0.5f;
 		}
 		label.pivot = UIWidget.Pivot.Left;
+		// The row art supplied for this port is about two thirds the size of a
+		// cloned caption (49 px cap at 1080p against 73 px), so the SETTINGS
+		// prototype's 32x scale is scaled down to match it.
+		label.transform.localScale = new Vector3(21.6f, 21.6f, 1f);
 		label.transform.localPosition = new Vector3(left, y + 4f, z);
 		label.text = (pending ? "RESET ARMED" : "RESET SAVE");
 		mResetLabel = label;

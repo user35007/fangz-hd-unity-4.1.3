@@ -27,9 +27,11 @@ on now; **wishlist** items are agreed but not started.
   raised from 32 to 52 (and spacing scaled to match), which keeps the letters
   exactly the same size on screen while mapping one atlas pixel to one screen
   pixel. Verified in the options screenshot: the reset label's edge ramp
-  matches the baked `TUTORIAL` label. The hand-drawn confirmation box text
-  still uses the Disgusting Behavior face, so it needs the same treatment only
-  if it is ever moved onto this face.
+  matches the baked `TUTORIAL` label. The row was also oversized: it was drawn
+  at the 32x scale of a cloned caption (a 73 px cap at 1080p), and now uses
+  21.6x to match the supplied reference lettering (a 49 px cap). The hand-drawn
+  confirmation box text still uses the Disgusting Behavior face, so it needs
+  the same treatment only if it is ever moved onto this face.
 
 ## Controller
 
