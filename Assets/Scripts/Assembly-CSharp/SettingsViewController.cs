@@ -290,9 +290,9 @@ public class SettingsViewController : Entity
 	}
 
 	// Adds a RESET SAVE checkbox in the free bottom-right slot (Cloud Sync is
-	// hidden on desktop). Ticking it arms a wipe for the next launch, so the
-	// reset runs while the game starts and every screen loads stock data
-	// instead of having the live session tear down its own profile.
+	// hidden on desktop). Ticking it opens the confirmation box; answering yes
+	// erases the profile on the spot and restarts the game, so no screen has to
+	// tear down progress it already has in memory.
 	private void CreateResetCheckbox()
 	{
 		if (TutorialCheckbox == null || CloudCheckbox == null)
@@ -370,10 +370,11 @@ public class SettingsViewController : Entity
 			OpenResetDialog();
 			return;
 		}
-		// Unticking an armed reset is unambiguous, so it takes effect at once.
+		// Unticking is only reachable if the box was dismissed some other way,
+		// so treat it as a cancel.
 		PlayerSave.SetResetPending(false);
 		SetResetLabel(false);
-		Debug.Log("[Reset] pending reset cancelled");
+		Debug.Log("[Reset] reset cancelled");
 		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
 		{
 			TakeShot("uishot_reset_off.png");
@@ -461,10 +462,13 @@ public class SettingsViewController : Entity
 		RestoreBlockedInput();
 		if (confirmed)
 		{
-			PlayerSave.SetResetPending(true);
-			SetResetChecked(true);
-			SetResetLabel(true);
-			Debug.Log("[Reset] profile will be erased at next launch");
+			// The box has just asked, so erase now rather than arming a wipe
+			// for the next launch. The running session still holds the old
+			// values in memory, so the game is restarted from the clean profile.
+			PlayerSave.EraseNow();
+			SetResetChecked(false);
+			SetResetLabel(false);
+			Debug.Log("[Reset] profile erased");
 		}
 		else
 		{
@@ -489,6 +493,27 @@ public class SettingsViewController : Entity
 		{
 			TakeShot(confirmed ? "uishot_reset_on.png" : "uishot_reset_off.png");
 		}
+		if (confirmed)
+		{
+			RestartGame();
+		}
+	}
+
+	// The profile is gone but this process still has the old progress loaded,
+	// so start a fresh instance and close this one. The new process reads the
+	// erased profile and comes up with stock data.
+	private void RestartGame()
+	{
+		try
+		{
+			System.Diagnostics.Process.Start(
+				System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName);
+		}
+		catch (Exception e)
+		{
+			Debug.LogWarning("[Reset] restart failed: " + e.Message);
+		}
+		Application.Quit();
 	}
 
 	private void SetResetChecked(bool state)

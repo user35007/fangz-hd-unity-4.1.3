@@ -22,9 +22,9 @@ public static class PlayerSave
 
 	public const string BackupName = "FangzHD.save.bak";
 
-	// Written by the Options screen's reset checkbox. The profile itself is
-	// erased at the next launch, before anything reads the saved values, so
-	// every screen starts from the stock data.
+	// Written by older builds when the reset box was ticked. The Options box
+	// now erases the profile as soon as the player confirms; this marker is
+	// only read at startup so saves armed by those builds are still honoured.
 	public const string ResetMarkerName = "FangzHD.reset";
 
 	private const char IntTag = 'i';
@@ -47,6 +47,11 @@ public static class PlayerSave
 	// profile from just before the wipe, and the quit at the end of this
 	// session must not replace it with the new stock profile.
 	private static bool sResetThisSession;
+
+	// After the Options box erases the profile the rest of this session only
+	// holds stale values, so the shutdown save must stay off while the player
+	// is restarted.
+	private static bool sSuppressSaves;
 
 	private static string sPath;
 
@@ -133,7 +138,8 @@ public static class PlayerSave
 
 	// Called once at startup, before the profile is read: keeps a copy of the
 	// current save as .bak, erases the profile (file and legacy registry) and
-	// drops the marker so later launches are normal.
+	// drops the marker so later launches are normal. Only stale markers written
+	// by older builds reach this now; the Options box erases straight away.
 	public static bool ApplyPendingReset()
 	{
 		if (!ResetPending)
@@ -146,6 +152,23 @@ public static class PlayerSave
 		sResetThisSession = true;
 		Debug.Log("[PlayerSave] Pending reset applied; profile erased.");
 		return true;
+	}
+
+	// The confirmation box already asked the player, so erase now instead of
+	// waiting for the next launch: keep the old profile as .bak, wipe the save
+	// and the legacy registry copy, and stop this session writing its stale
+	// values back while the player is restarted.
+	public static void EraseNow()
+	{
+		EnsureLoaded();
+		Backup();
+		DeleteAll();
+		// Leave the marker behind: the restarted process runs the startup path
+		// again, which keeps this pre-reset .bak safe from being replaced by
+		// the stock profile when the new session quits.
+		SetResetPending(true);
+		sSuppressSaves = true;
+		Debug.Log("[PlayerSave] Profile erased on request.");
 	}
 
 	public static void SetInt(string key, int value)
@@ -282,6 +305,10 @@ public static class PlayerSave
 	public static void Save()
 	{
 		EnsureLoaded();
+		if (sSuppressSaves)
+		{
+			return;
+		}
 		if (!sDirty)
 		{
 			return;

@@ -1062,7 +1062,8 @@ public class DataManager : MonoBehaviour
 	{
 		// -restoresave / -resetsave are handled before any saved value is read.
 		PlayerSave.ProcessCommandLine();
-		// The Options reset checkbox defers the wipe to the next start.
+		// A marker left by an older build is still honoured before anything
+		// reads a saved value; the Options box now erases immediately.
 		PlayerSave.ApplyPendingReset();
 		EncryptedPlayerPrefs.keys = new string[30];
 		EncryptedPlayerPrefs.keys[0] = "js756dhg";
