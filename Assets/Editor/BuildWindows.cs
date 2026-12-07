@@ -136,6 +136,17 @@ public static class BuildWindows
             throw new Exception("[BuildWindows] Build failed, player data folder is incomplete: " + Path.GetFullPath(dataDir));
         }
 
+        // Unity 4.5 cannot set a player icon, so the exe keeps its stock Unity
+        // icon unless the generated .ico is written into the resources here.
+        try
+        {
+            PlayerIcon.Apply("Tools/Icon/FangzHD.ico", OutputExe);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[BuildWindows] Player icon not applied: " + e.Message);
+        }
+
         Debug.Log("[BuildWindows] OK -> " + Path.GetFullPath(OutputExe));
     }
 
