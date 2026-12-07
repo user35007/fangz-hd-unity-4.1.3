@@ -1232,6 +1232,11 @@ public class DataManager : MonoBehaviour
 		{
 			return;
 		}
+		if (CheatCodes.UnlimitedAmmo && ammo < mWeaponInventory[weapon].CurrentAmmo)
+		{
+			// The cheat keeps every magazine topped up: ignore the spend.
+			return;
+		}
 		if (ammo > mWeaponInventory[weapon].MaxAmountOfAmmo[mWeaponInventory[weapon].CurrentLevel - 1])
 		{
 			mWeaponInventory[weapon].CurrentAmmo = mWeaponInventory[weapon].MaxAmountOfAmmo[mWeaponInventory[weapon].CurrentLevel - 1];
@@ -2500,6 +2505,21 @@ public class DataManager : MonoBehaviour
 			return mWeaponInventory[weaponName].Owned;
 		}
 		return false;
+	}
+
+	// Cheat: every weapon in the store becomes owned. Level and current ammo
+	// are left alone so each one still has to be upgraded normally.
+	public void UnlockAllWeapons()
+	{
+		foreach (InventoryWeapon value in mWeaponInventory.Values)
+		{
+			value.Owned = true;
+		}
+		if (WeaponInventoryChanged != null)
+		{
+			WeaponInventoryChanged();
+		}
+		SaveGame();
 	}
 
 	public bool IsWeaponEquipped(WeaponName weaponName)

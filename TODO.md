@@ -81,9 +81,23 @@ on now; **wishlist** items are agreed but not started.
   has no built-in pad rumble API.
 - [ ] **Hot-plug / reconnect.** Fall back to keyboard when no pad is present.
 
-## Hidden cheats menu (wishlist)
+## Cheats
 
-- [ ] **Hidden cheats menu.**
+- [x] **Typed cheat codes.** Type these with the keyboard while a level is
+  running. Matching is case-insensitive and ignores stray keys; the codes are
+  not listed ingame. Each code shows a fading confirmation label at the top of
+  the screen. Unlock codes last for the rest of the session (and, for weapons
+  and levels, are written to the save); toggle codes switch off when retyped;
+  money and health stay topped up.
+  - `steaktotheheart` - unlock every weapon
+  - `silverbullet` - unlimited ammo (toggle)
+  - `garlic` - invincible, no damage taken (toggle)
+  - `givemegold` - unlimited money
+  - `givemeblood` - unlimited health (toggle)
+  - `flybynight` - skip to the next level
+  - `teamjacob` - unlock all levels
+  - `bunnyhop` - jump stays fully charged (toggle)
+- [ ] **Hidden cheats menu (wishlist).**
   A screen that is not shown in normal navigation, opened with a secret
   button/key sequence on the title screen (or a launch flag). Planned toggles:
   - unlock all levels / mark campaign complete

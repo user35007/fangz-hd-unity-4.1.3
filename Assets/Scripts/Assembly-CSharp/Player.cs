@@ -898,14 +898,18 @@ public class Player : Actor
 		}
 		if (pressed && !mIsJumping && !mIsJumpingHigher && !mIsHit && !mIsKO && !mIsDead)
 		{
-			if (JumpEnergy >= (float)mDataManager.PlayerMaxEnergy * 0.3f * mInventoryWeaponBeingUsed.EnergySpentJumping[mInventoryWeaponBeingUsed.CurrentLevel - 1] / ((float)DataManager.Instance.BunnyFeetLevel / 6f + 1f))
+			float jumpCost = (float)mDataManager.PlayerMaxEnergy * 0.3f * mInventoryWeaponBeingUsed.EnergySpentJumping[mInventoryWeaponBeingUsed.CurrentLevel - 1] / ((float)DataManager.Instance.BunnyFeetLevel / 6f + 1f);
+			if (CheatCodes.FullyChargedJump || JumpEnergy >= jumpCost)
 			{
 				mIsIdling = false;
 				mIsJumping = true;
 				mIsMoving = false;
 				mIsAttacking = false;
 				StopAllJobs();
-				JumpEnergy -= (float)mDataManager.PlayerMaxEnergy * 0.3f * mInventoryWeaponBeingUsed.EnergySpentJumping[mInventoryWeaponBeingUsed.CurrentLevel - 1] / ((float)DataManager.Instance.BunnyFeetLevel / 6f + 1f);
+				if (!CheatCodes.FullyChargedJump)
+				{
+					JumpEnergy -= jumpCost;
+				}
 				StopJob(mEnergyRecoveryJobId);
 				StartJob(Jump(false, JumpPower));
 			}
@@ -3178,8 +3182,30 @@ public class Player : Actor
 		}
 	}
 
+	// Cheat codes garlic / givemeblood: absorb enemy damage before it can knock
+	// the player out. Invincible ignores it completely; unlimited health still
+	// spends it but never lets the bar reach zero.
+	private bool CheatAbsorbsDamage(float energy)
+	{
+		if (CheatCodes.Invincible)
+		{
+			return true;
+		}
+		if (CheatCodes.UnlimitedHealth)
+		{
+			VariableEnergy = Mathf.Max(1f, VariableEnergy - energy);
+			Energy = VariableEnergy;
+			return true;
+		}
+		return false;
+	}
+
 	public void CakeKOEvent(int energy)
 	{
+		if (CheatAbsorbsDamage(energy))
+		{
+			return;
+		}
 		if (!mGettingHit && !mIsJumping && !mIsJumpingHigher && !mIsKO && !Unhittable)
 		{
 			mGettingHit = true;
@@ -3193,6 +3219,10 @@ public class Player : Actor
 
 	public void VomitKOEvent(int energy)
 	{
+		if (CheatAbsorbsDamage(energy))
+		{
+			return;
+		}
 		if (!mGettingHit && !mIsJumping && !mIsJumpingHigher && !mIsKO && !Unhittable)
 		{
 			mGettingHit = true;
@@ -3226,6 +3256,10 @@ public class Player : Actor
 
 	public void SmashEvent(float energy, Vector3 scale)
 	{
+		if (CheatAbsorbsDamage(energy))
+		{
+			return;
+		}
 		if (!Unhittable && (!IsLightsaberEquipped() || (!mIsJumping && !mIsJumpingHigher && !mIsKO && !mIsDead && !Unhittable)))
 		{
 			mInGameGUIViewController.HideMultiplier();
@@ -3291,6 +3325,10 @@ public class Player : Actor
 
 	public void Hit1Event(float energy)
 	{
+		if (CheatAbsorbsDamage(energy))
+		{
+			return;
+		}
 		if (!mIsJumping && !mIsJumpingHigher && !mIsKO && !mIsDead && !Unhittable)
 		{
 			mInGameGUIViewController.HideMultiplier();
@@ -3427,6 +3465,10 @@ public class Player : Actor
 
 	public void Hit2Event(int energy)
 	{
+		if (CheatAbsorbsDamage(energy))
+		{
+			return;
+		}
 		if (!mIsJumping && !mIsJumpingHigher && !mIsKO && !mIsDead)
 		{
 			VariableEnergy -= energy;
@@ -3471,6 +3513,11 @@ public class Player : Actor
 		bool dialogOpen = UICamera.ActiveDialog() != null;
 		bool menuOpen = pauseOpen || deathOpen || dialogOpen;
 		UICamera.gamepadMenuMode = menuOpen;
+		if (!menuOpen)
+		{
+			CheatCodes.ReadInput();
+		}
+		CheatCodes.Update(this);
 		bool left = Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
 		bool right = Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
 		bool up = Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W);

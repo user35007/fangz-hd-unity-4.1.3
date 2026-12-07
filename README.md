@@ -220,8 +220,37 @@ the story movies.
    wordmark in the main menu atlas and written into the exe's icon resources
    after every build (`Assets/Editor/PlayerIcon.cs`). `Build/icon.png` is not
    used: it has a black blob burnt into its bottom-right corner.
+17. **Cheat codes** — eight codes can be typed on the keyboard during a level
+   (see [Cheat codes](#cheat-codes)). They are read from a rolling
+   `Input.inputString` buffer, so any wrong letter simply resets the match and
+   the player's WASD/arrow movement is unaffected. The unlock codes mark the
+   weapons or levels in the save; the toggle codes last for the session and
+   switch off when retyped. A single HUD label at the top of the screen
+   confirms each code and fades out after two seconds.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
+
+## Cheat codes
+
+Type these with the keyboard **while a level is running** (not on a menu or in
+a text box). Matching is case-insensitive; stray letters are ignored, and the
+codes are not listed anywhere in the game UI. A label at the top of the screen
+confirms the code and fades out.
+
+| Code | Effect |
+| --- | --- |
+| `steaktotheheart` | Unlock every weapon in the warehouse |
+| `silverbullet` | Unlimited ammo (toggle) |
+| `garlic` | Invincible: no damage, no knock-out (toggle) |
+| `givemegold` | Unlimited money: coins stay at 999,999 |
+| `givemeblood` | Unlimited health: the health bar stays full (toggle) |
+| `flybynight` | Skip straight to the next level |
+| `teamjacob` | Unlock all ten campaign levels |
+| `bunnyhop` | The jump gauge stays fully charged (toggle) |
+
+Weapon and level unlocks are written to the save. The toggles and the money
+cheat last until the game exits; money is topped up again whenever it would
+drop below 999,999.
 
 ## What was verified
 

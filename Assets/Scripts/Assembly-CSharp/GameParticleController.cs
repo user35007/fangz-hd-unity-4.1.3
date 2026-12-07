@@ -475,6 +475,55 @@ public class GameParticleController : Entity
 		mText.Add("LEVEL UP!", Color.white, 0f);
 	}
 
+	// Confirmation for a typed cheat code. A plain HUD label high above the
+	// character: HUDText stacks and animates entries meant to follow a world
+	// target, which garbles a long fixed message, so this is a single label
+	// that simply fades out.
+	public void ShowCheatText(string text)
+	{
+		if (HUDRoot.go == null)
+		{
+			return;
+		}
+		GameObject gameObject = NGUITools.AddChild(HUDRoot.go);
+		gameObject.name = "Cheat Text";
+		gameObject.transform.localPosition = new Vector3(0f, 264f, 0f);
+		gameObject.transform.localScale = Vector3.one;
+		UILabel uILabel = gameObject.AddComponent<UILabel>();
+		// The LEVEL UP! prefab uses the Hobo Big font, which only carries the
+		// handful of glyphs that phrase needs. The menu's Damaged Goods face has
+		// the full alphabet, so the toast uses that one at the same scale.
+		UIFont uIFont = Resources.Load("materials/ngui fonts/hd/damaged goods/Damaged Goods Font HD", typeof(UIFont)) as UIFont;
+		if (uIFont == null)
+		{
+			HUDText hUDText = ScreenTextLevelUpPrefab.GetComponent<HUDText>();
+			if (hUDText != null)
+			{
+				uIFont = hUDText.font;
+			}
+		}
+		if (uIFont != null)
+		{
+			uILabel.font = uIFont;
+			// UILabel draws glyphs in font pixels, so the transform has to carry
+			// the font's own scale (the same product HUDText uses).
+			float num = (!(uIFont.atlas != null)) ? ((float)uIFont.size) : ((float)uIFont.size * uIFont.atlas.pixelSize);
+			float num2 = num * 1.3f;
+			gameObject.transform.localScale = new Vector3(num2, num2, 1f);
+		}
+		uILabel.pivot = UIWidget.Pivot.Center;
+		uILabel.depth = 1000;
+		uILabel.color = new Color(0.45f, 1f, 0.7f, 1f);
+		uILabel.text = text;
+		TweenAlpha tweenAlpha = gameObject.AddComponent<TweenAlpha>();
+		tweenAlpha.from = 1f;
+		tweenAlpha.to = 0f;
+		tweenAlpha.duration = 1f;
+		tweenAlpha.delay = 2.2f;
+		ObjectDestroyer objectDestroyer = gameObject.AddComponent<ObjectDestroyer>();
+		objectDestroyer.TimeToDestroy = 4.2f;
+	}
+
 	public void Splat(float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, int maxParticles, Vector3 pos, Transform parent, bool inCartoonPlane)
 	{
 		Vector3 zero = Vector3.zero;
