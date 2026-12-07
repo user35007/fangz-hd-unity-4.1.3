@@ -11,7 +11,8 @@ on now; **wishlist** items are agreed but not started.
   to Ogg Theora (`intro.ogv`, `end.ogv`) and a desktop `MovieTexture` player
   (`DesktopMoviePlayer`) now plays them full-screen with audio, letterboxing,
   and skip-on-input for the intro. The intro plays on a fresh save and the
-  outro after the final boss. Verified the intro visually.
+  outro after the final boss. Both were verified visually in the built player:
+  the intro on a fresh save, and the outro after beating Mortok in level 9.
 - [ ] **Desktop options screen (wishlist).**
   Fullscreen/windowed toggle, resolution list, VSync/frame cap, volume, and
   key/pad rebinding, all saved to the profile file.

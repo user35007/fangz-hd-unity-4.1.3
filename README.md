@@ -288,7 +288,8 @@ Two known, harmless export artifacts remain:
 * The intro and ending movies play from the converted `intro.ogv` / `end.ogv`
   files through `DesktopMoviePlayer` (the original `.m4v` files are still in
   `StreamingAssets` for mobile builds). The intro can be skipped with any
-  button or key.
+  button or key. Both were confirmed in the built player: the intro on a fresh
+  save, the ending after the final boss in level 9.
 * The OBB download/expansion check is skipped; the OBB content is already
   merged into the project.
 * Online/telemetry paths degrade gracefully or fail silently without a
