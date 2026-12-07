@@ -21,14 +21,15 @@ on now; **wishlist** items are agreed but not started.
 
 ## UI & text
 
-- [ ] **The reset row on the Options screen looks blurred.** The hand-drawn
-  face used for **RESET SAVE** / **RESET ARMED** is a baked bitmap atlas
-  resampled by NGUI (`UIFont.size` / `mSize`), so its edges are soft next to the
-  crisp baked captions. Rebake the atlas so one atlas pixel maps to one screen
-  pixel at 1920x1080 (measure the final on-screen cap height, then set
-  `SIZE`/`mSize`/`mBase` from it), or raise the bake resolution enough that the
-  downscale still lands on whole pixels. Same treatment for the hand-drawn
-  confirmation box text if it is ever moved off Disgusting Behavior.
+- [x] **The reset row on the Options screen looked blurred.** The hand-drawn
+  atlas was baked at 61 px and drawn at 1.62x, so its edges were magnified
+  while the baked captions stayed sharp. It is now baked at 99 px with `mSize`
+  raised from 32 to 52 (and spacing scaled to match), which keeps the letters
+  exactly the same size on screen while mapping one atlas pixel to one screen
+  pixel. Verified in the options screenshot: the reset label's edge ramp
+  matches the baked `TUTORIAL` label. The hand-drawn confirmation box text
+  still uses the Disgusting Behavior face, so it needs the same treatment only
+  if it is ever moved onto this face.
 
 ## Controller
 
