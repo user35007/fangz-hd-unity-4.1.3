@@ -10,6 +10,19 @@ fonts, shaders, materials) and decompiling the managed assemblies back to C#.
 Script GUIDs in the asset files match the `.meta` files, so MonoBehaviour
 references resolve the same way they did in the original game.
 
+![Fangz HD main menu](Screenshots/main-menu.png)
+
+## Play it
+
+A compiled 64-bit Windows player is on the
+**[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
+(current: `v2.5-windows`). Download both zip files, extract them into the same
+folder (both contain a top-level `FangzHD/` directory) and run
+`FangzHD\FangzHD.exe`.
+
+The buildable project - upgraded to Unity 4.5.4f1 with the desktop port fixes -
+is on the **`unity-4.5`** branch. `main` keeps the pristine 4.1.3f3 export.
+
 ## Requirements
 
 * Unity **4.1.3f3** (the exact editor version recorded in
