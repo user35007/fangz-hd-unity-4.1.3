@@ -19,6 +19,17 @@ on now; **wishlist** items are agreed but not started.
   Show A/X/LB/RB prompts instead of the touch buttons while a pad is active;
   hide the mouse cursor during gameplay.
 
+## UI & text
+
+- [ ] **The reset row on the Options screen looks blurred.** The hand-drawn
+  face used for **RESET SAVE** / **RESET ARMED** is a baked bitmap atlas
+  resampled by NGUI (`UIFont.size` / `mSize`), so its edges are soft next to the
+  crisp baked captions. Rebake the atlas so one atlas pixel maps to one screen
+  pixel at 1920x1080 (measure the final on-screen cap height, then set
+  `SIZE`/`mSize`/`mBase` from it), or raise the bake resolution enough that the
+  downscale still lands on whole pixels. Same treatment for the hand-drawn
+  confirmation box text if it is ever moved off Disgusting Behavior.
+
 ## Controller
 
 - [x] **Scroll the warehouse store with the controller.**
@@ -92,9 +103,10 @@ on now; **wishlist** items are agreed but not started.
   Boot log verified clean of the NullReference, `WWW` error and both messages.
 - [x] Save-game backup/export and a "reset save" option. The profile is now a
   file (`FangzHD_Data\FangzHD.save`); `FangzHD.save.bak` is refreshed on exit
-  and the Options screen has a **RESET SAVE** checkbox that arms a wipe for the
-  next launch (backing the profile up and clearing the old registry copy first).
-  `-restoresave` / `-resetsave` also work.
+  and the Options screen has a **RESET SAVE** checkbox. Confirming the box
+  copies the profile to `.bak`, erases the save and the legacy registry, and
+  restarts the game from stock settings. `-restoresave` / `-resetsave` also
+  work.
 - [ ] **Remove the small white box that appears at start-up.** A white square
   flashes briefly when the player boots (before the intro/menu). Find what
   draws it (likely the `androidLoader`/loading scene, an NGUI panel that starts
@@ -104,11 +116,12 @@ on now; **wishlist** items are agreed but not started.
 
 ## Build & release
 
-- [ ] **Give the player a fitting icon.** The built `FangzHD.exe` still uses
-  Unity's default icon (`ProjectSettings.asset` has `m_BuildTargetIcons: []` and
-  the project ships no `.ico`). Crop a clean Fangz mark (the title-screen logo
-  or a vampire head) into a multi-size `.ico` and set it for StandaloneWindows
-  in Player Settings, so the EXE, taskbar and shortcut show the game.
+- [x] **Give the player a fitting icon.** `Tools/Icon/FangzHD.ico` is composed
+  from the `fangz` wordmark in the main menu atlas (`Build/icon.png` has a
+  black blob in its corner) and `Assets/Editor/PlayerIcon.cs` writes it into
+  the exe's icon resources after every build, since Unity 4.5 has no player
+  icon setting. Verified through `SHGetFileInfo` and the running window's
+  class icon.
 - [ ] **Release automation.** Checked-in `package-release.ps1` that builds,
   packs, hashes and creates the GitHub release; assert `resources.assets`
   stays below 2^31 bytes.

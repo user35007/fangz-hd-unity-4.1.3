@@ -10,6 +10,10 @@ shaders, materials) and decompiling the managed assemblies back to C#. Script
 GUIDs in the asset files match the `.meta` files, so MonoBehaviour references
 resolve the same way they did in the original game.
 
+![Fangz HD main menu](Screenshots/main-menu.png)
+
+*The 64-bit Windows player at 1920x1080.*
+
 ## Branches
 
 | Branch | Editor | State |
@@ -71,7 +75,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.4-windows`). Download both zip files and extract them into the same
+(`v2.5-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -206,11 +210,16 @@ the story movies.
    existing registry saves are picked up as the profile loads and written into
    the file on the first save or exit. `PlayerSave` keeps `FangzHD.save.bak` up
    to date on exit, the Options screen gains a **RESET SAVE** checkbox that
-   asks for confirmation and then arms a wipe for the next launch (write
-   backup, wipe profile and legacy registry data, then start from stock
-   settings), `-restoresave` / `-resetsave` work at launch, and losing window
-   focus opens the pause menu instead of leaving the level running behind
-   another window.
+   asks for confirmation and, on **YES**, copies the profile to the `.bak`,
+   erases the save file and the legacy registry copy on the spot and restarts
+   the game from stock settings, `-restoresave` / `-resetsave` work at launch,
+   and losing window focus opens the pause menu instead of leaving the level
+   running behind another window.
+16. **Player icon** — Unity 4.5 has no player-icon setting for standalone
+   builds, so `Tools/Icon/FangzHD.ico` is composed from the clean `fangz`
+   wordmark in the main menu atlas and written into the exe's icon resources
+   after every build (`Assets/Editor/PlayerIcon.cs`). `Build/icon.png` is not
+   used: it has a black blob burnt into its bottom-right corner.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -230,13 +239,11 @@ the story movies.
   (261 values, checked against the registry) and `-restoresave` puts it back
   from `.bak`. The Options **RESET SAVE** checkbox opens an in-game
   confirmation box (**NO** selected by default); **NO** leaves the profile
-  alone, while **YES** arms `FangzHD.reset`. The next launch copies the
-  pre-reset profile to `.bak`, wipes the save file and the legacy registry,
-  starts from stock data, and does not refresh the `.bak` on exit. Verified
-  end to end with the pad: the confirmation box appears and the marker is only
-  written after **YES**; the reset launch logs `[PlayerSave] Pending reset
-  applied`, changes 188 profile values, and leaves the `.bak` byte-identical
-  to the pre-reset file.
+  alone, while **YES** copies the pre-reset profile to `.bak`, erases the save
+  file and the legacy registry data, and restarts the game from stock data.
+  Verified end to end with the pad: the box appears, **NO** cancels, and
+  **YES** logs `[PlayerSave] Profile erased on request`, keeps the old
+  progress in `.bak` and brings up a fresh instance with the marker consumed.
 
 Two known, harmless export artifacts remain:
 
