@@ -75,6 +75,25 @@ public class NewWarehouseViewController : Entity, IGUI
 		UIEventListener uIEventListener2 = UIEventListener.Get(GoButton);
 		uIEventListener2.onClick = (UIEventListener.VoidDelegate)Delegate.Combine(uIEventListener2.onClick, new UIEventListener.VoidDelegate(GoButtonClick));
 		mStoreWeapons = GetComponentsInChildren<StoreWeapon>();
+		FitWeaponPrices();
+	}
+
+	// A focused card scales its contents up by 5% about its centre, which pushes
+	// the right-hand price column against the store frame and cuts the last
+	// digit off a five-digit price. Nudge every weapon price column left (the
+	// coin and the stat icons move with it) so the focused row still fits at
+	// 16:9 and 4:3.
+	private void FitWeaponPrices()
+	{
+		Vector3 offset = new Vector3(-18f, 0f, 0f);
+		StoreWeapon[] weapons = GetComponentsInChildren<StoreWeapon>(true);
+		foreach (StoreWeapon weapon in weapons)
+		{
+			if (weapon.WeaponPriceContainer != null)
+			{
+				weapon.WeaponPriceContainer.transform.localPosition += offset;
+			}
+		}
 	}
 
 	public new IEnumerator Start()

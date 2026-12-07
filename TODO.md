@@ -68,10 +68,13 @@ on now; **wishlist** items are agreed but not started.
   gameplay and is not a general menu-back button; the pause menu is the one
   exception, where `PadMenuButton.PressedToResume()` lets B resume the level
   (Escape/Back/Start keep working everywhere).
-- [ ] **Fit the price inside the warehouse scroll box.** The scroll viewport is
-  slightly too narrow for the right-hand price/button column on some cards, so
-  the price text is clipped or sits against the edge. Widen (or re-anchor) the
-  scroll box so every BUY/UPGRADE row shows its full price at 16:9 and 4:3.
+- [x] **Fit the price inside the warehouse scroll box.** A focused card scales
+  its contents up by 5%, which pushed the right-hand price column against the
+  scroll frame; five-digit prices lost their last digit. Every weapon price
+  column (coin and required-stat icons move with it) is now nudged 18 UI units
+  left, so the focused row keeps its full price inside the frame at 16:9 and
+  4:3. Verified in the pad-driven store capture at 1920x1080 and in the
+  equivalent 1440x1080 crop.
 - [ ] **Menu navigation polish.** Wrap-around at edges, faster repeat when a
   direction is held, and remember the selection per screen.
 - [ ] **Rumble (wishlist).** XInput P/Invoke for hit/shoot feedback; Unity 4.5
