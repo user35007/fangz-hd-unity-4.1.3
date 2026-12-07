@@ -54,6 +54,14 @@ public class SettingsViewController : Entity
 
 	private bool mShotTaken;
 
+	private static UIFont mDisgustingFont;
+
+	private static bool mDisgustingFontResolved;
+
+	private static UIFont mHandDrawnFont;
+
+	private static bool mHandDrawnFontResolved;
+
 	private void OnEnable()
 	{
 		if (mResetCheckbox == null)
@@ -321,7 +329,7 @@ public class SettingsViewController : Entity
 	{
 		Transform panel = checkbox.transform.parent.parent;
 		Transform cloudLabel = FindChild(panel, "Sprite (CloudSync)");
-		UILabel label = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel);
+		UILabel label = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel, FindHandDrawnFont());
 		if (label == null)
 		{
 			return;
@@ -335,8 +343,8 @@ public class SettingsViewController : Entity
 			left = cloudLabel.localPosition.x - cloudLabel.localScale.x * 0.5f;
 		}
 		label.pivot = UIWidget.Pivot.Left;
-		label.transform.localPosition = new Vector3(left, y, z);
-		label.text = (pending ? "RESET ON LAUNCH" : "RESET SAVE");
+		label.transform.localPosition = new Vector3(left, y + 4f, z);
+		label.text = (pending ? "RESET ARMED" : "RESET SAVE");
 		mResetLabel = label;
 	}
 
@@ -344,7 +352,7 @@ public class SettingsViewController : Entity
 	{
 		if (mResetLabel != null)
 		{
-			mResetLabel.text = (pending ? "RESET ON LAUNCH" : "RESET SAVE");
+			mResetLabel.text = (pending ? "RESET ARMED" : "RESET SAVE");
 		}
 	}
 
@@ -407,7 +415,7 @@ public class SettingsViewController : Entity
 			title.depth = 120;
 			title.text = "RESET SAVE?";
 			title.transform.localScale = new Vector3(34f, 34f, 1f);
-			title.transform.localPosition = new Vector3(x, y + 52f, textZ);
+			title.transform.localPosition = new Vector3(x, y + 58f, textZ);
 			ApplyDialogMaterial(title);
 		}
 		UILabel warning = CreateMenuLabel(root.transform);
@@ -418,7 +426,7 @@ public class SettingsViewController : Entity
 			warning.lineWidth = 560;
 			warning.maxLineCount = 1;
 			warning.transform.localScale = new Vector3(22f, 22f, 1f);
-			warning.transform.localPosition = new Vector3(x, y + 8f, textZ);
+			warning.transform.localPosition = new Vector3(x, y - 2f, textZ);
 			ApplyDialogMaterial(warning);
 		}
 		// No sits on the left so the pad's default pick is the safe answer.
@@ -650,7 +658,7 @@ public class SettingsViewController : Entity
 			label.depth = 120;
 			label.text = caption;
 			label.transform.localScale = new Vector3(26f, 26f, 1f);
-			label.transform.localPosition = new Vector3(0f, 15f, -12f);
+			label.transform.localPosition = new Vector3(0f, 25f, -12f);
 			ApplyDialogMaterial(label);
 		}
 		if (pill != null)
@@ -665,7 +673,7 @@ public class SettingsViewController : Entity
 
 	// Clones a working menu label (this screen draws all of its own wording as
 	// sprites) and sizes it like the other captions.
-	private UILabel CreateMenuLabel(Transform parent)
+	private UILabel CreateMenuLabel(Transform parent, UIFont fontOverride = null)
 	{
 		UILabel proto = null;
 		UILabel[] labels = Resources.FindObjectsOfTypeAll(typeof(UILabel)) as UILabel[];
@@ -704,7 +712,7 @@ public class SettingsViewController : Entity
 		go.transform.localRotation = Quaternion.identity;
 		go.transform.localScale = new Vector3(32f, 32f, 1f);
 		UILabel label = go.GetComponent<UILabel>();
-		UIFont menuFont = FindMenuFont();
+		UIFont menuFont = ((fontOverride != null) ? fontOverride : FindDisgustingFont());
 		if (menuFont != null)
 		{
 			label.font = menuFont;
@@ -735,6 +743,51 @@ public class SettingsViewController : Entity
 			mDialogMaterial = new Material(label.font.material);
 		}
 		label.material = mDialogMaterial;
+	}
+
+	// The hand drawn face supplied for this port covers the row captions but not
+	// the question mark or B, so the confirmation box keeps Disgusting Behavior.
+	private static UIFont FindHandDrawnFont()
+	{
+		if (mHandDrawnFontResolved)
+		{
+			return mHandDrawnFont;
+		}
+		mHandDrawnFontResolved = true;
+		GameObject prefab = Resources.Load("materials/ngui fonts/hd/fangz hand drawn/FangzHD Hand Drawn Font HD") as GameObject;
+		if (prefab != null)
+		{
+			mHandDrawnFont = prefab.GetComponent<UIFont>();
+		}
+		if (mHandDrawnFont == null)
+		{
+			mHandDrawnFont = FindDisgustingFont();
+		}
+		return mHandDrawnFont;
+	}
+
+	// The menu captions are drawn in Disgusting Behavior, the ragged face the
+	// original artists baked into the options artwork. NGUI 3.0.7 only reads
+	// bitmap fonts, so the TTF was rasterised into a UIFont prefab under
+	// Resources (see Tools/Fonts). Fall back to the old Damaged Goods face if
+	// the atlas is missing.
+	private static UIFont FindDisgustingFont()
+	{
+		if (mDisgustingFontResolved)
+		{
+			return mDisgustingFont;
+		}
+		mDisgustingFontResolved = true;
+		GameObject prefab = Resources.Load("materials/ngui fonts/hd/disgusting behavior/Disgusting Behavior Font HD") as GameObject;
+		if (prefab != null)
+		{
+			mDisgustingFont = prefab.GetComponent<UIFont>();
+		}
+		if (mDisgustingFont == null)
+		{
+			mDisgustingFont = FindMenuFont();
+		}
+		return mDisgustingFont;
 	}
 
 	// The menu captions are drawn in Damaged Goods, not the cleaner DG face
