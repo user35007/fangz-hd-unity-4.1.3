@@ -3208,6 +3208,7 @@ public class Player : Actor
 		}
 		if (!mGettingHit && !mIsJumping && !mIsJumpingHigher && !mIsKO && !Unhittable)
 		{
+			PadRumble.Hit(energy);
 			mGettingHit = true;
 			VariableEnergy -= energy;
 			Energy = VariableEnergy;
@@ -3225,6 +3226,7 @@ public class Player : Actor
 		}
 		if (!mGettingHit && !mIsJumping && !mIsJumpingHigher && !mIsKO && !Unhittable)
 		{
+			PadRumble.Hit(energy);
 			mGettingHit = true;
 			VariableEnergy -= energy;
 			Energy = VariableEnergy;
@@ -3262,6 +3264,7 @@ public class Player : Actor
 		}
 		if (!Unhittable && (!IsLightsaberEquipped() || (!mIsJumping && !mIsJumpingHigher && !mIsKO && !mIsDead && !Unhittable)))
 		{
+			PadRumble.Hit(energy);
 			mInGameGUIViewController.HideMultiplier();
 			mTransform.localScale = scale;
 			VariableEnergy -= energy;
@@ -3331,6 +3334,7 @@ public class Player : Actor
 		}
 		if (!mIsJumping && !mIsJumpingHigher && !mIsKO && !mIsDead && !Unhittable)
 		{
+			PadRumble.Hit(energy);
 			mInGameGUIViewController.HideMultiplier();
 			VariableEnergy -= energy;
 			Energy = VariableEnergy;
@@ -3471,6 +3475,7 @@ public class Player : Actor
 		}
 		if (!mIsJumping && !mIsJumpingHigher && !mIsKO && !mIsDead)
 		{
+			PadRumble.Hit(energy);
 			VariableEnergy -= energy;
 			Energy = VariableEnergy;
 			AudioController.Play("Grunt");
@@ -3496,6 +3501,7 @@ public class Player : Actor
 
 	private void OnDisable()
 	{
+		PadRumble.Stop();
 		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
 		{
 			UICamera.gamepadMenuMode = true;
@@ -3508,6 +3514,7 @@ public class Player : Actor
 		{
 			return;
 		}
+		PadRumble.Update();
 		bool pauseOpen = Time.timeScale < 0.01f;
 		bool deathOpen = mInGameGUIViewController != null && mInGameGUIViewController.DeathMenu != null && mInGameGUIViewController.DeathMenu.activeSelf;
 		bool dialogOpen = UICamera.ActiveDialog() != null;

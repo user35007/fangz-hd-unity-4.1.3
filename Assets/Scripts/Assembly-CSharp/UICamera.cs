@@ -1710,6 +1710,22 @@ public class UICamera : MonoBehaviour
 
 	private static void RunPadCommand(string command)
 	{
+		// Diagnostic only: fire a test pulse so the rumble path can be checked
+		// without waiting for an enemy to bite. "hurt" runs the real hit code.
+		if (command == "rumble")
+		{
+			PadRumble.Hit(10);
+			return;
+		}
+		if (command == "hurt")
+		{
+			Player player = (Player)UnityEngine.Object.FindObjectOfType(typeof(Player));
+			if (player != null)
+			{
+				player.Hit2Event(10);
+			}
+			return;
+		}
 		if (command == "a" || command == "click")
 		{
 			if (mSel == null || mPadTargets.IndexOf(mSel) < 0)

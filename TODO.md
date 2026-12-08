@@ -78,8 +78,11 @@ on now; **wishlist** items are agreed but not started.
   equivalent 1440x1080 crop.
 - [ ] **Menu navigation polish.** Wrap-around at edges, faster repeat when a
   direction is held, and remember the selection per screen.
-- [ ] **Rumble (wishlist).** XInput P/Invoke for hit/shoot feedback; Unity 4.5
-  has no built-in pad rumble API.
+- [x] **Rumble.** `PadRumble` calls XInput's `XInputSetState` (loaded at
+  runtime from `xinput1_3.dll`, `xinput1_4.dll` or `xinput9_1_0.dll`, since
+  Unity 4.5 has no vibration API). Every hit Frank actually takes pulses both
+  motors for about a quarter of a second, a little stronger and longer for
+  bigger bites. Invincibility absorbs the hit before it lands, so no rumble.
 - [ ] **Hot-plug / reconnect.** Fall back to keyboard when no pad is present.
 
 ## Cheats

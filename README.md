@@ -230,6 +230,12 @@ the story movies.
    weapons or levels in the save; the toggle codes last for the session and
    switch off when retyped. A single HUD label at the top of the screen
    confirms each code and fades out after two seconds.
+18. **Pad rumble** — Unity 4.5 has no vibration API, so `PadRumble` loads
+   `XInputSetState` from whichever XInput DLL the system has (`xinput1_3.dll`,
+   `xinput1_4.dll` or `xinput9_1_0.dll`) and pulses both motors whenever Frank
+   takes a hit. The pulse strength and length scale a little with the damage,
+   and it fades out over about a quarter of a second. If XInput is missing the
+   game runs normally without rumble.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
@@ -333,10 +339,13 @@ Two known, harmless export artifacts remain:
   Back/Forward arrows on the level map and warehouse screens. In the warehouse
   the store list scrolls one card per up/down press and follows the focus, in
   both directions; cards you cannot buy yet still highlight so the list can be
-  scrolled all the way to the bottom. Text boxes advance with **A**.
+  scrolled all the way to the bottom. Text boxes advance with **A**. When Frank
+  is hit the pad rumbles, harder for bigger bites.
 * Gamepad support was added for the desktop build: the pad is read through
   `Input.GetAxis` / `Input.GetKey` and drives the same `DirectionWheel` and
-  `DragSpin` code the touch controls use.
+  `DragSpin` code the touch controls use. Rumble is not part of Unity 4.5, so
+  `PadRumble` calls the system XInput DLL directly and pulses both motors for
+  each hit the player actually takes.
 
 ## What is in the project
 
