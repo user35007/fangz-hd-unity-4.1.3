@@ -22,20 +22,17 @@ on now; **wishlist** items are agreed but not started.
 
 ## UI & text
 
-- [x] **The reset row on the Options screen looked blurred.** The hand-drawn
-  atlas was baked at 61 px and drawn at 1.62x, so its edges were magnified
-  while the baked captions stayed sharp. It is now baked at 99 px with `mSize`
-  raised from 32 to 52 (and spacing scaled to match), which keeps the letters
-  exactly the same size on screen while mapping one atlas pixel to one screen
-  pixel. Verified in the options screenshot: the reset label's edge ramp
-  matches the baked `TUTORIAL` label. The row was also oversized: it was drawn
-  at the 32x scale of a cloned caption (a 73 px cap at 1080p), and now uses
-  21.6x to match the supplied reference lettering (a 49 px cap). The supplied
-  art also sets the leading `R` a third larger (65 px), so the label is split
-  into two captions and the initial is drawn at 28.65x with both baselines
-  lined up. The hand-drawn confirmation box text still uses the Disgusting
-  Behavior face, so it needs the same treatment only if it is ever moved onto
-  this face.
+- [x] **The reset row on the Options screen did not match the supplied art.**
+  It is now a single `UITexture` built from the keyed-out copy of the supplied
+  art (`Assets\Resources\materials\ui\reset save row.png`), drawn at one art
+  pixel per screen pixel so its ink is the supplied 452x88 at 1080p.
+  The art's 44 px left margin and 34.5 px body offset are removed from the
+  placement, putting the words at the caption column on the `TUTORIAL`
+  baseline (a 49 px body, 65 px `R` and the tall swashed `A`). The wording is
+  baked, so the old `"R"` + `"ESET SAVE"`/`"ESET ARMED"` font labels are gone;
+  ticking the box still opens the confirmation dialog immediately. The
+  confirmation box text still uses the Disgusting Behavior face, so it needs
+  the same treatment only if it is ever moved onto the hand-drawn face.
 
 ## Controller
 

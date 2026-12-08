@@ -28,8 +28,6 @@ public class SettingsViewController : Entity
 
 	private GameObject mResetCheckbox;
 
-	private UILabel mResetLabel;
-
 	private GameObject mResetDialog;
 
 	private GameObject mResetYes;
@@ -100,9 +98,7 @@ public class SettingsViewController : Entity
 		WeaponCheckbox.GetComponent<UICheckbox>().isChecked = DataManager.Instance.AutoWeapon;
 		if (mResetCheckbox != null)
 		{
-			bool pending = PlayerSave.ResetPending;
-			mResetCheckbox.GetComponent<UICheckbox>().isChecked = pending;
-			SetResetLabel(pending);
+			mResetCheckbox.GetComponent<UICheckbox>().isChecked = PlayerSave.ResetPending;
 		}
 		// Diagnostics helper: -uishot grabs a picture once the options screen
 		// has settled, so new controls can be checked without a second device.
@@ -318,58 +314,56 @@ public class SettingsViewController : Entity
 		}
 		UIEventListener.Get(clone).onClick = ResetCheckboxClick;
 		mResetCheckbox = clone;
-		CreateResetLabel(clone, pending);
+		CreateResetLabel(clone);
 	}
 
-	// Puts a runtime label where the (hidden) Cloud Sync caption sits, so the
-	// row matches the other checkbox rows on this screen. The label is
-	// left-aligned at the same place their baked words start, otherwise the
-	// wider text would run back over the checkbox.
-	private void CreateResetLabel(GameObject checkbox, bool pending)
+	// Draws the supplied "RESET SAVE" art where the (hidden) Cloud Sync caption
+	// sits. The words are one texture rather than typed text because the
+	// reference lettering is hand drawn with irregular sizes and baselines (the
+	// R, A and the small body letters all differ), which a font cannot match.
+	// The wording is fixed, so the old "ESET ARMED" variant is gone: ticking the
+	// box opens the confirmation dialog right away.
+	private void CreateResetLabel(GameObject checkbox)
 	{
 		Transform panel = checkbox.transform.parent.parent;
 		Transform cloudLabel = FindChild(panel, "Sprite (CloudSync)");
-		UIFont font = FindHandDrawnFont();
-		UILabel initial = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel, font);
-		UILabel label = CreateMenuLabel(cloudLabel != null ? cloudLabel.parent : panel, font);
-		if (initial == null || label == null)
+		Transform parent = cloudLabel != null ? cloudLabel.parent : panel;
+		Texture2D art = Resources.Load("materials/ui/reset save row", typeof(Texture2D)) as Texture2D;
+		if (art == null)
 		{
 			return;
 		}
-		float y = ((cloudLabel == null) ? -236.52f : cloudLabel.localPosition.y);
+		GameObject go = new GameObject("Reset save label");
+		go.layer = parent.gameObject.layer;
+		go.transform.parent = parent;
+		go.transform.localRotation = Quaternion.identity;
+		UITexture texture = go.AddComponent<UITexture>();
+		// Unlit/Texture ignores alpha, so take the transparent shader from the
+		// caption face's material instead of Shader.Find, which does not see
+		// this shader in a player build.
+		UIFont font = FindHandDrawnFont();
+		if (font == null || font.material == null)
+		{
+			UnityEngine.Object.Destroy(go);
+			return;
+		}
+		texture.shader = font.material.shader;
+		texture.mainTexture = art;
+		texture.pivot = UIWidget.Pivot.Center;
+		texture.depth = 30;
+		// The menu is authored at UIRoot's 640 px reference height, which this
+		// screen draws at 1080/640 = 1.6875 px per unit. Drawing the art at
+		// 1 art pixel per screen pixel keeps its ink at the supplied 452x88,
+		// so the local size is simply the texture size divided by that scale.
+		const float pixelScale = 1.6875f;
+		texture.transform.localScale = new Vector3(538f / pixelScale, 157f / pixelScale, 1f);
 		float z = ((cloudLabel == null) ? -193.23053f : cloudLabel.localPosition.z);
-		float left = 47f;
-		if (cloudLabel != null)
-		{
-			// Sprite labels store their pixel size in the transform scale.
-			left = cloudLabel.localPosition.x - cloudLabel.localScale.x * 0.5f;
-		}
-		// The supplied row art draws the initial a third larger than the rest
-		// of the words, so the R gets its own label: 21.6x is the 49 px body
-		// height at 1080p, 28.65x makes the R 65 px tall like the reference.
-		const float bodyScale = 21.6f;
-		const float initialScale = 28.65f;
-		initial.pivot = UIWidget.Pivot.Left;
-		initial.transform.localScale = new Vector3(initialScale, initialScale, 1f);
-		initial.text = "R";
-		label.pivot = UIWidget.Pivot.Left;
-		label.transform.localScale = new Vector3(bodyScale, bodyScale, 1f);
-		// Both captions share the font, so matching the line boxes keeps the
-		// baselines together even though the initial is taller.
-		float drop = 0.5f - (float)font.bmFont.baseOffset / (float)font.bmFont.charSize;
-		initial.transform.localPosition = new Vector3(left, y + 4f + drop * (bodyScale - initialScale), z);
-		float initialWidth = font.CalculatePrintedSize("R", initial.supportEncoding, initial.symbolStyle).x * initialScale;
-		label.transform.localPosition = new Vector3(left + initialWidth, y + 4f, z);
-		label.text = (pending ? "ESET ARMED" : "ESET SAVE");
-		mResetLabel = label;
-	}
-
-	private void SetResetLabel(bool pending)
-	{
-		if (mResetLabel != null)
-		{
-			mResetLabel.text = (pending ? "ESET ARMED" : "ESET SAVE");
-		}
+		float left = ((cloudLabel == null) ? 47f : cloudLabel.localPosition.x - cloudLabel.localScale.x * 0.5f);
+		// The art has 44 px of empty space on its left and its body sits 34.5 px
+		// below the canvas middle. Those offsets are removed so the ink starts
+		// at the caption column and the words rest on the same baseline as the
+		// other rows instead of hanging below the checkbox.
+		texture.transform.localPosition = new Vector3(left + 225f / pixelScale, -229.87f, z);
 	}
 
 	private void ResetCheckboxClick(GameObject go)
@@ -389,7 +383,6 @@ public class SettingsViewController : Entity
 		// Unticking is only reachable if the box was dismissed some other way,
 		// so treat it as a cancel.
 		PlayerSave.SetResetPending(false);
-		SetResetLabel(false);
 		Debug.Log("[Reset] reset cancelled");
 		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
 		{
@@ -483,14 +476,12 @@ public class SettingsViewController : Entity
 			// values in memory, so the game is restarted from the clean profile.
 			PlayerSave.EraseNow();
 			SetResetChecked(false);
-			SetResetLabel(false);
 			Debug.Log("[Reset] profile erased");
 		}
 		else
 		{
 			PlayerSave.SetResetPending(false);
 			SetResetChecked(false);
-			SetResetLabel(false);
 			Debug.Log("[Reset] reset cancelled");
 		}
 		UnityEngine.Object.Destroy(mResetDialog);
