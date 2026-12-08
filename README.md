@@ -243,9 +243,11 @@ the story movies.
    Because a finger on the touch direction wheel stays down while a click is
    gone in an instant, two details matter on desktop. The held direction is
    re-asserted every frame, so Frank keeps walking after an attack, jump or hit
-   instead of stopping until the key is released and pressed again; and a click
-   that lands while a shot or swing is still playing is buffered and replayed
-   when he can act, instead of being swallowed. Releasing the key (or opening a
+   instead of stopping until the key is released and pressed again; and clicks
+   that land while a shot or swing is still playing are queued (two at a time)
+   and replayed as soon as he can act, instead of being swallowed — handy with
+   the shotgun, whose reload cycle makes fast clicking easy to outrun.
+   Releasing the key (or opening a
    menu) reliably stops him, including mid-swing. Mouse buttons are also read
    straight from Win32 (`GetAsyncKeyState`) while the game window has focus, so
    a click still counts if Unity's own mouse state drops it.

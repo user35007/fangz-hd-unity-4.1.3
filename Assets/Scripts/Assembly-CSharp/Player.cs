@@ -930,12 +930,20 @@ public class Player : Actor
 
 	private bool DesktopAttackPress()
 	{
+		WeaponType weaponType = AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType;
+		if (weaponType == WeaponType.FirearmSingleShot && mDataManager.GetWeapon(mWeaponBeingUsed).CurrentAmmo <= 0)
+		{
+			// Empty magazine: the tap only plays the dry sound and may auto-switch,
+			// so let it through once instead of retrying every frame.
+			AttackButtonPressed(base.gameObject, true);
+			return true;
+		}
 		bool wasBusy = DesktopAttackBusy();
 		bool wasAttacking = mIsAttacking;
 		bool wasAirAttacking = mIsAirAttacking;
 		float previousHitTime = mLastTimeHitButtonPressed;
 		AttackButtonPressed(base.gameObject, true);
-		switch (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType)
+		switch (weaponType)
 		{
 		case WeaponType.FirearmSingleShot:
 			return mLastTimeHitButtonPressed != previousHitTime;
@@ -3534,7 +3542,7 @@ public class Player : Actor
 
 	private bool mDesktopPadAttack;
 
-	private float mDesktopAttackBufferedAt;
+	private readonly Queue<float> mDesktopAttackClicks = new Queue<float>();
 
 	private bool mDesktopWheelStopping;
 
@@ -3596,6 +3604,7 @@ public class Player : Actor
 		bool canMove = !DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f);
 		if (menuOpen)
 		{
+			mDesktopAttackClicks.Clear();
 			if (mDesktopWheelPressed)
 			{
 				mDesktopWheelPressed = false;
@@ -3703,14 +3712,21 @@ public class Player : Actor
 			mDesktopPadAttack = attackPressed;
 			if (attackPressed)
 			{
-				// Remember the click for a moment in case the weapon is still
-				// shooting or swinging and swallows this press. A finger on the
-				// touch button simply stays "down", a mouse click is gone in an
-				// instant, so without this a click during an animation is lost.
-				mDesktopAttackBufferedAt = Time.time;
-				if (DesktopAttackPress())
+				// Remember the click. A finger on the touch attack button simply
+				// stays down while the weapon cycles, but a mouse click is gone in
+				// an instant, so a click during a shot or swing would be lost.
+				// WeaponShift's own type check is cheaper than a switch here.
+				if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType == WeaponType.FirearmContinuousShot)
 				{
-					mDesktopAttackBufferedAt = 0f;
+					DesktopAttackPress();
+				}
+				else
+				{
+					if (mDesktopAttackClicks.Count >= 2)
+					{
+						mDesktopAttackClicks.Dequeue();
+					}
+					mDesktopAttackClicks.Enqueue(Time.time);
 				}
 			}
 			else
@@ -3718,24 +3734,27 @@ public class Player : Actor
 				AttackButtonPressed(base.gameObject, false);
 			}
 		}
-		if (mDesktopAttackBufferedAt > 0f)
+		// Replay queued clicks as soon as the weapon can act again: one attack per
+		// frame, dropped when it is older than a full shotgun-style reload cycle.
+		while (mDesktopAttackClicks.Count > 0)
 		{
-			if (DesktopAttackBusy())
+			float clickTime = mDesktopAttackClicks.Peek();
+			if (Time.time - clickTime > 3f)
 			{
-				if (Time.time - mDesktopAttackBufferedAt > 0.75f)
-				{
-					mDesktopAttackBufferedAt = 0f;
-				}
+				mDesktopAttackClicks.Dequeue();
+				continue;
 			}
-			else if (DesktopAttackPress())
+			if (DesktopAttackBusy() || !DesktopAttackPress())
 			{
-				mDesktopAttackBufferedAt = 0f;
-				AttackButtonPressed(base.gameObject, false);
+				break;
 			}
-			else if (Time.time - mDesktopAttackBufferedAt > 0.75f)
+			if (UICamera.padDiagnostics)
 			{
-				mDesktopAttackBufferedAt = 0f;
+				Debug.Log("PAD ATTACK queued x" + mDesktopAttackClicks.Count + " after " + (Time.time - clickTime).ToString("F2") + "s");
 			}
+			mDesktopAttackClicks.Dequeue();
+			AttackButtonPressed(base.gameObject, false);
+			break;
 		}
 		if (mWeaponShift != null && mWeaponShift.gameObject.activeInHierarchy && !DontAnswerToInput)
 		{
