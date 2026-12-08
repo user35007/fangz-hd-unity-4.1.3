@@ -101,18 +101,16 @@ on now; **wishlist** items are agreed but not started.
   - `flybynight` - skip to the next level
   - `teamjacob` - unlock all levels
   - `bunnyhop` - jump stays fully charged (toggle)
-- [ ] **Hidden cheats menu (wishlist).**
-  A screen that is not shown in normal navigation, opened with a secret
-  button/key sequence on the title screen (or a launch flag). Planned toggles:
-  - unlock all levels / mark campaign complete
-  - add coins and XP
-  - unlock and equip every weapon
-  - invincibility / one-hit kills
-  - freeze timer / infinite time
-  - skip to any level or sub-level
-  - reset progress (with confirmation)
-  Cheats should be off by default, survive only in the save when explicitly
-  enabled, and be labelled so they cannot be mistaken for normal progress.
+- [x] ~~**Hidden cheats menu (wishlist).**~~ Not needed: the typed cheat codes
+  above already cover cheats without adding a hidden UI screen.
+- [ ] **More typed cheat codes (wishlist).**
+  Extra typed codes to add to `CheatCodes`:
+  - one-hit kills (toggle)
+  - unlimited Special Move / brain meter (toggle)
+  - kill all enemies on screen / clear wave
+  - max player stats (Strength, Speed, Stamina)
+  - max upgrade all owned weapons
+  - super speed (toggle)
 
 ## Stability & correctness
 
