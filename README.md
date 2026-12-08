@@ -246,7 +246,15 @@ the story movies.
    instead of stopping until the key is released and pressed again; and a click
    that lands while a shot or swing is still playing is buffered and replayed
    when he can act, instead of being swallowed. Releasing the key (or opening a
-   menu) reliably stops him, including mid-swing.
+   menu) reliably stops him, including mid-swing. Mouse buttons are also read
+   straight from Win32 (`GetAsyncKeyState`) while the game window has focus, so
+   a click still counts if Unity's own mouse state drops it.
+
+   Laptop touchpads are a special case: Windows (and most Synaptics/ELAN
+   drivers) ignore touchpad taps for as long as a key is held, to stop palms
+   clicking while typing. That suppression happens before the game ever sees
+   the click, so use the pad's physical button (press the pad down), set the
+   touchpad sensitivity to most sensitive, or attack with the `,` key instead.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 

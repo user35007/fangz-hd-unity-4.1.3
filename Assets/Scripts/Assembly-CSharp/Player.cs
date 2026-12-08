@@ -3679,22 +3679,26 @@ public class Player : Actor
 			}
 			return;
 		}
-		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0) || Input.GetKey(KeyCode.Period) || Input.GetMouseButton(1);
+		bool unityLeftButton = Input.GetMouseButton(0);
+		bool unityRightButton = Input.GetMouseButton(1);
+		bool leftButton = unityLeftButton || DesktopMouse.LeftHeld;
+		bool rightButton = unityRightButton || DesktopMouse.RightHeld;
+		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0) || Input.GetKey(KeyCode.Period) || rightButton;
 		if (jumpPressed != mDesktopPadJump)
 		{
 			if (UICamera.padDiagnostics)
 			{
-				Debug.Log("PAD JUMP " + jumpPressed);
+				Debug.Log("PAD JUMP " + jumpPressed + (jumpPressed && !unityRightButton ? " (win32)" : string.Empty));
 			}
 			mDesktopPadJump = jumpPressed;
 			JumpButtonPressed(base.gameObject, jumpPressed);
 		}
-		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1) || Input.GetKey(KeyCode.Comma) || Input.GetMouseButton(0);
+		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1) || Input.GetKey(KeyCode.Comma) || leftButton;
 		if (attackPressed != mDesktopPadAttack)
 		{
 			if (UICamera.padDiagnostics)
 			{
-				Debug.Log("PAD ATTACK " + attackPressed);
+				Debug.Log("PAD ATTACK " + attackPressed + (attackPressed && !unityLeftButton ? " (win32)" : string.Empty));
 			}
 			mDesktopPadAttack = attackPressed;
 			if (attackPressed)
