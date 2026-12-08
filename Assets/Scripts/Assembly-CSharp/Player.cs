@@ -923,6 +923,15 @@ public class Player : Actor
 		}
 	}
 
+	private void EnqueueDesktopClick()
+	{
+		if (mDesktopAttackClicks.Count >= 2)
+		{
+			mDesktopAttackClicks.Dequeue();
+		}
+		mDesktopAttackClicks.Enqueue(Time.time);
+	}
+
 	private bool DesktopAttackBusy()
 	{
 		return mIsAttacking || mIsFiring || mIsAirAttacking || mIsJumping || mIsJumpingHigher || mIsHit || mIsKO || mIsDead || mIsProcessingWeaponChangeRequest || WeaponChanged || DontAnswerToInput;
@@ -3688,50 +3697,85 @@ public class Player : Actor
 			}
 			return;
 		}
+		WeaponType desktopWeaponType = AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType;
 		bool unityLeftButton = Input.GetMouseButton(0);
 		bool unityRightButton = Input.GetMouseButton(1);
 		bool leftButton = unityLeftButton || DesktopMouse.LeftHeld;
 		bool rightButton = unityRightButton || DesktopMouse.RightHeld;
-		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0) || Input.GetKey(KeyCode.Period) || rightButton;
+		// Touchpad buttons on some laptops only arrive as window messages; a click
+		// that is pressed and released between two frames is never "held", so count
+		// the message downs as clicks. Unity's own state drives real mice.
+		int leftClicks = DesktopMouse.TakeLeftClicks();
+		int rightClicks = DesktopMouse.TakeRightClicks();
+		if (!DesktopMouse.HookActive)
+		{
+			if (Input.GetMouseButtonDown(0))
+			{
+				leftClicks++;
+			}
+			if (Input.GetMouseButtonDown(1))
+			{
+				rightClicks++;
+			}
+		}
+		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0) || Input.GetKey(KeyCode.Period) || rightButton || rightClicks > 0;
 		if (jumpPressed != mDesktopPadJump)
 		{
 			if (UICamera.padDiagnostics)
 			{
-				Debug.Log("PAD JUMP " + jumpPressed + (jumpPressed && !unityRightButton ? " (win32)" : string.Empty));
+				Debug.Log("PAD JUMP " + jumpPressed);
 			}
 			mDesktopPadJump = jumpPressed;
 			JumpButtonPressed(base.gameObject, jumpPressed);
 		}
-		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1) || Input.GetKey(KeyCode.Comma) || leftButton;
-		if (attackPressed != mDesktopPadAttack)
+		if (leftClicks > 2)
 		{
-			if (UICamera.padDiagnostics)
+			leftClicks = 2;
+		}
+		// Space is the comfortable keyboard attack for a left hand that is also
+		// resting on WASD; some laptop touchpad drivers drop button presses
+		// entirely while a movement key is held, so a key is the only reliable
+		// way to walk and attack at the same time.
+		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1) || Input.GetKey(KeyCode.Comma) || Input.GetKey(KeyCode.Space);
+		if (desktopWeaponType == WeaponType.FirearmContinuousShot)
+		{
+			// Holding is the fire button for automatic weapons.
+			bool held = attackPressed || leftButton;
+			if (held != mDesktopPadAttack)
 			{
-				Debug.Log("PAD ATTACK " + attackPressed + (attackPressed && !unityLeftButton ? " (win32)" : string.Empty));
-			}
-			mDesktopPadAttack = attackPressed;
-			if (attackPressed)
-			{
-				// Remember the click. A finger on the touch attack button simply
-				// stays down while the weapon cycles, but a mouse click is gone in
-				// an instant, so a click during a shot or swing would be lost.
-				// WeaponShift's own type check is cheaper than a switch here.
-				if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType == WeaponType.FirearmContinuousShot)
+				if (UICamera.padDiagnostics)
 				{
-					DesktopAttackPress();
+					Debug.Log("PAD ATTACK " + held);
+				}
+				mDesktopPadAttack = held;
+				AttackButtonPressed(base.gameObject, held);
+			}
+		}
+		else
+		{
+			if (attackPressed != mDesktopPadAttack)
+			{
+				if (UICamera.padDiagnostics)
+				{
+					Debug.Log("PAD ATTACK " + attackPressed);
+				}
+				mDesktopPadAttack = attackPressed;
+				if (attackPressed)
+				{
+					EnqueueDesktopClick();
 				}
 				else
 				{
-					if (mDesktopAttackClicks.Count >= 2)
-					{
-						mDesktopAttackClicks.Dequeue();
-					}
-					mDesktopAttackClicks.Enqueue(Time.time);
+					AttackButtonPressed(base.gameObject, false);
 				}
 			}
-			else
+			for (int i = 0; i < leftClicks; i++)
 			{
-				AttackButtonPressed(base.gameObject, false);
+				if (UICamera.padDiagnostics)
+				{
+					Debug.Log("PAD CLICK left");
+				}
+				EnqueueDesktopClick();
 			}
 		}
 		// Replay queued clicks as soon as the weapon can act again: one attack per

@@ -238,8 +238,8 @@ the story movies.
    game runs normally without rumble.
 
 19. **Keyboard and mouse play** — the desktop pad bridge in `Player.Update`
-   also reads the keyboard and mouse: `,` or left-click attacks, `.` or
-   right-click jumps, `/` cycles weapons, and the arrow keys or WASD move.
+   also reads the keyboard and mouse: `,` or `Space` or left-click attacks, `.`
+   or right-click jumps, `/` cycles weapons, and the arrow keys or WASD move.
    Because a finger on the touch direction wheel stays down while a click is
    gone in an instant, two details matter on desktop. The held direction is
    re-asserted every frame, so Frank keeps walking after an attack, jump or hit
@@ -249,14 +249,16 @@ the story movies.
    the shotgun, whose reload cycle makes fast clicking easy to outrun.
    Releasing the key (or opening a
    menu) reliably stops him, including mid-swing. Mouse buttons are also read
-   straight from Win32 (`GetAsyncKeyState`) while the game window has focus, so
-   a click still counts if Unity's own mouse state drops it.
+   straight from Win32 — the player window's message proc for `WM_LBUTTONDOWN`
+   / `WM_RBUTTONDOWN` plus `GetAsyncKeyState` while the window has focus — so a
+   click still counts if Unity's own mouse state drops it. Some laptop
+   touchpads send their buttons as synthesized clicks that Unity 4.5 and
+   `GetAsyncKeyState` never see; the window messages catch those too.
 
-   Laptop touchpads are a special case: Windows (and most Synaptics/ELAN
-   drivers) ignore touchpad taps for as long as a key is held, to stop palms
-   clicking while typing. That suppression happens before the game ever sees
-   the click, so use the pad's physical button (press the pad down), set the
-   touchpad sensitivity to most sensitive, or attack with the `,` key instead.
+   Older laptop touchpads whose driver swallows the buttons while a key is
+   held are the one case nothing can fix from inside the game: those presses
+   never reach Windows at all. Either turn off the driver's palm-check option,
+   or attack with `Space` (or `,`), which keeps both hands on the keyboard.
 
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
