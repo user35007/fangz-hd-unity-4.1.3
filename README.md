@@ -172,6 +172,9 @@ the story movies.
    which is what starts `Moving()`. `DragSpin.Update` aims the wheel at 0° (up),
    90° (left), 180° (down) and 270° (right); diagonal combinations give the
    intermediate angles, so the street can be walked in 8 directions.
+   `Player.Update` also maps the pad's jump/attack/shift buttons to the
+   keyboard and mouse: `<` (comma) attacks, `>` (period) jumps, `?` (slash)
+   cycles weapon, left mouse attacks and right mouse jumps.
 12. **Animation clip names** — Unity 4.5 derives an `AnimationClip`'s name from
    its asset filename, but the export had flattened duplicate clip names to
    unique filenames (`walk` → `walk_7`, etc.). Legacy `Animation[name]` lookups
@@ -318,9 +321,10 @@ Two known, harmless export artifacts remain:
 * **Controls (keyboard / mouse):** click and drag the round direction wheel at
   the bottom-left to walk in any direction. Arrow keys or WASD are the keyboard
   alternative: Left/Right (A/D) walk along the street, Up/Down (W/S) move
-  between the sidewalk and the road, and diagonals combine. Jump and attack use
-  the on-screen buttons; the mouse can press them. **Escape** opens and closes
-  the pause menu.
+  between the sidewalk and the road, and diagonals combine. **`<`** attacks,
+  **`>`** jumps and **`?`** changes weapon; on the mouse the **left button**
+  attacks and the **right button** jumps (the on-screen buttons still work
+  too). **Escape** opens and closes the pause menu.
 * **Controls (Xbox 360 pad):** left stick or D-pad walks (8 directions),
   **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
   (or Back) pauses and backs out of menus; on the pause menu **B** also

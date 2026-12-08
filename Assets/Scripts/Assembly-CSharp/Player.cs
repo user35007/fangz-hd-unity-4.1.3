@@ -3591,7 +3591,7 @@ public class Player : Actor
 			}
 			return;
 		}
-		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0);
+		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0) || Input.GetKey(KeyCode.Period) || Input.GetMouseButton(1);
 		if (jumpPressed != mDesktopPadJump)
 		{
 			if (UICamera.padDiagnostics)
@@ -3601,7 +3601,7 @@ public class Player : Actor
 			mDesktopPadJump = jumpPressed;
 			JumpButtonPressed(base.gameObject, jumpPressed);
 		}
-		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1);
+		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1) || Input.GetKey(KeyCode.Comma) || Input.GetMouseButton(0);
 		if (attackPressed != mDesktopPadAttack)
 		{
 			if (UICamera.padDiagnostics)
@@ -3613,7 +3613,7 @@ public class Player : Actor
 		}
 		if (mWeaponShift != null && mWeaponShift.gameObject.activeInHierarchy && !DontAnswerToInput)
 		{
-			if (Input.GetKeyDown(KeyCode.JoystickButton5))
+			if (Input.GetKeyDown(KeyCode.JoystickButton5) || Input.GetKeyDown(KeyCode.Slash))
 			{
 				if (UICamera.padDiagnostics)
 				{
