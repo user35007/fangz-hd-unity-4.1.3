@@ -923,6 +923,29 @@ public class Player : Actor
 		}
 	}
 
+	private bool DesktopAttackBusy()
+	{
+		return mIsAttacking || mIsFiring || mIsAirAttacking || mIsJumping || mIsJumpingHigher || mIsHit || mIsKO || mIsDead || mIsProcessingWeaponChangeRequest || WeaponChanged || DontAnswerToInput;
+	}
+
+	private bool DesktopAttackPress()
+	{
+		bool wasBusy = DesktopAttackBusy();
+		bool wasAttacking = mIsAttacking;
+		bool wasAirAttacking = mIsAirAttacking;
+		float previousHitTime = mLastTimeHitButtonPressed;
+		AttackButtonPressed(base.gameObject, true);
+		switch (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType)
+		{
+		case WeaponType.FirearmSingleShot:
+			return mLastTimeHitButtonPressed != previousHitTime;
+		case WeaponType.FirearmContinuousShot:
+			return mIsFiring;
+		default:
+			return (!wasAttacking && mIsAttacking) || (!wasAirAttacking && mIsAirAttacking) || !wasBusy;
+		}
+	}
+
 	private void AttackButtonPressed(GameObject go, bool pressed)
 	{
 		if ((DontAnswerToInput || Energy <= 0f || VariableEnergy <= 0f || WeaponChanged) && pressed)
@@ -965,6 +988,10 @@ public class Player : Actor
 				mIsHitButtonPressed = true;
 				if (mIsFiring || mIsAttacking || mIsJumping || mIsJumpingHigher || mIsHit || mIsKO || mIsDead || mIsProcessingWeaponChangeRequest)
 				{
+					if (UICamera.padDiagnostics)
+					{
+						Debug.Log("SHOT rejected busy fire=" + mIsFiring + " atk=" + mIsAttacking + " jump=" + mIsJumping + " hit=" + mIsHit + " wcr=" + mIsProcessingWeaponChangeRequest);
+					}
 					break;
 				}
 				if (mDataManager.GetWeapon(mWeaponBeingUsed).CurrentAmmo > 0)
@@ -2651,9 +2678,17 @@ public class Player : Actor
 	{
 		if (!(Time.time - mLastTimeHitButtonPressed > AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MinTimeBetweenShots))
 		{
+			if (UICamera.padDiagnostics)
+			{
+				Debug.Log("SHOT blocked dt=" + (Time.time - mLastTimeHitButtonPressed).ToString("F2") + " min=" + AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].MinTimeBetweenShots.ToString("F2"));
+			}
 			return;
 		}
 		mLastTimeHitButtonPressed = Time.time;
+		if (UICamera.padDiagnostics)
+		{
+			Debug.Log("SHOT fired w=" + mWeaponBeingUsed + " ammo=" + mDataManager.GetWeapon(mWeaponBeingUsed).CurrentAmmo);
+		}
 		StartJob(SingleShotFireCo());
 		if (SingleShotWorker != null)
 		{
@@ -3499,6 +3534,10 @@ public class Player : Actor
 
 	private bool mDesktopPadAttack;
 
+	private float mDesktopAttackBufferedAt;
+
+	private bool mDesktopWheelStopping;
+
 	private void OnDisable()
 	{
 		PadRumble.Stop();
@@ -3554,24 +3593,66 @@ public class Player : Actor
 			ky = padY;
 		}
 		bool pressed = Mathf.Abs(kx) > 0.05f || Mathf.Abs(ky) > 0.05f;
-		if (pressed != mDesktopWheelPressed)
+		bool canMove = !DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f);
+		if (menuOpen)
 		{
-			if (!DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f))
+			if (mDesktopWheelPressed)
 			{
-				if (UICamera.padDiagnostics)
-				{
-					Debug.Log("PAD MOVE " + pressed + " x=" + kx.ToString("F2") + " y=" + ky.ToString("F2"));
-				}
-				mDesktopWheelPressed = pressed;
-				mIsDirectionWheelPressed = pressed;
-				DirectionWheel(pressed);
+				mDesktopWheelPressed = false;
+				mIsDirectionWheelPressed = false;
+				mDesktopWheelStopping = true;
+				DirectionWheel(false);
 			}
 		}
-		else if (menuOpen && mDesktopWheelPressed)
+		else if (pressed)
 		{
+			mDesktopWheelStopping = false;
+			if (!mDesktopWheelPressed)
+			{
+				if (canMove)
+				{
+					if (UICamera.padDiagnostics)
+					{
+						Debug.Log("PAD MOVE True x=" + kx.ToString("F2") + " y=" + ky.ToString("F2"));
+					}
+					mDesktopWheelPressed = true;
+				}
+			}
+			if (mDesktopWheelPressed && canMove)
+			{
+				// Keep re-asserting the direction, exactly like a finger held on
+				// the wheel (DirectionWheelDragged). An attack, jump or hit stops
+				// the walk, so without this the keyboard direction stays "down"
+				// but the player never starts walking again until the key is
+				// released and pressed once more.
+				mIsDirectionWheelPressed = true;
+				DirectionWheel(true);
+			}
+		}
+		else if (mDesktopWheelPressed)
+		{
+			if (UICamera.padDiagnostics)
+			{
+				Debug.Log("PAD MOVE False x=" + kx.ToString("F2") + " y=" + ky.ToString("F2"));
+			}
 			mDesktopWheelPressed = false;
 			mIsDirectionWheelPressed = false;
+			// A swing or a shot refuses to stop the walk, so keep asking
+			// until the player actually stands still. Otherwise a key released
+			// mid-attack leaves Frank walking on his own.
+			mDesktopWheelStopping = true;
 			DirectionWheel(false);
+		}
+		if (mDesktopWheelStopping && !pressed)
+		{
+			if (mIsMoving)
+			{
+				DirectionWheel(false);
+			}
+			else
+			{
+				mDesktopWheelStopping = false;
+			}
 		}
 		if (menuOpen)
 		{
@@ -3616,7 +3697,41 @@ public class Player : Actor
 				Debug.Log("PAD ATTACK " + attackPressed);
 			}
 			mDesktopPadAttack = attackPressed;
-			AttackButtonPressed(base.gameObject, attackPressed);
+			if (attackPressed)
+			{
+				// Remember the click for a moment in case the weapon is still
+				// shooting or swinging and swallows this press. A finger on the
+				// touch button simply stays "down", a mouse click is gone in an
+				// instant, so without this a click during an animation is lost.
+				mDesktopAttackBufferedAt = Time.time;
+				if (DesktopAttackPress())
+				{
+					mDesktopAttackBufferedAt = 0f;
+				}
+			}
+			else
+			{
+				AttackButtonPressed(base.gameObject, false);
+			}
+		}
+		if (mDesktopAttackBufferedAt > 0f)
+		{
+			if (DesktopAttackBusy())
+			{
+				if (Time.time - mDesktopAttackBufferedAt > 0.75f)
+				{
+					mDesktopAttackBufferedAt = 0f;
+				}
+			}
+			else if (DesktopAttackPress())
+			{
+				mDesktopAttackBufferedAt = 0f;
+				AttackButtonPressed(base.gameObject, false);
+			}
+			else if (Time.time - mDesktopAttackBufferedAt > 0.75f)
+			{
+				mDesktopAttackBufferedAt = 0f;
+			}
 		}
 		if (mWeaponShift != null && mWeaponShift.gameObject.activeInHierarchy && !DontAnswerToInput)
 		{
