@@ -22,7 +22,21 @@ public static class CheatCodes
 
 	private const string kFullyChargedJump = "bunnyhop";
 
+	private const string kOneHitKills = "onestake";
+
+	private const string kUnlimitedSpecial = "brainfood";
+
+	private const string kKillAllEnemies = "sunlight";
+
+	private const string kMaxStats = "alphawolf";
+
+	private const string kMaxWeapons = "armedtotheteeth";
+
+	private const string kSuperSpeed = "bloodrush";
+
 	private const int kLastLevel = 9;
+
+	private const int kMaxStatLevel = 10;
 
 	private const int kRich = 999999;
 
@@ -37,6 +51,12 @@ public static class CheatCodes
 	public static bool FullyChargedJump;
 
 	public static bool UnlimitedMoney;
+
+	public static bool OneHitKills;
+
+	public static bool UnlimitedSpecial;
+
+	public static bool SuperSpeed;
 
 	private static string mTyped = string.Empty;
 
@@ -101,6 +121,30 @@ public static class CheatCodes
 		{
 			return kFullyChargedJump;
 		}
+		if (typed.EndsWith(kMaxWeapons))
+		{
+			return kMaxWeapons;
+		}
+		if (typed.EndsWith(kOneHitKills))
+		{
+			return kOneHitKills;
+		}
+		if (typed.EndsWith(kUnlimitedSpecial))
+		{
+			return kUnlimitedSpecial;
+		}
+		if (typed.EndsWith(kKillAllEnemies))
+		{
+			return kKillAllEnemies;
+		}
+		if (typed.EndsWith(kMaxStats))
+		{
+			return kMaxStats;
+		}
+		if (typed.EndsWith(kSuperSpeed))
+		{
+			return kSuperSpeed;
+		}
 		return null;
 	}
 
@@ -156,6 +200,55 @@ public static class CheatCodes
 		{
 			FullyChargedJump = !FullyChargedJump;
 			Toast(FullyChargedJump ? "JUMP ALWAYS CHARGED" : "JUMP CHARGES NORMALLY");
+			return;
+		}
+		if (code == kOneHitKills)
+		{
+			OneHitKills = !OneHitKills;
+			Toast(OneHitKills ? "ONE-HIT KILLS ON" : "ONE-HIT KILLS OFF");
+			return;
+		}
+		if (code == kUnlimitedSpecial)
+		{
+			UnlimitedSpecial = !UnlimitedSpecial;
+			Toast(UnlimitedSpecial ? "UNLIMITED SPECIAL ON" : "SPECIAL METER NORMAL");
+			return;
+		}
+		if (code == kSuperSpeed)
+		{
+			SuperSpeed = !SuperSpeed;
+			Toast(SuperSpeed ? "SUPER SPEED ON" : "SUPER SPEED OFF");
+			return;
+		}
+		if (code == kKillAllEnemies)
+		{
+			if (EnemyManagementSystem.Instance != null && EnemyManagementSystem.Instance.AreEnemiesOnScreen())
+			{
+				EnemyManagementSystem.Instance.KillAllOnScreenEnemies();
+				Toast("ENEMIES CLEARED");
+			}
+			else
+			{
+				Toast("NO ENEMIES ON SCREEN");
+			}
+			return;
+		}
+		if (code == kMaxStats)
+		{
+			DataManager.Instance.PlayerStrengthLevel = kMaxStatLevel;
+			DataManager.Instance.PlayerStaminaLevel = kMaxStatLevel;
+			DataManager.Instance.PlayerFirepowerLevel = kMaxStatLevel;
+			DataManager.Instance.PlayerSpeedLevel = kMaxStatLevel;
+			DataManager.Instance.SaveGame();
+			Toast("ALL STATS MAXED");
+			Debug.Log("[Cheat] stats=" + DataManager.Instance.PlayerStrengthLevel + "/" + DataManager.Instance.PlayerStaminaLevel + "/" + DataManager.Instance.PlayerFirepowerLevel + "/" + DataManager.Instance.PlayerSpeedLevel);
+			return;
+		}
+		if (code == kMaxWeapons)
+		{
+			DataManager.Instance.MaxUpgradeOwnedWeapons();
+			Toast("OWNED WEAPONS MAXED");
+			Debug.Log("[Cheat] weapons owned=" + CountOwnedWeapons());
 		}
 	}
 
@@ -176,6 +269,20 @@ public static class CheatCodes
 		{
 			player.VariableEnergy = dataManager.PlayerMaxEnergy;
 			player.Energy = player.VariableEnergy;
+		}
+		if (UnlimitedSpecial)
+		{
+			// The jump gauge is the special-move charge: keep it (and the
+			// health it is spent from) topped up so the move is always ready.
+			if (player.JumpEnergy < (float)dataManager.PlayerMaxEnergy)
+			{
+				player.JumpEnergy = dataManager.PlayerMaxEnergy;
+			}
+			if (player.VariableEnergy < (float)dataManager.PlayerMaxEnergy)
+			{
+				player.VariableEnergy = dataManager.PlayerMaxEnergy;
+				player.Energy = player.VariableEnergy;
+			}
 		}
 	}
 

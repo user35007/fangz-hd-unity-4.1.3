@@ -2522,6 +2522,47 @@ public class DataManager : MonoBehaviour
 		SaveGame();
 	}
 
+	// Cheat: every owned weapon jumps to its final upgrade and gets a full
+	// magazine. The level cap comes from the upgrade tables, so this follows
+	// the data if a future weapon has fewer or more levels.
+	public void MaxUpgradeOwnedWeapons()
+	{
+		foreach (InventoryWeapon value in mWeaponInventory.Values)
+		{
+			if (!value.Owned || value.Description == null || value.Description.Length == 0)
+			{
+				continue;
+			}
+			int maxLevel = value.Description.Length;
+			if (value.DamagePerRound != null)
+			{
+				maxLevel = Math.Min(maxLevel, value.DamagePerRound.Length);
+			}
+			if (value.Price != null)
+			{
+				maxLevel = Math.Min(maxLevel, value.Price.Length);
+			}
+			if (value.MaxAmountOfAmmo != null && value.MaxAmountOfAmmo.Length > 0)
+			{
+				maxLevel = Math.Min(maxLevel, value.MaxAmountOfAmmo.Length);
+			}
+			if (maxLevel < 1)
+			{
+				continue;
+			}
+			value.CurrentLevel = maxLevel;
+			if (value.MaxAmountOfAmmo != null && value.MaxAmountOfAmmo.Length >= maxLevel)
+			{
+				value.CurrentAmmo = value.MaxAmountOfAmmo[maxLevel - 1];
+			}
+		}
+		if (WeaponInventoryChanged != null)
+		{
+			WeaponInventoryChanged();
+		}
+		SaveGame();
+	}
+
 	public bool IsWeaponEquipped(WeaponName weaponName)
 	{
 		return mEquippedWeapons.Contains(weaponName);

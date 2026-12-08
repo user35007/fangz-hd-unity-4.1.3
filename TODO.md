@@ -98,16 +98,19 @@ on now; **wishlist** items are agreed but not started.
   - `flybynight` - skip to the next level
   - `teamjacob` - unlock all levels
   - `bunnyhop` - jump stays fully charged (toggle)
+- [x] **More typed cheat codes.** Six more codes, matching the tone of the
+  original set:
+  - `onestake` - one-hit kills, any hit finishes an enemy (toggle)
+  - `brainfood` - jump/special and health gauges stay full (toggle)
+  - `sunlight` - kill every enemy currently on screen; the spawner keeps
+    running because the cheat uses the normal melee-hit path
+  - `alphawolf` - max Strength, Stamina, Firepower and Speed; saved
+  - `armedtotheteeth` - max-upgrade every owned weapon and refill its
+    magazine; saved
+  - `bloodrush` - 1.8x run and jump speed, animation timing unchanged
+    (toggle)
 - [x] ~~**Hidden cheats menu (wishlist).**~~ Not needed: the typed cheat codes
   above already cover cheats without adding a hidden UI screen.
-- [ ] **More typed cheat codes (wishlist).**
-  Extra typed codes to add to `CheatCodes`:
-  - one-hit kills (toggle)
-  - unlimited Special Move / brain meter (toggle)
-  - kill all enemies on screen / clear wave
-  - max player stats (Strength, Speed, Stamina)
-  - max upgrade all owned weapons
-  - super speed (toggle)
 
 ## Stability & correctness
 

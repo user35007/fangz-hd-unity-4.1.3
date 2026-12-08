@@ -1527,6 +1527,13 @@ public class Player : Actor
 		yield return null;
 	}
 
+	// Cheat: bloodrush. Only horizontal travel is scaled, so animation timing,
+	// attack ranges and jump height still match the rest of the game.
+	private float MoveSpeedScale()
+	{
+		return CheatCodes.SuperSpeed ? 1.8f : 1f;
+	}
+
 	private IEnumerator Moving()
 	{
 		if (AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType == WeaponType.FirearmContinuousShot)
@@ -1549,11 +1556,12 @@ public class Player : Actor
 		while (true)
 		{
 			SetPlayerOrientation();
+			float moveScale = MoveSpeedScale();
 			Vector3 totalSpeed = ClampMove(new Vector3
 			{
-				x = Speed.x * Time.deltaTime * (0f - Mathf.Sin(DragSpin.TargetAngle * ((float)Math.PI / 180f))),
+				x = Speed.x * moveScale * Time.deltaTime * (0f - Mathf.Sin(DragSpin.TargetAngle * ((float)Math.PI / 180f))),
 				y = -0.1f,
-				z = Speed.z * Time.deltaTime * Mathf.Cos(DragSpin.TargetAngle * ((float)Math.PI / 180f))
+				z = Speed.z * moveScale * Time.deltaTime * Mathf.Cos(DragSpin.TargetAngle * ((float)Math.PI / 180f))
 			});
 			mController.Move(totalSpeed);
 			if (!mStartedPuffing && mWeaponBeingUsed != WeaponName.Bowl && !mIsFiring)
@@ -1738,10 +1746,11 @@ public class Player : Actor
 			Vector3 totalSpeed = default(Vector3);
 			if (mIsDirectionWheelPressed)
 			{
+				float moveScale = MoveSpeedScale();
 				if (!mIsAirAttacking)
 				{
-					totalSpeed.x = Speed.x * Time.deltaTime * (0f - Mathf.Sin(DragSpin.TargetAngle * ((float)Math.PI / 180f)));
-					totalSpeed.z = Speed.z * Time.deltaTime * Mathf.Cos(DragSpin.TargetAngle * ((float)Math.PI / 180f));
+					totalSpeed.x = Speed.x * moveScale * Time.deltaTime * (0f - Mathf.Sin(DragSpin.TargetAngle * ((float)Math.PI / 180f)));
+					totalSpeed.z = Speed.z * moveScale * Time.deltaTime * Mathf.Cos(DragSpin.TargetAngle * ((float)Math.PI / 180f));
 				}
 				else
 				{

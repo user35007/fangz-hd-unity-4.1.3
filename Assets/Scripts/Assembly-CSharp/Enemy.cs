@@ -2001,6 +2001,12 @@ public class Enemy : Actor
 	{
 		if (mCurrentEnergy != 0)
 		{
+			// Cheat: onestake. Any positive hit takes the rest of the bar; the
+			// caller's usual "energy <= 0" check then runs the normal death.
+			if (CheatCodes.OneHitKills && damage > 0)
+			{
+				damage = mCurrentEnergy;
+			}
 			mCurrentEnergy -= damage;
 			if (CurrentEnergyCallbacks != null)
 			{

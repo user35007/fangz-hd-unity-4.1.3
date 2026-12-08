@@ -75,7 +75,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.5-windows`). Download both zip files and extract them into the same
+(`v2.9-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -223,13 +223,13 @@ the story movies.
    wordmark in the main menu atlas and written into the exe's icon resources
    after every build (`Assets/Editor/PlayerIcon.cs`). `Build/icon.png` is not
    used: it has a black blob burnt into its bottom-right corner.
-17. **Cheat codes** — eight codes can be typed on the keyboard during a level
-   (see [Cheat codes](#cheat-codes)). They are read from a rolling
+17. **Cheat codes** — fourteen codes can be typed on the keyboard during a
+   level (see [Cheat codes](#cheat-codes)). They are read from a rolling
    `Input.inputString` buffer, so any wrong letter simply resets the match and
    the player's WASD/arrow movement is unaffected. The unlock codes mark the
-   weapons or levels in the save; the toggle codes last for the session and
-   switch off when retyped. A single HUD label at the top of the screen
-   confirms each code and fades out after two seconds.
+   weapons, levels, stats or weapon upgrades in the save; the toggle codes last
+   for the session and switch off when retyped. A single HUD label at the top
+   of the screen confirms each code and fades out after two seconds.
 18. **Pad rumble** — Unity 4.5 has no vibration API, so `PadRumble` loads
    `XInputSetState` from whichever XInput DLL the system has (`xinput1_3.dll`,
    `xinput1_4.dll` or `xinput9_1_0.dll`) and pulses both motors whenever Frank
@@ -279,10 +279,16 @@ confirms the code and fades out.
 | `flybynight` | Skip straight to the next level |
 | `teamjacob` | Unlock all ten campaign levels |
 | `bunnyhop` | The jump gauge stays fully charged (toggle) |
+| `onestake` | One-hit kills: any hit finishes an enemy (toggle) |
+| `brainfood` | Unlimited special: jump and health gauges stay full (toggle) |
+| `sunlight` | Kill every enemy currently on screen |
+| `alphawolf` | Max every player stat (Strength, Stamina, Firepower, Speed) |
+| `armedtotheteeth` | Max-upgrade every owned weapon and refill its magazine |
+| `bloodrush` | Super speed: 1.8x running and jumping (toggle) |
 
-Weapon and level unlocks are written to the save. The toggles and the money
-cheat last until the game exits; money is topped up again whenever it would
-drop below 999,999.
+Weapon, level, stat and weapon-upgrade cheats are written to the save. The
+toggles and the money cheat last until the game exits; money is topped up
+again whenever it would drop below 999,999.
 
 ## What was verified
 
@@ -305,6 +311,12 @@ drop below 999,999.
   Verified end to end with the pad: the box appears, **NO** cancels, and
   **YES** logs `[PlayerSave] Profile erased on request`, keeps the old
   progress in `.bak` and brings up a fresh instance with the marker consumed.
+* Cheat codes: all fourteen typed codes were entered in the built player during
+  a level. Each printed its toast and its `[Cheat]` log line, `sunlight`
+  reported `ENEMIES CLEARED` on a live wave (and `NO ENEMIES ON SCREEN` on an
+  empty street), `alphawolf` logged `stats=10/10/10/10`, `armedtotheteeth`
+  logged the upgraded weapon count, and the three toggles switched off when
+  retyped. No exceptions.
 
 Two known, harmless export artifacts remain:
 
@@ -350,10 +362,10 @@ Two known, harmless export artifacts remain:
 * **Controls (keyboard / mouse):** click and drag the round direction wheel at
   the bottom-left to walk in any direction. Arrow keys or WASD are the keyboard
   alternative: Left/Right (A/D) walk along the street, Up/Down (W/S) move
-  between the sidewalk and the road, and diagonals combine. **`<`** attacks,
-  **`>`** jumps and **`?`** changes weapon; on the mouse the **left button**
-  attacks and the **right button** jumps (the on-screen buttons still work
-  too). **Escape** opens and closes the pause menu.
+  between the sidewalk and the road, and diagonals combine. **`,`** or
+  **Space** (or the left mouse button) attacks, **`.`** (or the right mouse
+  button) jumps and **`/`** changes weapon; the on-screen buttons still work
+  too. **Escape** opens and closes the pause menu.
 * **Controls (Xbox 360 pad):** left stick or D-pad walks (8 directions),
   **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
   (or Back) pauses and backs out of menus; on the pause menu **B** also

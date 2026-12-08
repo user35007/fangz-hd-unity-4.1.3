@@ -661,6 +661,27 @@ public class EnemyManagementSystem : Entity
 		mDyingEnemies.Clear();
 	}
 
+	// Cheat: run the normal melee-hit path on every enemy currently on screen,
+	// so score, XP, drops and the death animations all behave like a weapon
+	// kill. The spawner keeps running, unlike RemoveAllEnemies, which is used
+	// when tearing a level down.
+	public void KillAllOnScreenEnemies()
+	{
+		if (mOnScreenEnemyList == null)
+		{
+			return;
+		}
+		Enemy[] array = new Enemy[mOnScreenEnemyList.Count];
+		mOnScreenEnemyList.CopyTo(array);
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (array[i] != null)
+			{
+				array[i].MeleeHit(new WeaponDamageInfo(999999, WeaponName.Axe));
+			}
+		}
+	}
+
 	private Vector3 CapCollectablePos(Vector3 pos)
 	{
 		if (pos.x < CheckpointManager.Instance.GetCurrentCheckpointMinX())
