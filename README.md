@@ -237,6 +237,17 @@ the story movies.
    and it fades out over about a quarter of a second. If XInput is missing the
    game runs normally without rumble.
 
+19. **Keyboard and mouse play** — the desktop pad bridge in `Player.Update`
+   also reads the keyboard and mouse: `,` or left-click attacks, `.` or
+   right-click jumps, `/` cycles weapons, and the arrow keys or WASD move.
+   Because a finger on the touch direction wheel stays down while a click is
+   gone in an instant, two details matter on desktop. The held direction is
+   re-asserted every frame, so Frank keeps walking after an attack, jump or hit
+   instead of stopping until the key is released and pressed again; and a click
+   that lands while a shot or swing is still playing is buffered and replayed
+   when he can act, instead of being swallowed. Releasing the key (or opening a
+   menu) reliably stops him, including mid-swing.
+
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
 ## Cheat codes
