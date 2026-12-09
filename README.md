@@ -80,9 +80,10 @@ folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
 
-* `FangzHD_Win64_core.zip` — executable, engine data, managed assemblies,
-  level scenes and the intro/ending movies.
-* `FangzHD_Win64_resources.zip` — the ~2 GB `resources.assets` bundle.
+* `FangzHD_Win64_core.zip` – executable, engine data, managed assemblies,
+  level scenes, the intro/ending movies and the player's guide
+  (`FangzHD\README.md`, from `GAME_README.md`).
+* `FangzHD_Win64_resources.zip` – the ~2 GB `resources.assets` bundle.
 
 ## What was changed for the Windows port
 
