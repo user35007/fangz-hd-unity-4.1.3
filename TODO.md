@@ -22,6 +22,19 @@ on now; **wishlist** items are agreed but not started.
 
 ## UI & text
 
+- [x] **Hide the on-screen touch controls on desktop.**
+  The direction wheel and the attack and jump buttons are tinted to zero alpha
+  and their colliders disabled when a level loads, so they no longer cover the
+  artwork; the weapon selector stays. The objects stay active, so the tags, the
+  keyboard/pad bridges and the level-0 tutorial's boing animations keep working.
+  Verified in the built player: the wheel and buttons are gone in a normal level
+  and during the tutorial, walking/attacking still works, and there are no
+  exceptions.
+- [ ] **On-screen controls checkbox (wishlist).**
+  A settings checkbox to show the wheel and the attack/jump buttons again.
+  `HudControls.ShowOnScreenControls` plus `HudControls.Apply()` already hide and
+  restore them and remember their original colours/colliders; the row only has
+  to set the flag, save it to the profile and call `Apply()`.
 - [x] **The reset row on the Options screen did not match the supplied art.**
   It is now a single `UITexture` built from the keyed-out copy of the supplied
   art (`Assets\Resources\materials\ui\reset save row.png`), drawn at one art

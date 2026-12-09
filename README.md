@@ -357,15 +357,21 @@ Two known, harmless export artifacts remain:
   wipes the profile at launch (after refreshing the `.bak`).
 * The game pauses automatically when the window loses focus (alt-tab, clicking
   another window) and stays paused until you resume from the pause menu.
-* Input uses NGUI touch handling with mouse fallbacks; the game is playable
-  with a mouse. Multi-touch gestures without a mouse equivalent may not work.
-* **Controls (keyboard / mouse):** click and drag the round direction wheel at
-  the bottom-left to walk in any direction. Arrow keys or WASD are the keyboard
-  alternative: Left/Right (A/D) walk along the street, Up/Down (W/S) move
-  between the sidewalk and the road, and diagonals combine. **`,`** or
-  **Space** (or the left mouse button) attacks, **`.`** (or the right mouse
-  button) jumps and **`/`** changes weapon; the on-screen buttons still work
-  too. **Escape** opens and closes the pause menu.
+* Input uses NGUI touch handling with mouse fallbacks, so the menus and the
+  weapon selector still take mouse clicks. Multi-touch gestures without a mouse
+  equivalent may not work.
+* **On-screen touch controls are hidden.** The direction wheel and the attack
+  and jump buttons are tinted out and stop catching clicks at level load, so
+  they no longer cover the artwork; the weapon selector on the right stays.
+  They are only hidden, not removed: the objects stay in the scene, so the pad
+  and keyboard bridges and the level-0 tutorial keep working. A settings
+  checkbox to bring them back is on the wishlist; `HudControls` already stores
+  their original colours and colliders for that.
+* **Controls (keyboard / mouse):** arrow keys or WASD walk: Left/Right (A/D)
+  along the street, Up/Down (W/S) between the sidewalk and the road, and
+  diagonals combine. **`,`** or **Space** (or the left mouse button) attacks,
+  **`.`** (or the right mouse button) jumps and **`/`** changes weapon.
+  **Escape** opens and closes the pause menu.
 * **Controls (Xbox 360 pad):** left stick or D-pad walks (8 directions),
   **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
   (or Back) pauses and backs out of menus; on the pause menu **B** also

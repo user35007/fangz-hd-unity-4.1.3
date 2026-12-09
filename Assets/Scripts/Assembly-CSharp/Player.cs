@@ -1168,6 +1168,7 @@ public class Player : Actor
 		mPoseTimeDivider = 1f + (float)mDataManager.PlayerSpeedLevel * 0.1f / 10f;
 		mCamera = GameObject.FindGameObjectWithTag("Actor Camera").GetComponent<Camera>();
 		mInGameGUIViewController = GameObject.FindGameObjectWithTag("InGameGUIViewController").GetComponent<InGameGUIViewController>();
+		HudControls.Apply();
 		InitialY = mTransform.position.y;
 	}
 
