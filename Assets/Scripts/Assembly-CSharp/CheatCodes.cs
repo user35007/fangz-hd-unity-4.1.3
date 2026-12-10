@@ -36,6 +36,8 @@ public static class CheatCodes
 
 	private const string kGiant = "supersize";
 
+	private const string kShrink = "shrinkray";
+
 	private const int kLastLevel = 9;
 
 	private const int kMaxStatLevel = 10;
@@ -65,6 +67,10 @@ public static class CheatCodes
 	public const float GiantVisualScale = 1.5f;
 
 	public const float GiantDamageScale = 1.5f;
+
+	public static bool Shrink;
+
+	public const float ShrinkVisualScale = 0.25f;
 
 	private static string mTyped = string.Empty;
 
@@ -157,6 +163,10 @@ public static class CheatCodes
 		{
 			return kGiant;
 		}
+		if (typed.EndsWith(kShrink))
+		{
+			return kShrink;
+		}
 		return null;
 	}
 
@@ -235,6 +245,10 @@ public static class CheatCodes
 		if (code == kGiant)
 		{
 			Giant = !Giant;
+			if (Giant)
+			{
+				Shrink = false;
+			}
 			Toast(Giant ? "SUPERSIZE ON" : "SUPERSIZE OFF");
 			GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
 			if (playerGo != null)
@@ -242,8 +256,28 @@ public static class CheatCodes
 				Player player = playerGo.GetComponent<Player>();
 				if (player != null)
 				{
-					player.ApplyGiantScale();
-					Debug.Log("[Cheat] giant=" + Giant + " damage=" + player.WeaponDamage);
+					player.ApplySizeScale();
+					Debug.Log("[Cheat] giant=" + Giant + " shrink=" + Shrink + " damage=" + player.WeaponDamage);
+				}
+			}
+			return;
+		}
+		if (code == kShrink)
+		{
+			Shrink = !Shrink;
+			if (Shrink)
+			{
+				Giant = false;
+			}
+			Toast(Shrink ? "SHRINKRAY ON" : "SHRINKRAY OFF");
+			GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
+			if (playerGo != null)
+			{
+				Player player = playerGo.GetComponent<Player>();
+				if (player != null)
+				{
+					player.ApplySizeScale();
+					Debug.Log("[Cheat] shrink=" + Shrink + " giant=" + Giant);
 				}
 			}
 			return;

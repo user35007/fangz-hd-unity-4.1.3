@@ -224,7 +224,7 @@ the story movies.
    wordmark in the main menu atlas and written into the exe's icon resources
    after every build (`Assets/Editor/PlayerIcon.cs`). `Build/icon.png` is not
    used: it has a black blob burnt into its bottom-right corner.
-17. **Cheat codes** – fifteen codes can be typed on the keyboard during a
+17. **Cheat codes** - sixteen codes can be typed on the keyboard during a
    level (see [Cheat codes](#cheat-codes)). They are read from a rolling
    `Input.inputString` buffer, so any wrong letter simply resets the match and
    the player's WASD/arrow movement is unaffected. The unlock codes mark the
@@ -287,6 +287,7 @@ confirms the code and fades out.
 | `armedtotheteeth` | Max-upgrade every owned weapon and refill its magazine |
 | `bloodrush` | Super speed: 1.8x running and jumping (toggle) |
 | `supersize` | Frank is 50% bigger and does 50% more weapon damage (toggle) |
+| `shrinkray` | Frank is shrunk to 25% of his size (toggle) |
 
 Weapon, level, stat and weapon-upgrade cheats are written to the save. The
 toggles and the money cheat last until the game exits; money is topped up
@@ -313,14 +314,18 @@ again whenever it would drop below 999,999.
   Verified end to end with the pad: the box appears, **NO** cancels, and
   **YES** logs `[PlayerSave] Profile erased on request`, keeps the old
   progress in `.bak` and brings up a fresh instance with the marker consumed.
-* Cheat codes: all fifteen typed codes have been entered in the built player
-  during a level (fourteen in v2.9, `supersize` in the current build). Each
-  printed its toast and its `[Cheat]` log line, `sunlight` reported
-  `ENEMIES CLEARED` on a live wave (and `NO ENEMIES ON SCREEN` on an empty
-  street), `alphawolf` logged `stats=10/10/10/10`, `armedtotheteeth` logged the
-  upgraded weapon count, and the toggles switched off when retyped.
-  `supersize` scaled the model to 1.5x, logged `damage` rising from 25 to 38 on
-  the equipped weapon, and restored both when retyped. No exceptions.
+* Cheat codes: all sixteen typed codes have been entered in the built player
+  during a level (fourteen in v2.9, `supersize` and `shrinkray` in the
+  current build). Each printed its toast and its `[Cheat]` log line,
+  `sunlight` reported `ENEMIES CLEARED` on a live wave (and
+  `NO ENEMIES ON SCREEN` on an empty street), `alphawolf` logged
+  `stats=10/10/10/10`, `armedtotheteeth` logged the upgraded weapon count,
+  and the toggles switched off when retyped. `supersize` scaled the model to
+  1.5x, logged `damage` rising from 25 to 38 on the equipped weapon, and
+  restored both when retyped. `shrinkray` scaled the model to 25%, kept the
+  feet planted, survived a level change, walked and fired normally at that
+  size, and restored the model when retyped. Typing either size code clears
+  the other. No exceptions.
 
 Two known, harmless export artifacts remain:
 

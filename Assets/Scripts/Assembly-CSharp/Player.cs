@@ -630,7 +630,7 @@ public class Player : Actor
 		mAmmoLabel.text = ammo.ToString("D" + text.Length) + "/" + text;
 	}
 
-	public void ApplyGiantScale()
+	public void ApplySizeScale()
 	{
 		if (mFrankTransform == null)
 		{
@@ -641,7 +641,16 @@ public class Player : Actor
 			}
 			mInitFrankScale = mFrankTransform.localScale;
 		}
-		mFrankTransform.localScale = mInitFrankScale * (CheatCodes.Giant ? CheatCodes.GiantVisualScale : 1f);
+		float num = 1f;
+		if (CheatCodes.Giant)
+		{
+			num = CheatCodes.GiantVisualScale;
+		}
+		else if (CheatCodes.Shrink)
+		{
+			num = CheatCodes.ShrinkVisualScale;
+		}
+		mFrankTransform.localScale = mInitFrankScale * num;
 	}
 
 	private void SetWeaponBeingUsed(WeaponName weapon)
@@ -1160,7 +1169,7 @@ public class Player : Actor
 		mDeltaHeight = MaxHeight - MinHeight;
 		mMotion = mTransform.Find("Frank/Root/Motion");
 		mLastMotionPos = Vector3.zero;
-		ApplyGiantScale();
+		ApplySizeScale();
 		gameObject = GameObject.FindGameObjectWithTag("WeaponShiftButton");
 		if (gameObject != null)
 		{
