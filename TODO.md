@@ -141,6 +141,31 @@ on now; **wishlist** items are agreed but not started.
 - [x] ~~**Hidden cheats menu (wishlist).**~~ Not needed: the typed cheat codes
   above already cover cheats without adding a hidden UI screen.
 
+## Weapons
+
+- [ ] **Shrink-ray weapon (wishlist).**
+  A gun that shrinks whatever it hits to a quarter of its size for a while.
+  The typing cheat `shrinkray` already proves the scaling itself: it shrinks
+  the `Frank` visual child to 25% (`Player.ApplySizeScale`, feet planted,
+  controllers and hitbox untouched), persists across level loads and restores
+  on retype, so a weapon can reuse the same 0.25 factor and toast.
+  What a real weapon adds:
+  - `WeaponName` value appended **after `Nada` (17)** so saved empty slots
+    stay valid; the enum is written to the profile.
+  - A `DataManager.StaticData()` block (damage, crit, range, price, ammo,
+    stat requirements, upgrades) and a matching `Player.AllWeapons` entry in
+    **all 29 level scenes**, cloned from a plasma/revolver donor.
+  - Enemy-side shrink: scale the enemy's visual child the way the player
+    scaler works, never the root, and restore it after a timer, on death and
+    on room unload, or the effect leaks into the next wave.
+  - Store card and grid position in `MainMenu.unity`, plus `<Name> icon` and
+    `<Name> ammo icon` sprites in the GUI atlases at every resolution.
+  - A reskin is art work, not a model swap: the weapon is drawn into every
+    Frank frame across its 25-46 clips, and `resources.assets` sits at
+    2,100,634,184 bytes with only ~44.7 MiB under the 2 GiB ceiling.
+  Open design question: whether a shrunk enemy keeps full damage/hitbox or
+  loses bite along with size.
+
 ## Stability & correctness
 
 - [x] Fix `SoundSwitch.OnEnable` NullReferenceException. `OnEnable` can run
