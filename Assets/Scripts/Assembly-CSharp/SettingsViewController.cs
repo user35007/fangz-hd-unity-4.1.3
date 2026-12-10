@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using UnityEngine;
 
@@ -132,6 +132,51 @@ public class SettingsViewController : Entity
 				CloseResetDialog(false);
 			}
 		}
+		UpdatePadLatch();
+		if (mResetDialog != null)
+		{
+			return;
+		}
+		if (mControlsScreen == null)
+		{
+			if (ControlsRightPressed())
+			{
+				OpenControls();
+			}
+		}
+		else if (ControlsLeftPressed())
+		{
+			CloseControls();
+		}
+	}
+
+	private void UpdatePadLatch()
+	{
+		float x = Input.GetAxisRaw("PadDpadHorizontal");
+		float stick = Input.GetAxisRaw("PadHorizontal");
+		bool rightHeld = x > 0.6f || stick > 0.6f;
+		bool leftHeld = x < -0.6f || stick < -0.6f;
+		mPadRightDown = rightHeld && !mPadRightHeld;
+		mPadLeftDown = leftHeld && !mPadLeftHeld;
+		mPadRightHeld = rightHeld;
+		mPadLeftHeld = leftHeld;
+	}
+
+	private bool ControlsRightPressed()
+	{
+		return Input.GetKeyDown(KeyCode.RightArrow)
+			|| Input.GetKeyDown(KeyCode.D)
+			|| Input.GetKeyDown(KeyCode.JoystickButton5)
+			|| mPadRightDown;
+	}
+
+	private bool ControlsLeftPressed()
+	{
+		return PadMenuButton.Pressed()
+			|| Input.GetKeyDown(KeyCode.LeftArrow)
+			|| Input.GetKeyDown(KeyCode.A)
+			|| Input.GetKeyDown(KeyCode.JoystickButton1)
+			|| mPadLeftDown;
 	}
 
 	private static void EnforceSpriteSize(UISprite sprite, float width, float height)
@@ -152,6 +197,10 @@ public class SettingsViewController : Entity
 		if (mResetDialog != null)
 		{
 			CloseResetDialog(false);
+		}
+		if (mControlsScreen != null)
+		{
+			CloseControls();
 		}
 	}
 
@@ -852,6 +901,264 @@ public class SettingsViewController : Entity
 			}
 		}
 		return null;
+	}
+
+	// The port adds keyboard, mouse and Xbox 360 pad bindings that the touch
+	// build never had, and until now nothing in the game said what they were.
+	// Options has a second page behind it: pressing right on the arrow keys,
+	// D, the pad's D-pad or the left stick slides over to a plain list of the
+	// bindings. Left, Escape and the pad's Back/Start return to options.
+	private GameObject mControlsScreen;
+
+	private bool mPadRightHeld;
+
+	private bool mPadLeftHeld;
+
+	private bool mPadRightDown;
+
+	private bool mPadLeftDown;
+
+	private static Texture2D mSolidTexture;
+
+	private void OpenControls()
+	{
+		if (mControlsScreen != null || mResetCheckbox == null)
+		{
+			return;
+		}
+		Transform panel = mResetCheckbox.transform.parent;
+		Transform screenRoot = FindSettingsRoot(mResetCheckbox.transform);
+		int layer = mResetCheckbox.layer;
+		GameObject root = new GameObject("Controls screen");
+		root.layer = layer;
+		root.transform.parent = panel;
+		root.transform.localPosition = Vector3.zero;
+		root.transform.localRotation = Quaternion.identity;
+		root.transform.localScale = Vector3.one;
+		mControlsScreen = root;
+		// The page fills the screen: the options artwork is faded out while it
+		// is open, so the lettering on the wall cannot show through and the
+		// page reads as its own screen rather than a dialog.
+		Vector3 pageLowerLeft = PanelPoint(panel, -0.32f, -0.24f);
+		Vector3 pageUpperRight = PanelPoint(panel, 1.25f, 1.25f);
+		float pageWidth = Mathf.Abs(pageUpperRight.x - pageLowerLeft.x);
+		float pageHeight = Mathf.Abs(pageUpperRight.y - pageLowerLeft.y);
+		Vector3 lowerLeft = PanelPoint(panel, 0.06f, 0.07f);
+		Vector3 upperRight = PanelPoint(panel, 0.94f, 0.94f);
+		float width = Mathf.Abs(upperRight.x - lowerLeft.x);
+		float height = Mathf.Abs(upperRight.y - lowerLeft.y);
+		float centreX = (lowerLeft.x + upperRight.x) * 0.5f;
+		float centreY = (lowerLeft.y + upperRight.y) * 0.5f;
+		float left = Mathf.Min(lowerLeft.x, upperRight.x);
+		float z = -60f;
+		CreateSolidQuad(root.transform, new Vector3((pageLowerLeft.x + pageUpperRight.x) * 0.5f, (pageLowerLeft.y + pageUpperRight.y) * 0.5f, z), pageWidth, pageHeight, new Color(0.07f, 0.08f, 0.12f, 1f), 100);
+		CreateSolidQuad(root.transform, new Vector3(centreX, centreY + height * 0.5f - 4f, z - 2f), width, 10f, new Color(1f, 0.72f, 0.15f, 1f), 101);
+		UILabel title = CreateMenuLabel(root.transform);
+		if (title != null)
+		{
+			title.depth = 110;
+			title.text = "CONTROLS";
+			title.transform.localScale = new Vector3(30f, 30f, 1f);
+			title.transform.localPosition = new Vector3(centreX, centreY + height * 0.40f, z - 6f);
+			ApplyDialogMaterial(title);
+		}
+		float headerY = centreY + height * 0.26f;
+		float rowStep = height * 0.078f;
+		float actionX = left + width * 0.06f;
+		float keyboardX = left + width * 0.32f;
+		float padX = left + width * 0.60f;
+		CreateControlsLabel(root.transform, "COMMAND", actionX, headerY, z - 6f, 12f, new Color(1f, 0.72f, 0.15f, 1f));
+		CreateControlsLabel(root.transform, "KEYBOARD + MOUSE", keyboardX, headerY, z - 6f, 12f, new Color(1f, 0.72f, 0.15f, 1f));
+		CreateControlsLabel(root.transform, "XBOX PAD", padX, headerY, z - 6f, 12f, new Color(1f, 0.72f, 0.15f, 1f));
+		string[,] rows = new string[8, 3]
+		{
+			{ "MOVE", "WASD OR ARROWS", "LEFT STICK OR D-PAD" },
+			{ "ATTACK", ", SPACE OR CLICK", "X OR B" },
+			{ "JUMP", ". OR RIGHT CLICK", "A" },
+			{ "WEAPON NEXT", "/ (SLASH)", "RB" },
+			{ "WEAPON PREV", "NOT BOUND", "LB" },
+			{ "PAUSE", "ESC", "START OR BACK" },
+			{ "MENUS", "ESC, CLICK, ARROWS", "A, D-PAD, START" },
+			{ "TEXT BOXES", "ESC OR CLICK", "A OR X" }
+		};
+		for (int i = 0; i < rows.GetLength(0); i++)
+		{
+			float rowY = headerY - rowStep * (float)(i + 1);
+			CreateControlsLabel(root.transform, rows[i, 0], actionX, rowY, z - 6f, 12f, Color.white);
+			CreateControlsLabel(root.transform, rows[i, 1], keyboardX, rowY, z - 6f, 12f, Color.white);
+			CreateControlsLabel(root.transform, rows[i, 2], padX, rowY, z - 6f, 12f, Color.white);
+		}
+		UILabel hint = CreateMenuLabel(root.transform);
+		if (hint != null)
+		{
+			hint.depth = 110;
+			hint.text = "LEFT ARROW OR ESC TO GO BACK";
+			hint.transform.localScale = new Vector3(11f, 11f, 1f);
+			hint.transform.localPosition = new Vector3(centreX, centreY - height * 0.47f, z - 6f);
+			hint.color = new Color(0.75f, 0.78f, 0.82f, 1f);
+			ApplyDialogMaterial(hint);
+		}
+		// The green back arrow belongs to the options page, not this one.
+		if (BackButton != null)
+		{
+			BackButton.SetActive(false);
+		}
+		HideSettingsArt(screenRoot, root);
+		BlockOptionsInput(root);
+		Debug.Log("[Controls] screen shown");
+		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
+		{
+			StartJob(CaptureControlsShot());
+		}
+	}
+
+	private UIWidget[] mFadedWidgets;
+
+	private Color[] mFadedColors;
+
+	// The options page is drawn by several NGUI panels at depths the runtime
+	// sorts by material, so the page's own quad cannot reliably cover the
+	// lettering. Fade the options widgets out instead and put them back.
+	private Transform FindSettingsRoot(Transform from)
+	{
+		Transform root = from;
+		while (root != null)
+		{
+			if (root.name == "Settings GUI")
+			{
+				return root;
+			}
+			root = root.parent;
+		}
+		return null;
+	}
+
+	private void HideSettingsArt(Transform screenRoot, GameObject page)
+	{
+		if (screenRoot == null || page == null)
+		{
+			return;
+		}
+		UIWidget[] widgets = screenRoot.GetComponentsInChildren<UIWidget>(true);
+		mFadedWidgets = widgets;
+		mFadedColors = new Color[widgets.Length];
+		for (int i = 0; i < widgets.Length; i++)
+		{
+			UIWidget widget = widgets[i];
+			if (widget == null)
+			{
+				continue;
+			}
+			mFadedColors[i] = widget.color;
+			if (widget.transform.IsChildOf(page.transform))
+			{
+				continue;
+			}
+			Color color = widget.color;
+			color.a = 0f;
+			widget.color = color;
+		}
+	}
+
+	private void RestoreSettingsArt()
+	{
+		if (mFadedWidgets == null || mFadedColors == null)
+		{
+			return;
+		}
+		for (int i = 0; i < mFadedWidgets.Length; i++)
+		{
+			if (mFadedWidgets[i] != null)
+			{
+				mFadedWidgets[i].color = mFadedColors[i];
+			}
+		}
+		mFadedWidgets = null;
+		mFadedColors = null;
+	}
+
+	private IEnumerator CaptureControlsShot()
+	{
+		yield return new WaitForSeconds(1f);
+		TakeShot("uishot_controls.png");
+	}
+
+	private void CreateControlsLabel(Transform parent, string text, float x, float y, float z, float size, Color color)
+	{
+		UILabel label = CreateMenuLabel(parent);
+		if (label == null)
+		{
+			return;
+		}
+		label.depth = 110;
+		label.text = text;
+		label.pivot = UIWidget.Pivot.Left;
+		label.color = color;
+		label.transform.localScale = new Vector3(size, size, 1f);
+		label.transform.localPosition = new Vector3(x, y, z);
+		ApplyDialogMaterial(label);
+	}
+
+	private void CloseControls()
+	{
+		if (mControlsScreen == null)
+		{
+			return;
+		}
+		RestoreBlockedInput();
+		RestoreSettingsArt();
+		if (BackButton != null)
+		{
+			BackButton.SetActive(true);
+		}
+		UnityEngine.Object.Destroy(mControlsScreen);
+		mControlsScreen = null;
+		Debug.Log("[Controls] screen hidden");
+	}
+
+	// A flat tinted quad: NGUI has no plain colour widget, and a 1x1 texture
+	// needs no atlas art.
+	private void CreateSolidQuad(Transform parent, Vector3 position, float width, float height, Color color, int depth)
+	{
+		if (mSolidTexture == null)
+		{
+			mSolidTexture = new Texture2D(1, 1);
+			mSolidTexture.SetPixel(0, 0, Color.white);
+			mSolidTexture.Apply();
+			mSolidTexture.hideFlags = HideFlags.HideAndDontSave;
+		}
+		GameObject go = new GameObject("Quad");
+		go.layer = parent.gameObject.layer;
+		go.transform.parent = parent;
+		go.transform.localPosition = position;
+		go.transform.localRotation = Quaternion.identity;
+		go.transform.localScale = new Vector3(width, height, 1f);
+		UITexture texture = go.AddComponent<UITexture>();
+		UIFont font = FindHandDrawnFont();
+		if (font != null && font.material != null)
+		{
+			// Unlit/Texture ignores alpha, so borrow the font's transparent
+			// shader the same way the reset-save art does.
+			texture.shader = font.material.shader;
+		}
+		texture.mainTexture = mSolidTexture;
+		texture.color = color;
+		texture.depth = depth;
+		texture.pivot = UIWidget.Pivot.Center;
+	}
+
+	// Screen position turned into coordinates this panel's widgets use, so the
+	// page can sit in the same space as the checkboxes whatever the panel's
+	// own placement is.
+	private static Vector3 PanelPoint(Transform panel, float x, float y)
+	{
+		Camera camera = NGUITools.FindCameraForLayer(panel.gameObject.layer);
+		if (camera == null)
+		{
+			return Vector3.zero;
+		}
+		Vector3 world = camera.ViewportToWorldPoint(new Vector3(x, y, camera.nearClipPlane + 10f));
+		return panel.InverseTransformPoint(world);
 	}
 
 	private static Transform FindChild(Transform root, string name)

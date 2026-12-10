@@ -224,7 +224,7 @@ the story movies.
    wordmark in the main menu atlas and written into the exe's icon resources
    after every build (`Assets/Editor/PlayerIcon.cs`). `Build/icon.png` is not
    used: it has a black blob burnt into its bottom-right corner.
-17. **Cheat codes** - sixteen codes can be typed on the keyboard during a
+17. **Cheat codes** - twenty codes can be typed on the keyboard during a
    level (see [Cheat codes](#cheat-codes)). They are read from a rolling
    `Input.inputString` buffer, so any wrong letter simply resets the match and
    the player's WASD/arrow movement is unaffected. The unlock codes mark the
@@ -288,6 +288,10 @@ confirms the code and fades out.
 | `bloodrush` | Super speed: 1.8x running and jumping (toggle) |
 | `supersize` | Frank is 50% bigger and does 50% more weapon damage (toggle) |
 | `shrinkray` | Frank is shrunk to 25% of his size (toggle) |
+| `tinyterrors` | Every enemy shrinks to 25% and hits for half damage (toggle) |
+| `fullmoon` | Frank's weapon damage is doubled (toggle) |
+| `midastouch` | Every kill leaves a valuable pickup (toggle) |
+| `nosferatu` | Every enemy Frank hits heals him a little (toggle) |
 
 Weapon, level, stat and weapon-upgrade cheats are written to the save. The
 toggles and the money cheat last until the game exits; money is topped up
@@ -314,9 +318,10 @@ again whenever it would drop below 999,999.
   Verified end to end with the pad: the box appears, **NO** cancels, and
   **YES** logs `[PlayerSave] Profile erased on request`, keeps the old
   progress in `.bak` and brings up a fresh instance with the marker consumed.
-* Cheat codes: all sixteen typed codes have been entered in the built player
-  during a level (fourteen in v2.9, `supersize` and `shrinkray` in the
-  current build). Each printed its toast and its `[Cheat]` log line,
+* Cheat codes: all twenty typed codes have been entered in the built player
+  during a level (fourteen in v2.9, `supersize` and `shrinkray` in v2.11,
+  `tinyterrors`, `fullmoon`, `midastouch` and `nosferatu` in the current
+  build). Each printed its toast and its `[Cheat]` log line,
   `sunlight` reported `ENEMIES CLEARED` on a live wave (and
   `NO ENEMIES ON SCREEN` on an empty street), `alphawolf` logged
   `stats=10/10/10/10`, `armedtotheteeth` logged the upgraded weapon count,
@@ -325,7 +330,13 @@ again whenever it would drop below 999,999.
   restored both when retyped. `shrinkray` scaled the model to 25%, kept the
   feet planted, survived a level change, walked and fired normally at that
   size, and restored the model when retyped. Typing either size code clears
-  the other. No exceptions.
+  the other. `tinyterrors` logged `enemies=12` with the wave shrunk to 25%,
+  turned every enemy hit into half damage (`enemy damage 8 -> 4`), and shrank
+  the gibs, blood drops and death smoke with the bodies. `fullmoon` logged
+  `damage=50` against the unmodified 25 and restored it when retyped.
+  `midastouch` logged `midas drop` for each kill and left a valuable on the
+  ground, and `nosferatu` logged `nosferatu heal 1` on every hit. No
+  exceptions.
 
 Two known, harmless export artifacts remain:
 
@@ -369,6 +380,12 @@ Two known, harmless export artifacts remain:
 * Input uses NGUI touch handling with mouse fallbacks, so the menus and the
   weapon selector still take mouse clicks. Multi-touch gestures without a mouse
   equivalent may not work.
+* **Controls page.** Options has a second page with the full keyboard, mouse and
+  pad bindings. Right arrow / **D** / D-pad right / stick right opens it; left
+  arrow, **Esc**, **Back** or **Start** returns to options. The page is built
+  at runtime from
+  the menu's font: it fades the options artwork out while it is up and blocks
+  clicks and pad focus from reaching the checkboxes behind it.
 * **On-screen touch controls are hidden.** The direction wheel and the attack
   and jump buttons are tinted out and stop catching clicks at level load, so
   they no longer cover the artwork; the weapon selector on the right stays.

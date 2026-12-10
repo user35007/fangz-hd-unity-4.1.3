@@ -117,6 +117,9 @@ The on-screen direction wheel and the attack/jump buttons are hidden in this
 desktop build so they do not cover the art. The weapon selector on the right of
 the screen is still there and still clickable.
 
+The same table is in the game: on the options screen press **right** for a
+**CONTROLS** page listing every binding, and **left** or **Esc** to come back.
+
 ### Xbox 360 controller
 
 | Action | Button |
@@ -225,8 +228,12 @@ Three perks are also sold in the warehouse:
 
 * Progress is stored in `FangzHD_Data\FangzHD.save`, next to the executable.
   On exit the game refreshes `FangzHD.save.bak`.
-* Settings > Options has the sound and music toggles, plus a **RESET SAVE**
-  checkbox. Ticking it opens a confirmation box whose default answer is **NO**.
+* Settings > Options has a **CONTROLS** page: press **right** (right arrow key,
+  **D**, or the pad's D-pad/left stick) on the options screen. It lists every
+  binding on one screen; **left**, **Esc** or the pad's **Back**/**Start**
+  returns. Options itself keeps the
+  sound and music toggles, plus a **RESET SAVE** checkbox. Ticking it opens a
+  confirmation box whose default answer is **NO**.
   Confirming wipes the profile and starts over from stock settings; the old
   profile is kept in `FangzHD.save.bak` until the next normal exit.
 * Launch options: `-restoresave` restores the backup at startup, and
@@ -258,6 +265,10 @@ of the screen confirms each code and fades out after two seconds.
 | `bloodrush` | Super speed: 1.8x running and jumping (toggle) |
 | `supersize` | Frank is 50% bigger and does 50% more weapon damage (toggle) |
 | `shrinkray` | Frank is shrunk to 25% of his size (toggle) |
+| `tinyterrors` | Every enemy shrinks to 25% and hits for half damage (toggle) |
+| `fullmoon` | Frank's weapon damage is doubled (toggle) |
+| `midastouch` | Every kill leaves a valuable pickup (toggle) |
+| `nosferatu` | Every enemy Frank hits heals him a little (toggle) |
 
 Weapon, level, stat and upgrade codes are written to the save. The toggles and
 the money cheat last until the game exits.
