@@ -256,6 +256,7 @@ of the screen confirms each code and fades out after two seconds.
 | `alphawolf` | Max every player stat |
 | `armedtotheteeth` | Max-upgrade every owned weapon and refill its magazine |
 | `bloodrush` | Super speed: 1.8x running and jumping (toggle) |
+| `supersize` | Frank is 50% bigger and does 50% more weapon damage (toggle) |
 
 Weapon, level, stat and upgrade codes are written to the save. The toggles and
 the money cheat last until the game exits.

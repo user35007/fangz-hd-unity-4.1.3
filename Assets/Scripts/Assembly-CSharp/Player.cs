@@ -343,6 +343,10 @@ public class Player : Actor
 
 	private Vector3 mInitShadowScale;
 
+	private Transform mFrankTransform;
+
+	private Vector3 mInitFrankScale;
+
 	private float mYMovement = -0.16333f;
 
 	private bool mIsDirectionWheelPressed;
@@ -433,7 +437,12 @@ public class Player : Actor
 	{
 		get
 		{
-			return mInventoryWeaponBeingUsed.DamagePerRound[mInventoryWeaponBeingUsed.CurrentLevel - 1];
+			int num = mInventoryWeaponBeingUsed.DamagePerRound[mInventoryWeaponBeingUsed.CurrentLevel - 1];
+			if (CheatCodes.Giant)
+			{
+				num = Mathf.RoundToInt((float)num * CheatCodes.GiantDamageScale);
+			}
+			return num;
 		}
 	}
 
@@ -619,6 +628,20 @@ public class Player : Actor
 	{
 		string text = mDataManager.GetWeapon(mWeaponBeingUsed).MaxAmountOfAmmo[mDataManager.GetWeapon(mWeaponBeingUsed).CurrentLevel - 1].ToString();
 		mAmmoLabel.text = ammo.ToString("D" + text.Length) + "/" + text;
+	}
+
+	public void ApplyGiantScale()
+	{
+		if (mFrankTransform == null)
+		{
+			mFrankTransform = mTransform.Find("Frank");
+			if (mFrankTransform == null)
+			{
+				return;
+			}
+			mInitFrankScale = mFrankTransform.localScale;
+		}
+		mFrankTransform.localScale = mInitFrankScale * (CheatCodes.Giant ? CheatCodes.GiantVisualScale : 1f);
 	}
 
 	private void SetWeaponBeingUsed(WeaponName weapon)
@@ -1137,6 +1160,7 @@ public class Player : Actor
 		mDeltaHeight = MaxHeight - MinHeight;
 		mMotion = mTransform.Find("Frank/Root/Motion");
 		mLastMotionPos = Vector3.zero;
+		ApplyGiantScale();
 		gameObject = GameObject.FindGameObjectWithTag("WeaponShiftButton");
 		if (gameObject != null)
 		{

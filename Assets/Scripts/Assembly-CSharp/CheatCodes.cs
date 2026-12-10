@@ -34,6 +34,8 @@ public static class CheatCodes
 
 	private const string kSuperSpeed = "bloodrush";
 
+	private const string kGiant = "supersize";
+
 	private const int kLastLevel = 9;
 
 	private const int kMaxStatLevel = 10;
@@ -57,6 +59,12 @@ public static class CheatCodes
 	public static bool UnlimitedSpecial;
 
 	public static bool SuperSpeed;
+
+	public static bool Giant;
+
+	public const float GiantVisualScale = 1.5f;
+
+	public const float GiantDamageScale = 1.5f;
 
 	private static string mTyped = string.Empty;
 
@@ -145,6 +153,10 @@ public static class CheatCodes
 		{
 			return kSuperSpeed;
 		}
+		if (typed.EndsWith(kGiant))
+		{
+			return kGiant;
+		}
 		return null;
 	}
 
@@ -218,6 +230,22 @@ public static class CheatCodes
 		{
 			SuperSpeed = !SuperSpeed;
 			Toast(SuperSpeed ? "SUPER SPEED ON" : "SUPER SPEED OFF");
+			return;
+		}
+		if (code == kGiant)
+		{
+			Giant = !Giant;
+			Toast(Giant ? "SUPERSIZE ON" : "SUPERSIZE OFF");
+			GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
+			if (playerGo != null)
+			{
+				Player player = playerGo.GetComponent<Player>();
+				if (player != null)
+				{
+					player.ApplyGiantScale();
+					Debug.Log("[Cheat] giant=" + Giant + " damage=" + player.WeaponDamage);
+				}
+			}
 			return;
 		}
 		if (code == kKillAllEnemies)
