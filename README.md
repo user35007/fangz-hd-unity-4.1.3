@@ -381,11 +381,15 @@ Two known, harmless export artifacts remain:
   weapon selector still take mouse clicks. Multi-touch gestures without a mouse
   equivalent may not work.
 * **Controls page.** Options has a second page with the full keyboard, mouse and
-  pad bindings. Right arrow / **D** / D-pad right / stick right opens it; left
-  arrow, **Esc**, **Back** or **Start** returns to options. The page is built
-  at runtime from
-  the menu's font: it fades the options artwork out while it is up and blocks
-  clicks and pad focus from reaching the checkboxes behind it.
+  pad bindings, drawn on the same brick wall and frame as the options screen
+  rather than over them. A right-pointing arrow at the top right of options (or
+  right arrow / **D** / D-pad right / stick right) opens it; left arrow,
+  **Esc**, **Back** or **Start** returns to options. Attack, jump and both
+  weapon-change actions can be rebound there: click a row or pick it with
+  up/down, press **Enter** (or **A**) to listen, then press the key or pad
+  button you want. **Esc** cancels; the choices are stored in player prefs.
+  Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
+  on its buttons whatever the keyboard is set to.
 * **On-screen touch controls are hidden.** The direction wheel and the attack
   and jump buttons are tinted out and stop catching clicks at level load, so
   they no longer cover the artwork; the weapon selector on the right stays.

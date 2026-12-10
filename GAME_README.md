@@ -117,8 +117,11 @@ The on-screen direction wheel and the attack/jump buttons are hidden in this
 desktop build so they do not cover the art. The weapon selector on the right of
 the screen is still there and still clickable.
 
-The same table is in the game: on the options screen press **right** for a
-**CONTROLS** page listing every binding, and **left** or **Esc** to come back.
+The same table is in the game: on the options screen an arrow at the top right
+opens a **CONTROLS** page listing every binding; **left** or **Esc** comes back.
+Attack, jump and the two weapon-change actions can be rebound there - click a
+row (or pick it with up/down), press **Enter**, then press the key or pad button
+you want. **Esc** cancels and the choice is remembered.
 
 ### Xbox 360 controller
 
@@ -228,10 +231,11 @@ Three perks are also sold in the warehouse:
 
 * Progress is stored in `FangzHD_Data\FangzHD.save`, next to the executable.
   On exit the game refreshes `FangzHD.save.bak`.
-* Settings > Options has a **CONTROLS** page: press **right** (right arrow key,
-  **D**, or the pad's D-pad/left stick) on the options screen. It lists every
-  binding on one screen; **left**, **Esc** or the pad's **Back**/**Start**
-  returns. Options itself keeps the
+* Settings > Options has a **CONTROLS** page: press the arrow at the top right
+  (or right arrow, **D**, or the pad's D-pad/left stick) on the options screen.
+  It lists every binding on one screen and lets you rebind attack, jump and the
+  weapon keys; **left**, **Esc** or the pad's **Back**/**Start** returns.
+  Options itself keeps the
   sound and music toggles, plus a **RESET SAVE** checkbox. Ticking it opens a
   confirmation box whose default answer is **NO**.
   Confirming wipes the profile and starts over from stock settings; the old

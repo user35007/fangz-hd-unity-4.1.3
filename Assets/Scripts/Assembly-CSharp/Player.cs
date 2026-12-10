@@ -3799,7 +3799,7 @@ public class Player : Actor
 				rightClicks++;
 			}
 		}
-		bool jumpPressed = Input.GetKey(KeyCode.JoystickButton0) || Input.GetKey(KeyCode.Period) || rightButton || rightClicks > 0;
+		bool jumpPressed = KeyBindings.IsHeld(BindAction.Jump) || rightButton || rightClicks > 0;
 		if (jumpPressed != mDesktopPadJump)
 		{
 			if (UICamera.padDiagnostics)
@@ -3817,7 +3817,7 @@ public class Player : Actor
 		// resting on WASD; some laptop touchpad drivers drop button presses
 		// entirely while a movement key is held, so a key is the only reliable
 		// way to walk and attack at the same time.
-		bool attackPressed = Input.GetKey(KeyCode.JoystickButton2) || Input.GetKey(KeyCode.JoystickButton1) || Input.GetKey(KeyCode.Comma) || Input.GetKey(KeyCode.Space);
+		bool attackPressed = KeyBindings.IsHeld(BindAction.Attack);
 		if (desktopWeaponType == WeaponType.FirearmContinuousShot)
 		{
 			// Holding is the fire button for automatic weapons.
@@ -3883,7 +3883,7 @@ public class Player : Actor
 		}
 		if (mWeaponShift != null && mWeaponShift.gameObject.activeInHierarchy && !DontAnswerToInput)
 		{
-			if (Input.GetKeyDown(KeyCode.JoystickButton5) || Input.GetKeyDown(KeyCode.Slash))
+			if (KeyBindings.IsDown(BindAction.WeaponNext))
 			{
 				if (UICamera.padDiagnostics)
 				{
@@ -3891,7 +3891,7 @@ public class Player : Actor
 				}
 				mWeaponShift.GamepadShift(true);
 			}
-			if (Input.GetKeyDown(KeyCode.JoystickButton4))
+			if (KeyBindings.IsDown(BindAction.WeaponPrev))
 			{
 				if (UICamera.padDiagnostics)
 				{
