@@ -357,6 +357,7 @@ public class Enemy : Actor
 			InitializeParticleEffects(LowerImpactBlownDeaths[l].ParticleEffects);
 		}
 		SkeletonPrefab = GameObject.FindGameObjectWithTag(SkeletonTag);
+		ApplyShrinkScale();
 	}
 
 	protected override void Start()
@@ -386,6 +387,7 @@ public class Enemy : Actor
 
 	public virtual void Initialize()
 	{
+		ApplyShrinkScale();
 		if (mCurrentState == EnemyState.Idle || mCurrentState == EnemyState.ControlledWalk || mCurrentState == EnemyState.KO)
 		{
 			ActorBA.GetComponent<BoneAnimation>().enabled = true;
@@ -463,6 +465,7 @@ public class Enemy : Actor
 
 	public virtual void LiteInitialize()
 	{
+		ApplyShrinkScale();
 		ActorBA.GetComponent<BoneAnimation>().enabled = true;
 		mRenderer.enabled = true;
 		mNavMeshAgent.Resume();
@@ -981,8 +984,9 @@ public class Enemy : Actor
 			GameObject go = ObjectPoolController.Instantiate(SkeletonPrefab, mTransform.position + SkeletonOffset, Quaternion.identity);
 			if (go != null)
 			{
-				go.transform.localScale = mTransform.localScale;
-				go.GetComponent<SkeletonDeath>().Die(FireSkeleton, SkeletonScale);
+				float num = CheatCodes.EnemyEffectScale;
+				go.transform.localScale = mTransform.localScale * num;
+				go.GetComponent<SkeletonDeath>().Die(FireSkeleton, SkeletonScale * num);
 				yield return new WaitForSeconds(7f / 30f);
 				PlayAnimations(BurnoutAnim);
 				yield return new WaitForSeconds(11f / 30f);
@@ -1150,8 +1154,9 @@ public class Enemy : Actor
 			GameObject go = ObjectPoolController.Instantiate(SkeletonPrefab, mTransform.position + SkeletonOffset, Quaternion.identity);
 			if (go != null)
 			{
-				go.transform.localScale = mTransform.localScale;
-				go.GetComponent<SkeletonDeath>().Die(PlasmaSkeleton, SkeletonScale);
+				float num = CheatCodes.EnemyEffectScale;
+				go.transform.localScale = mTransform.localScale * num;
+				go.GetComponent<SkeletonDeath>().Die(PlasmaSkeleton, SkeletonScale * num);
 				yield return new WaitForSeconds(7f / 30f);
 				PlayAnimations(PlasmaoutAnim);
 				yield return new WaitForSeconds(11f / 30f);
@@ -1365,11 +1370,11 @@ public class Enemy : Actor
 		}
 		if (!halfTheInitialBlood)
 		{
-			GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 6, 12, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+			GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 6, 12, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 		}
 		else
 		{
-			GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 3, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+			GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 3, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 		}
 		if (!noExtraBlood)
 		{
@@ -1382,11 +1387,11 @@ public class Enemy : Actor
 				float dirY5 = -0.05f;
 				randX += dirX5;
 				randY += dirY5;
-				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 				yield return new WaitForSeconds(0.1f);
 				randX += dirX5;
 				randY += dirY5;
-				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 				break;
 			}
 			case MeleeHitType.Leftward:
@@ -1397,11 +1402,11 @@ public class Enemy : Actor
 				float dirY4 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				randX += dirX4;
 				randY += dirY4;
-				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 				yield return new WaitForSeconds(0.1f);
 				randX += dirX4;
 				randY += dirY4;
-				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 				break;
 			}
 			case MeleeHitType.KO:
@@ -1411,7 +1416,7 @@ public class Enemy : Actor
 				float dirY3 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				randX += dirX3;
 				randY += dirY3;
-				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 4, 10, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 				yield return new WaitForSeconds(0.05f);
 				randX -= dirX3;
 				randY -= dirY3;
@@ -1419,7 +1424,7 @@ public class Enemy : Actor
 				dirY3 = UnityEngine.Random.Range(-0.05f, 0.05f);
 				randX += dirX3;
 				randY += dirY3;
-				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane);
+				GameParticleController.Instance.Splat(-1f * (0f - mPlayerTransform.localScale.x), 3f * (0f - mPlayerTransform.localScale.x), 2f, 4f, 2, 6, new Vector3(randX, randY, 0f) + BloodOffset, parent, inCartoonPlane, CheatCodes.EnemyEffectScale);
 				break;
 			}
 			}
@@ -1742,16 +1747,16 @@ public class Enemy : Actor
 	{
 		float x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
 		float y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
-		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 2f, 1f, 0, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
+		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 2f, 1f, 0, 6, new Vector3(x, y, 0f), mTorsoTransform, true, CheatCodes.EnemyEffectScale);
 		x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
 		y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
-		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 2, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
+		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 2, 6, new Vector3(x, y, 0f), mTorsoTransform, true, CheatCodes.EnemyEffectScale);
 		x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
 		y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
-		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 0, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
+		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 0, 6, new Vector3(x, y, 0f), mTorsoTransform, true, CheatCodes.EnemyEffectScale);
 		x = UnityEngine.Random.RandomRange(TorsoRandomMinX, TorsoRandomMaxX);
 		y = UnityEngine.Random.RandomRange(TorsoRandomMinY, TorsoRandomMaxY);
-		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 2, 6, new Vector3(x, y, 0f), mTorsoTransform, true);
+		GameParticleController.Instance.Splat(1f * (0f - mPlayerTransform.localScale.x), 4f * (0f - mPlayerTransform.localScale.x), 1f, 5f, 2, 6, new Vector3(x, y, 0f), mTorsoTransform, true, CheatCodes.EnemyEffectScale);
 	}
 
 	protected void PlayBloodEffects(DeathBloodEffect[] effects)
@@ -1771,7 +1776,7 @@ public class Enemy : Actor
 		yield return new WaitForSeconds(effect.Delay);
 		for (int j = 0; j < effect.NumSquirts; j++)
 		{
-			GameParticleController.Instance.Squirt(effect.Splat, effect.MinXForce * mTransform.localScale.x, effect.MaxXForce * mTransform.localScale.x, effect.MinYForce, effect.MaxYForce, effect.MinParticles, effect.MaxParticles, effect.SquirtEmissionRate, effect.SquirtEmissionTime, new Vector3(effect.Offset.x, effect.Offset.y, effect.Offset.z), effect.Bone);
+			GameParticleController.Instance.Squirt(effect.Splat, effect.MinXForce * mTransform.localScale.x, effect.MaxXForce * mTransform.localScale.x, effect.MinYForce, effect.MaxYForce, effect.MinParticles, effect.MaxParticles, effect.SquirtEmissionRate, effect.SquirtEmissionTime, new Vector3(effect.Offset.x, effect.Offset.y, effect.Offset.z), effect.Bone, CheatCodes.EnemyEffectScale);
 			AudioController.Play("Squirt");
 			yield return new WaitForSeconds(effect.DelayBetweenSquirts);
 		}
@@ -1806,8 +1811,20 @@ public class Enemy : Actor
 		GameObject go = ObjectPoolController.Instantiate(effect.CPS, effect.Bone.position, Quaternion.Euler(new Vector3(270f, 180f, 180f)));
 		if (go != null)
 		{
-			go.transform.localPosition += effect.Offset;
+			// Cheat code tinyterrors: gore and smoke match the shrunken enemy.
+			// Unity 4 particles ignore the transform scale, so the instance's
+			// start size and speed are set from the pooled effect's own values.
+			float num = CheatCodes.EnemyEffectScale;
+			go.transform.localScale = effect.CPS.transform.localScale;
+			go.transform.localPosition += effect.Offset * num;
 			ParticleSystem ps = go.GetComponent<ParticleSystem>();
+			ParticleSystem[] componentsInChildren = effect.CPS.GetComponentsInChildren<ParticleSystem>(true);
+			ParticleSystem[] componentsInChildren2 = go.GetComponentsInChildren<ParticleSystem>(true);
+			for (int k = 0; k < componentsInChildren2.Length && k < componentsInChildren.Length; k++)
+			{
+				componentsInChildren2[k].startSize = componentsInChildren[k].startSize * num;
+				componentsInChildren2[k].startSpeed = componentsInChildren[k].startSpeed * num;
+			}
 			for (int i = 0; i < UnityEngine.Random.Range(effect.MinParticles, effect.MaxParticles + 1); i++)
 			{
 				ps.Emit(new ParticleSystem.Particle
@@ -1820,7 +1837,7 @@ public class Enemy : Actor
 					rotation = 0f,
 					size = ps.startSize,
 					startLifetime = ps.startLifetime,
-					velocity = new Vector3(UnityEngine.Random.Range(effect.MinXForce * mTransform.localScale.x, effect.MaxXForce * mTransform.localScale.x), UnityEngine.Random.Range(effect.MinYForce, effect.MaxYForce), UnityEngine.Random.Range(-0.3f, 0.65f))
+					velocity = new Vector3(UnityEngine.Random.Range(effect.MinXForce * mTransform.localScale.x * num, effect.MaxXForce * mTransform.localScale.x * num), UnityEngine.Random.Range(effect.MinYForce * num, effect.MaxYForce * num), UnityEngine.Random.Range(-0.3f, 0.65f) * num)
 				});
 			}
 			yield return new WaitForSeconds(4.5f);
@@ -1999,6 +2016,11 @@ public class Enemy : Actor
 
 	protected void Damage(int damage, bool destructionSmoke = true)
 	{
+		// Cheat code nosferatu: every enemy hit feeds Frank a little health.
+		if (CheatCodes.Nosferatu && damage > 0 && mPlayer != null)
+		{
+			mPlayer.HealFromCheat(CheatCodes.NosferatuHeal);
+		}
 		if (mCurrentEnergy != 0)
 		{
 			// Cheat: onestake. Any positive hit takes the rest of the bar; the
@@ -2058,6 +2080,13 @@ public class Enemy : Actor
 
 	protected virtual void IssueCollectable()
 	{
+		// Cheat code midastouch: every kill leaves something worth money.
+		if (CheatCodes.MidasTouch)
+		{
+			Debug.Log("[Cheat] midas drop");
+			EnemyManagementSystem.Instance.InstantiateValuableCollectable(mTorsoTransform.position);
+			return;
+		}
 		float num = UnityEngine.Random.Range(0f, 1f);
 		if (num < ChanceOfCollectable)
 		{
@@ -2302,6 +2331,62 @@ public class Enemy : Actor
 				ActorBA[WalkInRageAnim].speed = 1f;
 			}
 		}
+	}
+
+	// Cheat code tinyterrors: shrink the visual roots only. The enemy root
+	// carries the facing flip and the 1.414 vertical stretch, and the colliders
+	// live on the root, so they must keep their size; the sprite hierarchy under
+	// each BoneAnimation is safe to scale. Bosses keep several forms (Mortok v1,
+	// v2 and the transformation), so every top-level form is cached and scaled.
+	private Transform[] mShrinkVisualRoots;
+
+	private Vector3[] mShrinkVisualScales;
+
+	public void ApplyShrinkScale()
+	{
+		if (mShrinkVisualRoots == null)
+		{
+			CacheShrinkVisuals();
+		}
+		float num = CheatCodes.ShrinkEnemies ? CheatCodes.EnemyVisualScale : 1f;
+		for (int i = 0; i < mShrinkVisualRoots.Length; i++)
+		{
+			if (mShrinkVisualRoots[i] != null)
+			{
+				mShrinkVisualRoots[i].localScale = mShrinkVisualScales[i] * num;
+			}
+		}
+	}
+
+	private void CacheShrinkVisuals()
+	{
+		BoneAnimation[] array = GetComponentsInChildren<BoneAnimation>(true);
+		int num = 0;
+		for (int i = 0; i < array.Length; i++)
+		{
+			if (IsTopLevelVisual(array[i].transform))
+			{
+				num++;
+			}
+		}
+		mShrinkVisualRoots = new Transform[num];
+		mShrinkVisualScales = new Vector3[num];
+		int num2 = 0;
+		for (int j = 0; j < array.Length; j++)
+		{
+			Transform transform = array[j].transform;
+			if (IsTopLevelVisual(transform))
+			{
+				mShrinkVisualRoots[num2] = transform;
+				mShrinkVisualScales[num2] = transform.localScale;
+				num2++;
+			}
+		}
+	}
+
+	private static bool IsTopLevelVisual(Transform visual)
+	{
+		return visual.parent == null || visual.parent.GetComponentInParent<BoneAnimation>() == null;
 	}
 
 	private void OnDisable()

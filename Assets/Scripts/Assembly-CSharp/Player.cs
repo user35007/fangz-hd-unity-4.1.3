@@ -442,6 +442,10 @@ public class Player : Actor
 			{
 				num = Mathf.RoundToInt((float)num * CheatCodes.GiantDamageScale);
 			}
+			if (CheatCodes.FullMoon)
+			{
+				num = Mathf.RoundToInt((float)num * CheatCodes.FullMoonDamageScale);
+			}
 			return num;
 		}
 	}
@@ -3277,6 +3281,36 @@ public class Player : Actor
 		}
 	}
 
+	// Cheat codes tinyterrors / fullmoon: enemy bites, cakes, vomit and smashes
+	// land softer under tinyterrors and hit twice as hard under fullmoon.
+	private static float ScaleEnemyDamage(float energy)
+	{
+		float num = energy;
+		if (CheatCodes.ShrinkEnemies)
+		{
+			num = (float)Mathf.RoundToInt(num * CheatCodes.EnemyDamageScale);
+		}
+		if (CheatCodes.FullMoon)
+		{
+			num *= CheatCodes.FullMoonDamageScale;
+		}
+		if (num == energy)
+		{
+			return energy;
+		}
+		num = Mathf.Max(1f, num);
+		Debug.Log("[Cheat] enemy damage " + energy + " -> " + num);
+		return num;
+	}
+
+	// Cheat code nosferatu: every point of damage Frank lands feeds him a little.
+	public void HealFromCheat(float energy)
+	{
+		VariableEnergy = Mathf.Min((float)DataManager.Instance.PlayerMaxEnergy, VariableEnergy + energy);
+		Energy = VariableEnergy;
+		Debug.Log("[Cheat] nosferatu heal " + energy + " energy=" + VariableEnergy);
+	}
+
 	// Cheat codes garlic / givemeblood: absorb enemy damage before it can knock
 	// the player out. Invincible ignores it completely; unlimited health still
 	// spends it but never lets the bar reach zero.
@@ -3297,6 +3331,7 @@ public class Player : Actor
 
 	public void CakeKOEvent(int energy)
 	{
+		energy = (int)ScaleEnemyDamage(energy);
 		if (CheatAbsorbsDamage(energy))
 		{
 			return;
@@ -3315,6 +3350,7 @@ public class Player : Actor
 
 	public void VomitKOEvent(int energy)
 	{
+		energy = (int)ScaleEnemyDamage(energy);
 		if (CheatAbsorbsDamage(energy))
 		{
 			return;
@@ -3353,6 +3389,7 @@ public class Player : Actor
 
 	public void SmashEvent(float energy, Vector3 scale)
 	{
+		energy = ScaleEnemyDamage(energy);
 		if (CheatAbsorbsDamage(energy))
 		{
 			return;
@@ -3423,6 +3460,7 @@ public class Player : Actor
 
 	public void Hit1Event(float energy)
 	{
+		energy = ScaleEnemyDamage(energy);
 		if (CheatAbsorbsDamage(energy))
 		{
 			return;

@@ -249,6 +249,14 @@ public class GameParticleController : Entity
 
 	private long mAllDeactivateJobId;
 
+	private Vector3 mCriticalHitScale = Vector3.one;
+
+	private float[] mCriticalHitSizes;
+
+	private float[] mCriticalHitSpeeds;
+
+	private bool mDidCacheCriticalHitScale;
+
 	public static GameParticleController Instance
 	{
 		get
@@ -524,7 +532,7 @@ public class GameParticleController : Entity
 		objectDestroyer.TimeToDestroy = 4.2f;
 	}
 
-	public void Splat(float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, int maxParticles, Vector3 pos, Transform parent, bool inCartoonPlane)
+	public void Splat(float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, int maxParticles, Vector3 pos, Transform parent, bool inCartoonPlane, float scale = 1f)
 	{
 		Vector3 zero = Vector3.zero;
 		GameObject gameObject = ObjectPoolController.Instantiate(position: (!(parent != null)) ? pos : parent.TransformPoint(pos), prefab: BloodSplats[UnityEngine.Random.Range(0, BloodSplats.Length)], quaternion: Quaternion.identity);
@@ -555,14 +563,16 @@ public class GameParticleController : Entity
 			}
 			particle.randomSeed = (uint)UnityEngine.Random.Range(0, int.MaxValue);
 			particle.rotation = 0f;
-			particle.size = BloodDropEmitter.startSize;
+			// Cheat code tinyterrors: the emitter lives in world space, so the
+			// drops are sized and thrown by hand instead of by a parent scale.
+			particle.size = BloodDropEmitter.startSize * scale;
 			particle.startLifetime = BloodDropEmitter.startLifetime;
-			particle.velocity = new Vector3(UnityEngine.Random.Range(minXForce, maxXForce), UnityEngine.Random.Range(minYForce, maxYForce), UnityEngine.Random.Range(-0.3f, 0.65f));
+			particle.velocity = new Vector3(UnityEngine.Random.Range(minXForce, maxXForce) * scale, UnityEngine.Random.Range(minYForce, maxYForce) * scale, UnityEngine.Random.Range(-0.3f, 0.65f) * scale);
 			BloodDropEmitter.Emit(particle);
 		}
 	}
 
-	public void Squirt(bool initialSplat, float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, int maxParticles, float emissionRate, float emitTime, Vector3 pos, Transform parent)
+	public void Squirt(bool initialSplat, float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, int maxParticles, float emissionRate, float emitTime, Vector3 pos, Transform parent, float scale = 1f)
 	{
 		if (initialSplat)
 		{
@@ -576,10 +586,10 @@ public class GameParticleController : Entity
 				StartJob(DestroyGo(gameObject, (float)component.CurrentClip.frames.Length / component.CurrentClip.fps));
 			}
 		}
-		StartJob(SquirtCo(minXForce, maxXForce, minYForce, maxYForce, minParticles, maxParticles, emissionRate, emitTime, pos, parent));
+		StartJob(SquirtCo(minXForce, maxXForce, minYForce, maxYForce, minParticles, maxParticles, emissionRate, emitTime, pos, parent, scale));
 	}
 
-	private IEnumerator SquirtCo(float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, float maxParticles, float emissionRate, float emitTime, Vector3 pos, Transform parent)
+	private IEnumerator SquirtCo(float minXForce, float maxXForce, float minYForce, float maxYForce, int minParticles, float maxParticles, float emissionRate, float emitTime, Vector3 pos, Transform parent, float scale)
 	{
 		float endTime = Time.time + emitTime;
 		float delay = 1f / emissionRate;
@@ -604,9 +614,11 @@ public class GameParticleController : Entity
 				}
 				p.randomSeed = (uint)UnityEngine.Random.Range(0, int.MaxValue);
 				p.rotation = 0f;
-				p.size = BloodDropEmitter.startSize;
+				// Cheat code tinyterrors: same as Splat, the drops live in world
+				// space, so size and throw are scaled explicitly.
+				p.size = BloodDropEmitter.startSize * scale;
 				p.startLifetime = BloodDropEmitter.startLifetime;
-				p.velocity = new Vector3(UnityEngine.Random.Range(minXForce, maxXForce), UnityEngine.Random.Range(minYForce, maxYForce), UnityEngine.Random.Range(-0.3f, 0.65f));
+				p.velocity = new Vector3(UnityEngine.Random.Range(minXForce, maxXForce) * scale, UnityEngine.Random.Range(minYForce, maxYForce) * scale, UnityEngine.Random.Range(-0.3f, 0.65f) * scale);
 				BloodDropEmitter.Emit(p);
 			}
 			yield return new WaitForSeconds(delay);
@@ -1099,6 +1111,7 @@ public class GameParticleController : Entity
 		GameObject gameObject = ObjectPoolController.Instantiate(CriticalHitPrefab, pos, Quaternion.identity);
 		if (gameObject != null)
 		{
+			ApplyEnemyEffectScale(gameObject);
 			StartJob(DestroyGo(gameObject, 0.7f));
 		}
 	}
@@ -1108,8 +1121,41 @@ public class GameParticleController : Entity
 		GameObject gameObject = ObjectPoolController.Instantiate(CriticalHitPrefab, pos, Quaternion.identity);
 		if (gameObject != null)
 		{
+			ApplyEnemyEffectScale(gameObject);
 			gameObject.transform.parent = parent;
 			StartJob(DestroyGo(gameObject, 0.7f));
+		}
+	}
+
+	// Cheat code tinyterrors: the chunks a shrunken enemy leaves behind have to
+	// shrink with it. Pooled effects keep their settings between uses, so the
+	// instance start size and speed are re-applied from the prefab's own values.
+	// The transform is left alone: scaling it does not resize Unity 4 particles.
+	private void ApplyEnemyEffectScale(GameObject go)
+	{
+		if (!mDidCacheCriticalHitScale)
+		{
+			if (CriticalHitPrefab != null)
+			{
+				mCriticalHitScale = CriticalHitPrefab.transform.localScale;
+				ParticleSystem[] componentsInChildren = CriticalHitPrefab.GetComponentsInChildren<ParticleSystem>(true);
+				mCriticalHitSizes = new float[componentsInChildren.Length];
+				mCriticalHitSpeeds = new float[componentsInChildren.Length];
+				for (int i = 0; i < componentsInChildren.Length; i++)
+				{
+					mCriticalHitSizes[i] = componentsInChildren[i].startSize;
+					mCriticalHitSpeeds[i] = componentsInChildren[i].startSpeed;
+				}
+			}
+			mDidCacheCriticalHitScale = true;
+		}
+		float num = CheatCodes.EnemyEffectScale;
+		go.transform.localScale = mCriticalHitScale;
+		ParticleSystem[] array = go.GetComponentsInChildren<ParticleSystem>(true);
+		for (int j = 0; j < array.Length && j < mCriticalHitSizes.Length; j++)
+		{
+			array[j].startSize = mCriticalHitSizes[j] * num;
+			array[j].startSpeed = mCriticalHitSpeeds[j] * num;
 		}
 	}
 

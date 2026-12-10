@@ -38,6 +38,14 @@ public static class CheatCodes
 
 	private const string kShrink = "shrinkray";
 
+	private const string kShrinkEnemies = "tinyterrors";
+
+	private const string kFullMoon = "fullmoon";
+
+	private const string kMidasTouch = "midastouch";
+
+	private const string kNosferatu = "nosferatu";
+
 	private const int kLastLevel = 9;
 
 	private const int kMaxStatLevel = 10;
@@ -71,6 +79,32 @@ public static class CheatCodes
 	public static bool Shrink;
 
 	public const float ShrinkVisualScale = 0.25f;
+
+	public static bool ShrinkEnemies;
+
+	public const float EnemyVisualScale = 0.25f;
+
+	public const float EnemyDamageScale = 0.5f;
+
+	// Cheat code tinyterrors: one factor for every bit of an enemy that is drawn
+	// larger than the enemy itself (gibs, blood drops, smoke puffs).
+	public static float EnemyEffectScale
+	{
+		get
+		{
+			return ShrinkEnemies ? EnemyVisualScale : 1f;
+		}
+	}
+
+	public static bool FullMoon;
+
+	public const float FullMoonDamageScale = 2f;
+
+	public static bool MidasTouch;
+
+	public static bool Nosferatu;
+
+	public const float NosferatuHeal = 1f;
 
 	private static string mTyped = string.Empty;
 
@@ -166,6 +200,22 @@ public static class CheatCodes
 		if (typed.EndsWith(kShrink))
 		{
 			return kShrink;
+		}
+		if (typed.EndsWith(kShrinkEnemies))
+		{
+			return kShrinkEnemies;
+		}
+		if (typed.EndsWith(kFullMoon))
+		{
+			return kFullMoon;
+		}
+		if (typed.EndsWith(kMidasTouch))
+		{
+			return kMidasTouch;
+		}
+		if (typed.EndsWith(kNosferatu))
+		{
+			return kNosferatu;
 		}
 		return null;
 	}
@@ -280,6 +330,47 @@ public static class CheatCodes
 					Debug.Log("[Cheat] shrink=" + Shrink + " giant=" + Giant);
 				}
 			}
+			return;
+		}
+		if (code == kShrinkEnemies)
+		{
+			ShrinkEnemies = !ShrinkEnemies;
+			Toast(ShrinkEnemies ? "TINY TERRORS ON" : "TINY TERRORS OFF");
+			Enemy[] enemies = UnityEngine.Object.FindObjectsOfType<Enemy>();
+			for (int i = 0; i < enemies.Length; i++)
+			{
+				enemies[i].ApplyShrinkScale();
+			}
+			Debug.Log("[Cheat] tinyterrors=" + ShrinkEnemies + " enemies=" + enemies.Length);
+			return;
+		}
+		if (code == kFullMoon)
+		{
+			FullMoon = !FullMoon;
+			Toast(FullMoon ? "FULL MOON ON" : "FULL MOON OFF");
+			GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
+			if (playerGo != null)
+			{
+				Player player = playerGo.GetComponent<Player>();
+				if (player != null)
+				{
+					Debug.Log("[Cheat] fullmoon=" + FullMoon + " damage=" + player.WeaponDamage);
+				}
+			}
+			return;
+		}
+		if (code == kMidasTouch)
+		{
+			MidasTouch = !MidasTouch;
+			Toast(MidasTouch ? "MIDAS TOUCH ON" : "MIDAS TOUCH OFF");
+			Debug.Log("[Cheat] midastouch=" + MidasTouch);
+			return;
+		}
+		if (code == kNosferatu)
+		{
+			Nosferatu = !Nosferatu;
+			Toast(Nosferatu ? "NOSFERATU ON" : "NOSFERATU OFF");
+			Debug.Log("[Cheat] nosferatu=" + Nosferatu);
 			return;
 		}
 		if (code == kKillAllEnemies)
