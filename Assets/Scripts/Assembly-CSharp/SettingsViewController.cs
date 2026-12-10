@@ -139,6 +139,15 @@ public class SettingsViewController : Entity
 		{
 			return;
 		}
+		if (mAudioScreen != null)
+		{
+			UpdateAudioPage();
+			if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.JoystickButton1) || Input.GetKeyDown(KeyCode.JoystickButton6) || PadMenuButton.Pressed())
+			{
+				CloseAudio();
+			}
+			return;
+		}
 		if (mControlsScreen == null)
 		{
 			UpdateControlsArrow();
@@ -150,6 +159,10 @@ public class SettingsViewController : Entity
 		else if (mControlsCapture)
 		{
 			UpdateControlsPage();
+		}
+		else if (Input.GetKeyDown(KeyCode.RightArrow) || mPadRightDown)
+		{
+			OpenAudio();
 		}
 		else if (ControlsLeftPressed())
 		{
@@ -305,58 +318,14 @@ public class SettingsViewController : Entity
 			AudioController.Stop(SoundSwitch.Instance.Music);
 			DataManager.Instance.MusicOn = false;
 		}
+		AudioLevels.Apply();
 	}
 
 	private void SoundCheckboxClick(GameObject go)
 	{
-		if (SoundCheckbox.GetComponent<UICheckbox>().isChecked)
-		{
-			AudioCategory category = AudioController.GetCategory("GUI");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			category = AudioController.GetCategory("Weapons");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			category = AudioController.GetCategory("Player");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			category = AudioController.GetCategory("Enemies");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			DataManager.Instance.SoundOn = true;
-		}
-		else
-		{
-			AudioCategory category2 = AudioController.GetCategory("GUI");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			category2 = AudioController.GetCategory("Weapons");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			category2 = AudioController.GetCategory("Player");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			category2 = AudioController.GetCategory("Enemies");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			DataManager.Instance.SoundOn = false;
-		}
+		// The checkbox is the mute; the level itself comes from the levels page.
+		DataManager.Instance.SoundOn = SoundCheckbox.GetComponent<UICheckbox>().isChecked;
+		AudioLevels.Apply();
 	}
 
 	// Adds a RESET SAVE checkbox in the free bottom-right slot (Cloud Sync is
@@ -1078,7 +1047,7 @@ public class SettingsViewController : Entity
 		{
 			hint.depth = 120;
 			hint.pivot = UIWidget.Pivot.Center;
-			hint.text = "LEFT ARROW OR ESC TO GO BACK";
+			hint.text = "LEFT OR ESC TO GO BACK - RIGHT FOR AUDIO";
 			hint.transform.localScale = new Vector3(10f, 10f, 1f);
 			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.115f).y, textZ);
 			hint.color = new Color(0.62f, 0.65f, 0.7f, 1f);
@@ -1481,6 +1450,289 @@ public class SettingsViewController : Entity
 		mControlsScreen = null;
 		Debug.Log("[Controls] screen hidden");
 	}
+
+	// The audio page is one step in from the bindings: SETTINGS, then
+	// CONTROLS, then AUDIO. It keeps the same wall so the three screens read as
+	// one stack, and the two rows are the music and effects levels.
+	private GameObject mAudioScreen;
+
+	private UILabel[] mAudioValue;
+
+	private UILabel[] mAudioName;
+
+	private GameObject[] mAudioFill;
+
+	private GameObject[] mAudioKnob;
+
+	private float mAudioTrackX0;
+
+	private float mAudioTrackX1;
+
+	private float mAudioTrackWidth;
+
+	private float mAudioTrackHeight;
+
+	private float mAudioRowMusic;
+
+	private float mAudioRowSfx;
+
+	private int mAudioSelected;
+
+	private const float AudioTrackStart = 0.335f;
+
+	private const float AudioTrackEnd = 0.72f;
+
+	private const float AudioMusicRow = 0.6f;
+
+	private const float AudioSfxRow = 0.455f;
+
+	private void OpenAudio()
+	{
+		if (mAudioScreen != null || mResetCheckbox == null)
+		{
+			return;
+		}
+		// The two pages never share the screen: the bindings page is torn down
+		// first so its fade and its collider block are undone cleanly.
+		if (mControlsScreen != null)
+		{
+			CloseControls();
+		}
+		AudioLevels.EnsureLoaded();
+		Transform panel = mResetCheckbox.transform.parent;
+		Transform screenRoot = FindSettingsRoot(mResetCheckbox.transform);
+		int layer = mResetCheckbox.layer;
+		GameObject root = new GameObject("Audio screen");
+		root.layer = layer;
+		root.transform.parent = panel;
+		root.transform.localPosition = Vector3.zero;
+		root.transform.localRotation = Quaternion.identity;
+		root.transform.localScale = Vector3.one;
+		mAudioScreen = root;
+		float z = -60f;
+		float textZ = z - 6f;
+		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
+		UILabel title = CreateMenuLabel(root.transform);
+		if (title != null)
+		{
+			title.depth = 120;
+			title.pivot = UIWidget.Pivot.Center;
+			title.text = "AUDIO";
+			title.transform.localScale = new Vector3(30f, 30f, 1f);
+			title.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.865f).y, textZ);
+			title.color = Color.white;
+			ApplyDialogMaterial(title);
+		}
+		float nameX = PanelPoint(panel, 0.1f, 0.5f).x;
+		float valueX = PanelPoint(panel, 0.775f, 0.5f).x;
+		mAudioTrackX0 = PanelPoint(panel, AudioTrackStart, 0.5f).x;
+		mAudioTrackX1 = PanelPoint(panel, AudioTrackEnd, 0.5f).x;
+		mAudioTrackWidth = Mathf.Abs(mAudioTrackX1 - mAudioTrackX0);
+		// One pixel-ish unit in this panel, used to size the bars against the
+		// lettering rather than against a fixed guess.
+		float unit = Mathf.Abs(PanelPoint(panel, 0.5f, 0.508f).y - PanelPoint(panel, 0.5f, 0.5f).y);
+		mAudioTrackHeight = unit * 2f;
+		mAudioRowMusic = PanelPoint(panel, 0.5f, AudioMusicRow).y;
+		mAudioRowSfx = PanelPoint(panel, 0.5f, AudioSfxRow).y;
+		mAudioName = new UILabel[2];
+		mAudioValue = new UILabel[2];
+		mAudioFill = new GameObject[2];
+		mAudioKnob = new GameObject[2];
+		float[] rows = new float[2] { mAudioRowMusic, mAudioRowSfx };
+		string[] names = new string[2] { "MUSIC", "SOUND FX" };
+		for (int i = 0; i < 2; i++)
+		{
+			float rowY = rows[i];
+			mAudioName[i] = CreateControlsLabel(root.transform, names[i], nameX, rowY, textZ, 14f, Color.white);
+			// The unfilled groove, the amber fill and the knob are three flat
+			// quads: no atlas art exists for a slider in this build.
+			CreateSolidQuad(root.transform, new Vector3((mAudioTrackX0 + mAudioTrackX1) * 0.5f, rowY, z), mAudioTrackWidth, mAudioTrackHeight, new Color(0f, 0f, 0f, 0.45f), 100);
+			CreateSolidQuad(root.transform, new Vector3((mAudioTrackX0 + mAudioTrackX1) * 0.5f, rowY, z), mAudioTrackWidth, mAudioTrackHeight * 0.45f, new Color(1f, 1f, 1f, 0.18f), 101);
+			mAudioFill[i] = CreateSolidQuad(root.transform, new Vector3(mAudioTrackX0, rowY, z), mAudioTrackWidth, mAudioTrackHeight, new Color(1f, 0.72f, 0.15f, 0.95f), 102);
+			mAudioKnob[i] = CreateSolidQuad(root.transform, new Vector3(mAudioTrackX0, rowY, z - 1f), unit * 1.3f, mAudioTrackHeight * 2.4f, Color.white, 104);
+			mAudioValue[i] = CreateControlsLabel(root.transform, "100%", valueX, rowY, textZ, 14f, Color.white);
+			RefreshAudioRow(i);
+		}
+		mAudioSelected = 0;
+		CreateControlsLabel(root.transform, "VOLUME", nameX, PanelPoint(panel, 0.5f, 0.7f).y, textZ, 12f, new Color(1f, 0.72f, 0.15f, 1f));
+		UILabel hint = CreateMenuLabel(root.transform);
+		if (hint != null)
+		{
+			hint.depth = 120;
+			hint.pivot = UIWidget.Pivot.Center;
+			hint.text = "UP/DOWN SELECT - LEFT/RIGHT OR CLICK TO ADJUST";
+			hint.transform.localScale = new Vector3(10f, 10f, 1f);
+			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.225f).y, textZ);
+			hint.color = new Color(0.8f, 0.82f, 0.86f, 1f);
+			ApplyDialogMaterial(hint);
+		}
+		UILabel back = CreateMenuLabel(root.transform);
+		if (back != null)
+		{
+			back.depth = 120;
+			back.pivot = UIWidget.Pivot.Center;
+			back.text = "ESC TO GO BACK";
+			back.transform.localScale = new Vector3(10f, 10f, 1f);
+			back.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.16f).y, textZ);
+			back.color = new Color(0.62f, 0.65f, 0.7f, 1f);
+			ApplyDialogMaterial(back);
+		}
+		if (BackButton != null)
+		{
+			BackButton.SetActive(false);
+		}
+		if (mControlsArrow != null)
+		{
+			mControlsArrow.SetActive(false);
+		}
+		HideSettingsArt(screenRoot, root);
+		BlockOptionsInput(root);
+		HighlightAudio();
+		Debug.Log("[Audio] screen shown");
+		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
+		{
+			StartJob(CaptureAudioShot());
+		}
+	}
+
+	private IEnumerator CaptureAudioShot()
+	{
+		yield return new WaitForSeconds(1f);
+		TakeShot("uishot_audio.png");
+	}
+
+	private void CloseAudio()
+	{
+		if (mAudioScreen == null)
+		{
+			return;
+		}
+		RestoreBlockedInput();
+		RestoreSettingsArt();
+		UnityEngine.Object.Destroy(mAudioScreen);
+		mAudioScreen = null;
+		mAudioName = null;
+		mAudioValue = null;
+		mAudioFill = null;
+		mAudioKnob = null;
+		Debug.Log("[Audio] screen hidden");
+		// Back from the levels returns to the bindings, the page this one was
+		// reached from, rather than dropping the player out to the options.
+		OpenControls();
+	}
+
+	private void UpdateAudioPage()
+	{
+		if (mAudioScreen == null || mAudioFill == null)
+		{
+			return;
+		}
+		if (mPadUpDown || Input.GetKeyDown(KeyCode.UpArrow))
+		{
+			mAudioSelected = 0;
+			HighlightAudio();
+		}
+		else if (mPadDownDown || Input.GetKeyDown(KeyCode.DownArrow))
+		{
+			mAudioSelected = 1;
+			HighlightAudio();
+		}
+		if (mPadLeftDown || Input.GetKeyDown(KeyCode.LeftArrow))
+		{
+			SetAudioLevel(mAudioSelected, AudioLevel(mAudioSelected) - 0.05f);
+		}
+		else if (mPadRightDown || Input.GetKeyDown(KeyCode.RightArrow))
+		{
+			SetAudioLevel(mAudioSelected, AudioLevel(mAudioSelected) + 0.05f);
+		}
+		// The mouse works the bars directly: pressing anywhere on a row jumps
+		// the level to that spot and holding down drags it, so the sliders
+		// behave like sliders without needing NGUI's drag plumbing.
+		if (Input.GetMouseButton(0))
+		{
+			float vx = Input.mousePosition.x / (float)Screen.width;
+			float vy = Input.mousePosition.y / (float)Screen.height;
+			if (Mathf.Abs(vy - AudioMusicRow) < 0.05f)
+			{
+				mAudioSelected = 0;
+				HighlightAudio();
+				SetAudioLevel(0, (vx - AudioTrackStart) / (AudioTrackEnd - AudioTrackStart));
+			}
+			else if (Mathf.Abs(vy - AudioSfxRow) < 0.05f)
+			{
+				mAudioSelected = 1;
+				HighlightAudio();
+				SetAudioLevel(1, (vx - AudioTrackStart) / (AudioTrackEnd - AudioTrackStart));
+			}
+		}
+	}
+
+	private static float AudioLevel(int row)
+	{
+		return (row == 0) ? AudioLevels.Music : AudioLevels.Sfx;
+	}
+
+	private void SetAudioLevel(int row, float value)
+	{
+		value = Mathf.Clamp01(value);
+		if (row == 0)
+		{
+			AudioLevels.Music = value;
+		}
+		else
+		{
+			AudioLevels.Sfx = value;
+		}
+		AudioLevels.Apply();
+		RefreshAudioRow(row);
+	}
+
+	// Fill and knob are flat quads, so the level is shown by width and by the
+	// knob's place along the groove.
+	private void RefreshAudioRow(int row)
+	{
+		if (mAudioFill == null || mAudioFill[row] == null)
+		{
+			return;
+		}
+		float value = AudioLevel(row);
+		float span = mAudioTrackX1 - mAudioTrackX0;
+		float end = mAudioTrackX0 + span * value;
+		GameObject fill = mAudioFill[row];
+		fill.SetActive(value > 0.002f);
+		fill.transform.localScale = new Vector3(Mathf.Abs(span) * value, mAudioTrackHeight, 1f);
+		fill.transform.localPosition = new Vector3((mAudioTrackX0 + end) * 0.5f, (row == 0) ? mAudioRowMusic : mAudioRowSfx, fill.transform.localPosition.z);
+		if (mAudioKnob[row] != null)
+		{
+			mAudioKnob[row].transform.localPosition = new Vector3(end, (row == 0) ? mAudioRowMusic : mAudioRowSfx, mAudioKnob[row].transform.localPosition.z);
+		}
+		if (mAudioValue[row] != null)
+		{
+			mAudioValue[row].text = Mathf.RoundToInt(value * 100f) + "%";
+		}
+	}
+
+	private void HighlightAudio()
+	{
+		if (mAudioName == null)
+		{
+			return;
+		}
+		Color amber = new Color(1f, 0.72f, 0.15f, 1f);
+		for (int i = 0; i < mAudioName.Length; i++)
+		{
+			Color color = ((i == mAudioSelected) ? amber : Color.white);
+			if (mAudioName[i] != null)
+			{
+				mAudioName[i].color = color;
+			}
+			if (mAudioValue[i] != null)
+			{
+				mAudioValue[i].color = color;
+			}
+		}
+	}
+
 
 	// A flat tinted quad: NGUI has no plain colour widget, and a 1x1 texture
 	// needs no atlas art.

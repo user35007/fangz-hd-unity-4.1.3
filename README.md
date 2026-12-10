@@ -1,4 +1,4 @@
-# Fangz HD — reconstructed Unity project (Windows x64)
+﻿# Fangz HD â€” reconstructed Unity project (Windows x64)
 
 This repository is a best-effort reconstruction of the Android game **Fangz HD**
 (`com.gamewhizzes.fangzHD`, originally Unity 4.1.3f3), rebuilt as a Windows
@@ -41,9 +41,9 @@ build and play.
 ### In the editor
 
 1. Open the folder that contains `Assets/` and `ProjectSettings/`.
-2. Choose **Fangz → Build Windows Player**.
+2. Choose **Fangz â†’ Build Windows Player**.
    * On Unity 4.5+ this automatically selects `StandaloneWindows64`.
-   * **Fangz → Build Windows Player (32-bit)** forces the 32-bit target.
+   * **Fangz â†’ Build Windows Player (32-bit)** forces the 32-bit target.
 3. The player is written to `Build/FangzHD.exe` with `Build/FangzHD_Data/`.
 
 ### From the command line
@@ -58,8 +58,8 @@ project. `Build/` is not checked in.
 
 ### Build output
 
-* `Build/FangzHD.exe` — 64-bit Windows player (~14 MB).
-* `Build/FangzHD_Data/` — ~1.8 GB, of which `resources.assets` is ~2.1 GB.
+* `Build/FangzHD.exe` â€” 64-bit Windows player (~14 MB).
+* `Build/FangzHD_Data/` â€” ~1.8 GB, of which `resources.assets` is ~2.1 GB.
 
 Unity 4 writes the length of a serialized file into a **signed 32-bit** header
 field. If `resources.assets` passes 2 GB the value wraps negative and the
@@ -75,15 +75,15 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.10-windows`). Download both zip files and extract them into the same
+(`v2.14-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
 
-* `FangzHD_Win64_core.zip` – executable, engine data, managed assemblies,
+* `FangzHD_Win64_core.zip` â€“ executable, engine data, managed assemblies,
   level scenes, the intro/ending movies and the player's guide
   (`FangzHD\README.md`, from `GAME_README.md`).
-* `FangzHD_Win64_resources.zip` – the ~2 GB `resources.assets` bundle.
+* `FangzHD_Win64_resources.zip` â€“ the ~2 GB `resources.assets` bundle.
 
 ## What was changed for the Windows port
 
@@ -94,37 +94,37 @@ code compile with Unity 4.5's older C# compiler and the desktop player's
 smaller `UnityEngine.dll`; items 11-14 restore desktop input, gameplay and
 the story movies.
 
-1. **`UnityScript.Lang.Array` removal** — `QuickEdit_VertHandleScript.cs` used
+1. **`UnityScript.Lang.Array` removal** â€” `QuickEdit_VertHandleScript.cs` used
    the UnityScript runtime array, which does not exist once everything is C#.
    Replaced with an equivalent `List<int>` implementation.
-2. **`Random` ambiguity** — Unity 4.5's `mcs` treats `Random.Range` as
+2. **`Random` ambiguity** â€” Unity 4.5's `mcs` treats `Random.Range` as
    ambiguous between `System.Random` and `UnityEngine.Random` when a file
    imports both `System` and `UnityEngine`. All 273 unqualified `Random.*`
    accesses in 43 files are now `UnityEngine.Random.*`.
-3. **Enum arithmetic** — `UIButtonPlayAnimation.cs` had `0 - playDirection`;
+3. **Enum arithmetic** â€” `UIButtonPlayAnimation.cs` had `0 - playDirection`;
    the compiler rejects subtracting an enum. Changed to
    `-(int)playDirection` (identical result).
-4. **Mobile-only APIs on desktop** — the desktop player reference assembly
+4. **Mobile-only APIs on desktop** â€” the desktop player reference assembly
    omits `AndroidJavaClass`/`AndroidJNI`, `TouchScreenKeyboard` and `Handheld`.
    The Android implementations are kept under `#if UNITY_ANDROID` /
    `#if UNITY_ANDROID || UNITY_IPHONE`, with desktop fallbacks:
-   * `GooglePlayDownloader.cs` — desktop stubs return `null`/`false`/no-op;
+   * `GooglePlayDownloader.cs` â€” desktop stubs return `null`/`false`/no-op;
      the game's `DownloadObb` check already skipped this path.
-   * `ParamsGetter.cs` — desktop uses `SystemInfo.maxTextureSize`.
-   * `UIInput.cs` — touch keyboard code is mobile-only; desktop typing uses
+   * `ParamsGetter.cs` â€” desktop uses `SystemInfo.maxTextureSize`.
+   * `UIInput.cs` â€” touch keyboard code is mobile-only; desktop typing uses
      the existing `OnInput` path.
-   * `SplashScreen.cs`, `Mortok.cs` — `Handheld.PlayFullScreenMovie` is
+   * `SplashScreen.cs`, `Mortok.cs` â€” `Handheld.PlayFullScreenMovie` is
      mobile-only, so the desktop build plays the transcoded Ogg Theora movies
      through `DesktopMoviePlayer` instead (see item 14).
-5. **Desktop startup** — the first build-settings scene, `androidLoader`,
+5. **Desktop startup** â€” the first build-settings scene, `androidLoader`,
    contains only `DownloadObb`, which returned immediately off-Android and
    left a black screen. On non-Android platforms it now loads `Intro`, the
    same scene the Android flow loads once the OBB is present. The chain is
-   `Intro → Intro2 → MainMenu`.
-6. **Build helper** — `Assets/Editor/BuildWindows.cs` selects
+   `Intro â†’ Intro2 â†’ MainMenu`.
+6. **Build helper** â€” `Assets/Editor/BuildWindows.cs` selects
    `StandaloneWindows64` when the editor provides it, disables the standalone
    resolution dialog, and keeps the 32-bit menu item as a fallback.
-7. **GLES-only shaders** — three shaders were exported with GLES program
+7. **GLES-only shaders** â€” three shaders were exported with GLES program
    subshaders only, which Unity 4.5 reports as *Shader Unsupported* on desktop
    (everything using them rendered flat white). They were rewritten as
    equivalent Cg shaders, keeping the original shader names, properties and
@@ -136,14 +136,14 @@ the story movies.
    All 15 project shaders now live under `Assets/Resources/shaders/`, so the
    player always ships their compiled code even when the material that uses
    them is only loaded at runtime through `Resources.Load`.
-8. **Material shader links** — 83 of 201 materials had been re-serialized by
+8. **Material shader links** â€” 83 of 201 materials had been re-serialized by
    the 4.5 import while their shader GUID was unresolvable, so they stored
    `Hidden/InternalErrorShader`. They were re-pointed at the corrected shaders
    (the `.mat` files on disk already carried the right GUIDs; only the cached
    object link was stale). All 15 shaders are also listed in
    `ProjectSettings/GraphicsSettings.asset` under *Always Included Shaders* so
    the build cannot strip them.
-9. **Duplicate `Resources` names** — the export keeps several assets that share
+9. **Duplicate `Resources` names** â€” the export keeps several assets that share
    one `Resources` path, e.g. `Main menu atlas UHD.mat`, `.png` and `.prefab`
    in the same folder. Unity's resource index stores one object per path, so
    `Resources.Load(path, typeof(Texture))` returned the material and the atlas
@@ -154,7 +154,7 @@ the story movies.
    `LoadRes<T>` helper that tries the serialized path, its lowercase form, the
    `" texture"` variant and finally `Resources.LoadAll(folder)`, picking the
    object of the requested type.
-10. **The 2 GB `resources.assets` limit** — with the level atlases as RGBA32 the
+10. **The 2 GB `resources.assets` limit** â€” with the level atlases as RGBA32 the
    file was 2.52 GB. Unity 4 stores the serialized-file length in a signed
    32-bit field, so it wrapped to a negative number and the player ignored the
    whole file: `Resources.Load` returned `null` for every path (menu white,
@@ -164,27 +164,27 @@ the story movies.
    resolution. That keeps the native art resolution and brings
    `resources.assets` to ~2.10 GB, still below the 2^31-byte (2.147 GB) limit
    with about 48 MB of headroom.
-11. **Desktop input** — on Android the character is driven by the on-screen
+11. **Desktop input** â€” on Android the character is driven by the on-screen
    `DirectionWheel` (`jMobileJoystick` + `DragSpin`). On desktop the joystick
    used to deactivate itself in `Start()`, so the wheel never received input
    and the character could not move. It now stays active (NGUI's `UICamera`
    turns mouse drags into touches), and `Player.Update` bridges held arrow keys
    or WASD into the same `DirectionWheel(true)` call the touch handler uses,
-   which is what starts `Moving()`. `DragSpin.Update` aims the wheel at 0° (up),
-   90° (left), 180° (down) and 270° (right); diagonal combinations give the
+   which is what starts `Moving()`. `DragSpin.Update` aims the wheel at 0Â° (up),
+   90Â° (left), 180Â° (down) and 270Â° (right); diagonal combinations give the
    intermediate angles, so the street can be walked in 8 directions.
    `Player.Update` also maps the pad's jump/attack/shift buttons to the
    keyboard and mouse: `<` (comma) attacks, `>` (period) jumps, `?` (slash)
    cycles weapon, left mouse attacks and right mouse jumps.
-12. **Animation clip names** — Unity 4.5 derives an `AnimationClip`'s name from
+12. **Animation clip names** â€” Unity 4.5 derives an `AnimationClip`'s name from
    its asset filename, but the export had flattened duplicate clip names to
-   unique filenames (`walk` → `walk_7`, etc.). Legacy `Animation[name]` lookups
+   unique filenames (`walk` â†’ `walk_7`, etc.). Legacy `Animation[name]` lookups
    then failed: `Enemy.Initialize()` threw inside `SetDifficultyFactor` before
    the enemy colliders were enabled, so vampires walked around but could not
    fight or be hit. Each affected clip was moved into a per-clip folder named
    after its original `m_Name` (381 clips, GUIDs preserved), restoring the
    legacy names for all 1,220 clips.
-13. **Desktop Xbox 360 controller support** — the pad's left stick and D-pad
+13. **Desktop Xbox 360 controller support** â€” the pad's left stick and D-pad
    drive `DragSpin.TargetAngle` through four new `InputManager` axes
    (`PadHorizontal`, `PadVertical`, `PadDpadHorizontal`, `PadDpadVertical`),
    A jumps, X/B attacks and LB/RB switch weapons. `Player.Update` also bridges
@@ -203,13 +203,13 @@ the story movies.
    (`PadMenuButton`): they open and close the pause menu and back out of the
    menus. B stays attack / dialog-skip everywhere except the pause menu,
    where it resumes the level.
-14. **Desktop story movies** — the original `intro.m4v` / `end.m4v` only played
+14. **Desktop story movies** â€” the original `intro.m4v` / `end.m4v` only played
    through the mobile-only `Handheld.PlayFullScreenMovie`. Both were converted
    to Ogg Theora (`intro.ogv`, `end.ogv`, still in `StreamingAssets`) and
    `DesktopMoviePlayer` plays them on Windows with `MovieTexture`, audio,
    letterboxing and skip-on-input. The intro plays on a fresh save (or with
    `-playintro`) and the ending movie plays after the final boss.
-15. **Save file, reset and desktop focus** — the profile is now a plain file
+15. **Save file, reset and desktop focus** â€” the profile is now a plain file
    (`FangzHD_Data\FangzHD.save`) instead of living only in the registry;
    existing registry saves are picked up as the profile loads and written into
    the file on the first save or exit. `PlayerSave` keeps `FangzHD.save.bak` up
@@ -219,7 +219,7 @@ the story movies.
    the game from stock settings, `-restoresave` / `-resetsave` work at launch,
    and losing window focus opens the pause menu instead of leaving the level
    running behind another window.
-16. **Player icon** — Unity 4.5 has no player-icon setting for standalone
+16. **Player icon** â€” Unity 4.5 has no player-icon setting for standalone
    builds, so `Tools/Icon/FangzHD.ico` is composed from the clean `fangz`
    wordmark in the main menu atlas and written into the exe's icon resources
    after every build (`Assets/Editor/PlayerIcon.cs`). `Build/icon.png` is not
@@ -231,14 +231,14 @@ the story movies.
    weapons, levels, stats or weapon upgrades in the save; the toggle codes last
    for the session and switch off when retyped. A single HUD label at the top
    of the screen confirms each code and fades out after two seconds.
-18. **Pad rumble** — Unity 4.5 has no vibration API, so `PadRumble` loads
+18. **Pad rumble** â€” Unity 4.5 has no vibration API, so `PadRumble` loads
    `XInputSetState` from whichever XInput DLL the system has (`xinput1_3.dll`,
    `xinput1_4.dll` or `xinput9_1_0.dll`) and pulses both motors whenever Frank
    takes a hit. The pulse strength and length scale a little with the damage,
    and it fades out over about a quarter of a second. If XInput is missing the
    game runs normally without rumble.
 
-19. **Keyboard and mouse play** — the desktop pad bridge in `Player.Update`
+19. **Keyboard and mouse play** â€” the desktop pad bridge in `Player.Update`
    also reads the keyboard and mouse: `,` or `Space` or left-click attacks, `.`
    or right-click jumps, `/` cycles weapons, and the arrow keys or WASD move.
    Because a finger on the touch direction wheel stays down while a click is
@@ -246,12 +246,12 @@ the story movies.
    re-asserted every frame, so Frank keeps walking after an attack, jump or hit
    instead of stopping until the key is released and pressed again; and clicks
    that land while a shot or swing is still playing are queued (two at a time)
-   and replayed as soon as he can act, instead of being swallowed — handy with
+   and replayed as soon as he can act, instead of being swallowed â€” handy with
    the shotgun, whose reload cycle makes fast clicking easy to outrun.
    Releasing the key (or opening a
    menu) reliably stops him, including mid-swing. Mouse buttons are also read
-   straight from Win32 — the player window's message proc for `WM_LBUTTONDOWN`
-   / `WM_RBUTTONDOWN` plus `GetAsyncKeyState` while the window has focus — so a
+   straight from Win32 â€” the player window's message proc for `WM_LBUTTONDOWN`
+   / `WM_RBUTTONDOWN` plus `GetAsyncKeyState` while the window has focus â€” so a
    click still counts if Unity's own mouse state drops it. Some laptop
    touchpads send their buttons as synthesized clicks that Unity 4.5 and
    `GetAsyncKeyState` never see; the window messages catch those too.
@@ -308,7 +308,7 @@ again whenever it would drop below 999,999.
 * Player build: `BuildPipeline.BuildPlayer` succeeded (exit 0), 64-bit PE
   (`machine 0x8664`), 14 MB executable, 2,779 MB build tree.
 * Runtime smoke test: the player starts, initializes D3D9/Mono, loads
-  `Intro → Intro2 → MainMenu`, and renders the main menu.
+  `Intro â†’ Intro2 â†’ MainMenu`, and renders the main menu.
 * Save/reset: the registry profile migrates into `FangzHD_Data\FangzHD.save`
   (261 values, checked against the registry) and `-restoresave` puts it back
   from `.bak`. The Options **RESET SAVE** checkbox opens an in-game
@@ -365,7 +365,7 @@ Two known, harmless export artifacts remain:
   each value is copied into the file as the profile loads, so the first save or
   normal exit writes the whole profile out and existing progress carries over.
 * **Save backups and reset:** on exit the game refreshes
-  `FangzHD.save.bak`. The Options screen (Settings → Options) has a **RESET
+  `FangzHD.save.bak`. The Options screen (Settings â†’ Options) has a **RESET
   SAVE** checkbox in the free bottom-right slot (Cloud Sync is hidden on
   desktop); ticking it opens an in-game **RESET SAVE? / ALL PROGRESS WILL BE
   LOST** box whose default answer is **NO**. Confirming writes a small
@@ -390,6 +390,12 @@ Two known, harmless export artifacts remain:
   button you want. **Esc** cancels; the choices are stored in player prefs.
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
   on its buttons whatever the keyboard is set to.
+* **Audio levels page.** One step in from CONTROLS, the AUDIO page has a music
+  bar and a sound-effects bar on the same wall. The bars are flat quads with a
+  knob: click or drag one, or pick a row with up/down and trim it with
+  left/right. Both levels are stored in player prefs and pushed at the engine
+  through `AudioLevels.Apply`, which now owns every category volume; the MUSIC
+  and SOUND checkboxes on options still act as mutes over them.
 * **On-screen touch controls are hidden.** The direction wheel and the attack
   and jump buttons are tinted out and stop catching clicks at level load, so
   they no longer cover the artwork; the weapon selector on the right stays.
@@ -420,27 +426,27 @@ Two known, harmless export artifacts remain:
 
 ## What is in the project
 
-* `Assets/scenes/…` — all 34 scenes from `EditorBuildSettings.asset`, enabled
+* `Assets/scenes/â€¦` â€” all 34 scenes from `EditorBuildSettings.asset`, enabled
   in the original order (androidLoader, Intro, Intro2, MainMenu, levelLoader,
   then the level scenes).
-* `Assets/Resources/…` — the bulk of the game content, exactly where the
+* `Assets/Resources/â€¦` â€” the bulk of the game content, exactly where the
   original code loads it from: audio (`sounds/fx/22khz`, `44khz`), NGUI and
   tk2d atlases, fonts, materials, level data. 3,872 files.
-* `Assets/Scripts/Assembly-CSharp/…`, `Assets/Scripts/Assembly-UnityScript/…`,
-  `Assets/Plugins/Assembly-CSharp-firstpass/…`,
-  `Assets/Plugins/Assembly-UnityScript-firstpass/…` — decompiled C# for all
+* `Assets/Scripts/Assembly-CSharp/â€¦`, `Assets/Scripts/Assembly-UnityScript/â€¦`,
+  `Assets/Plugins/Assembly-CSharp-firstpass/â€¦`,
+  `Assets/Plugins/Assembly-UnityScript-firstpass/â€¦` â€” decompiled C# for all
   managed game assemblies. Method bodies are decompiled IL; do not expect the
   original source layout. The `Plugins/` copies compile first, mirroring
   Unity's firstpass assemblies.
-* `Assets/Plugins/P31RestKit.dll`, `SmoothMoves_Runtime.dll` — the two
+* `Assets/Plugins/P31RestKit.dll`, `SmoothMoves_Runtime.dll` â€” the two
   original third-party runtime plugins, kept as DLLs (SmoothMoves components
   reference them by DLL-local script fileID, which Unity 4 supports).
-* `Assets/GameObject/…` (81 prefabs), `Assets/AnimationClip`, `Assets/Mesh`,
-  `Assets/Material`, `Assets/Shader`, `Assets/Texture2D`, `Assets/NavMesh` —
+* `Assets/GameObject/â€¦` (81 prefabs), `Assets/AnimationClip`, `Assets/Mesh`,
+  `Assets/Material`, `Assets/Shader`, `Assets/Texture2D`, `Assets/NavMesh` â€”
   recovered assets with their original GUIDs.
-* `Assets/StreamingAssets/intro.m4v`, `end.m4v` — the original mobile movies —
+* `Assets/StreamingAssets/intro.m4v`, `end.m4v` â€” the original mobile movies â€”
   plus `intro.ogv`, `end.ogv`, the Ogg Theora versions the desktop player uses.
-* `ProjectSettings/` — reconstructed project settings, including the scene
+* `ProjectSettings/` â€” reconstructed project settings, including the scene
   list, `Game Whizzes` / `Fangz HD` names and the 4.5 player settings.
 
 ## How this was produced (for reproducibility)

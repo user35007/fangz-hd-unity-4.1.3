@@ -121,7 +121,9 @@ The same table is in the game: on the options screen an arrow at the top right
 opens a **CONTROLS** page listing every binding; **left** or **Esc** comes back.
 Attack, jump and the two weapon-change actions can be rebound there - click a
 row (or pick it with up/down), press **Enter**, then press the key or pad button
-you want. **Esc** cancels and the choice is remembered.
+you want. **Esc** cancels and the choice is remembered. **Right** from that page
+opens **AUDIO**, where the music and sound-effect levels are set with a click,
+a drag, or **left/right** on the pad.
 
 ### Xbox 360 controller
 
@@ -235,6 +237,10 @@ Three perks are also sold in the warehouse:
   (or right arrow, **D**, or the pad's D-pad/left stick) on the options screen.
   It lists every binding on one screen and lets you rebind attack, jump and the
   weapon keys; **left**, **Esc** or the pad's **Back**/**Start** returns.
+  From there **right** opens an **AUDIO** page with a music bar and a sound
+  effects bar. Click or drag a bar, or use **up/down** to pick a row and
+  **left/right** to trim it; **Esc** steps back. Both levels are remembered
+  between sessions, and the **MUSIC** and **SOUND** checkboxes still mute.
   Options itself keeps the
   sound and music toggles, plus a **RESET SAVE** checkbox. Ticking it opens a
   confirmation box whose default answer is **NO**.

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class SoundSwitch : MonoBehaviour
@@ -56,52 +56,9 @@ public class SoundSwitch : MonoBehaviour
 		{
 			AudioController.Stop(Music);
 		}
-		if (dataManager.SoundOn)
-		{
-			AudioCategory category = AudioController.GetCategory("GUI");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			category = AudioController.GetCategory("Weapons");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			category = AudioController.GetCategory("Player");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-			category = AudioController.GetCategory("Enemies");
-			if (category != null)
-			{
-				category.Volume = 1f;
-			}
-		}
-		else
-		{
-			AudioCategory category2 = AudioController.GetCategory("GUI");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			category2 = AudioController.GetCategory("Weapons");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			category2 = AudioController.GetCategory("Player");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-			category2 = AudioController.GetCategory("Enemies");
-			if (category2 != null)
-			{
-				category2.Volume = 0f;
-			}
-		}
+		// The two checkboxes are the mute; the levels screen holds the dials, so
+		// this only has to re-apply whatever the player set there.
+		AudioLevels.Apply();
 	}
 
 	private void Awake()
