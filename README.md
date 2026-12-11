@@ -388,7 +388,9 @@ Two known, harmless export artifacts remain:
   to options and on to the levels page. Attack, jump and both weapon-change
   actions can be rebound there: pick a row with up/down or a click, press
   **Enter** (or **A**) to listen, then press the key or pad button you want.
-  **Esc** cancels; the choices are stored in player prefs.
+  The new key replaces the old one on that side of the table (keyboard or pad),
+  and is taken away from any other action that was using it. **Esc** cancels;
+  the choices are stored in player prefs.
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
   on its buttons whatever the keyboard is set to. The page fades every control
   from the options screen out of the way rather than drawing on top of them.

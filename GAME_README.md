@@ -122,9 +122,10 @@ opens a **CONTROLS** page listing every binding; the green arrows on that page
 step back to options or on to the levels. Attack, jump and the two weapon-change
 actions can be rebound there - pick a row with **up/down** (or click it), press
 **Enter** or the pad's **A** to start listening, then press the key or pad
-button you want. **Esc** cancels and the choice is remembered. **Right** from
-that page opens **AUDIO**, where the music and sound-effect levels are set with
-a click, a drag, or **left/right** on the pad.
+button you want. The new button replaces the old one on that side of the table,
+so no stray "OR" tail is left behind. **Esc** cancels and the choice is
+remembered. **Right** from that page opens **AUDIO**, where the music and
+sound-effect levels are set with a click, a drag, or **left/right** on the pad.
 
 ### Xbox 360 controller
 

@@ -118,25 +118,17 @@ public static class KeyBindings
 		return false;
 	}
 
-	// Joystick buttons live beside keyboard keys in the same enum, so a pad
-	// button taken while rebinding replaces the pad slot rather than the keys.
+	// Rebinding replaces the action's old key or button instead of adding an
+	// alternative, so the table never grows an "OR" tail the player did not ask
+	// for. Joystick buttons live beside keyboard keys in the same enum, so a pad
+	// button taken while rebinding replaces the pad slot and leaves the keys.
 	public static void Rebind(BindAction action, KeyCode code)
 	{
 		EnsureLoaded();
 		int raw = (int)code;
 		bool pad = raw >= (int)KeyCode.JoystickButton0 && raw <= (int)KeyCode.JoystickButton0 + 19;
 		Dictionary<BindAction, KeyCode[]> table = pad ? mPad : mKeys;
-		KeyCode[] current = table[action];
-		List<KeyCode> next = new List<KeyCode>();
-		for (int i = 0; i < current.Length; i++)
-		{
-			if (current[i] != code)
-			{
-				next.Add(current[i]);
-			}
-		}
-		next.Add(code);
-		table[action] = next.ToArray();
+		table[action] = new KeyCode[1] { code };
 		// A key or button can only belong to one action.
 		for (int i = 0; i < All.Length; i++)
 		{
