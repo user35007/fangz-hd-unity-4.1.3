@@ -23,10 +23,14 @@ used for the `RESET SAVE` / `RESET ARMED` row.
 
 The newest face drawn for this port, traced from the game's own lettering; it
 matches the Options artwork and is used by the CONTROLS and AUDIO pages. The
-atlas covers A-Z only for now, so the bake borrows the digits and punctuation
-(both pages show `,`, `.`, `/`, `%` and percentages) from the Disgusting
-Behavior atlas. Replace those once the drawn set exists and rerun the bake.
-The TTF is supplied with the project.
+face now covers printable ASCII (A-Z, digits, and punctuation); the digits and
+symbols were drawn as brush strokes and vector-traced to match the capitals, so
+the bake no longer borrows glyphs from Disgusting Behavior. The TTF is supplied
+with the project; `extend_screenshot_glyphs.py` in `_work/tools` is the one-off
+generator used to add the missing characters. `center_screenshot_glyphs.py`
+places every capital on the face's optical axis, using the per-letter vertical
+bias measured from the title art (CAMPAIGN / WAREHOUSE / SURVIVAL) so the
+letters bounce the way the source artwork does instead of drifting off the line.
 
 ## Rebuilding an atlas
 

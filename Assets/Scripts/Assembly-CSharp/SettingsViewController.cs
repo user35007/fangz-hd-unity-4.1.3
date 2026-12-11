@@ -1222,7 +1222,7 @@ public class SettingsViewController : Entity
 		mControlsCapture = true;
 		mCapturing = (BindAction)RowBind[row];
 		HighlightSelection();
-		SetControlsStatus("PRESS A KEY OR PAD BUTTON - ESC OR B CANCELS");
+		SetControlsStatus("PRESS A KEY OR PAD BUTTON - ESC OR BACK CANCELS");
 		if (mRowKeys[row] != null)
 		{
 			mRowKeys[row].text = "PRESS A KEY...";

@@ -188,7 +188,7 @@ public static class KeyBindings
 	{
 		switch (code)
 		{
-			case KeyCode.Comma: return ",";
+			case KeyCode.Comma: return "COMMA";
 			case KeyCode.Period: return ".";
 			case KeyCode.Slash: return "/";
 			case KeyCode.Backslash: return "\\";
@@ -308,7 +308,31 @@ public static class KeyBindings
 				Debug.LogWarning("[Keys] unknown binding " + part + " in " + name);
 			}
 		}
+		// Older builds appended a new button to the list instead of replacing
+		// the old one, so a save can hold a "X,B,Y" tail. More than one code is
+		// only meaningful when it is the built-in pair; anything else keeps the
+		// newest entry, which is the one the player actually pressed last.
+		if (codes.Count > 1 && !SameCodes(codes, fallback))
+		{
+			return new KeyCode[1] { codes[codes.Count - 1] };
+		}
 		return codes.ToArray();
+	}
+
+	private static bool SameCodes(List<KeyCode> codes, KeyCode[] fallback)
+	{
+		if (fallback == null || codes.Count != fallback.Length)
+		{
+			return false;
+		}
+		for (int i = 0; i < fallback.Length; i++)
+		{
+			if (codes[i] != fallback[i])
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static void Save()

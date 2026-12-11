@@ -75,7 +75,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.15-windows`). Download both zip files and extract them into the same
+(`v2.16-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -389,7 +389,9 @@ Two known, harmless export artifacts remain:
   actions can be rebound there: pick a row with up/down or a click, press
   **Enter** (or **A**) to listen, then press the key or pad button you want.
   The new key replaces the old one on that side of the table (keyboard or pad),
-  and is taken away from any other action that was using it. **Esc** cancels;
+  and is taken away from any other action that was using it. A row saved by the
+  first build with two buttons and an "OR" between them keeps the newest one on
+  load, so an old tail disappears by itself. **Esc** cancels;
   the choices are stored in player prefs.
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
   on its buttons whatever the keyboard is set to. The page fades every control
@@ -404,8 +406,9 @@ Two known, harmless export artifacts remain:
   face, the same lettering the options artwork uses. The source TTF lives in
   `Tools/Fonts/FangzHD Screenshot`; the NGUI atlas under
   `Assets/Resources/materials/ngui fonts/hd/fangz screenshot` was baked from it.
-  The face covers A-Z, so the digits and punctuation in the bindings table are
-  borrowed from Disgusting Behavior until the drawn set is finished.
+  The face covers printable ASCII, including its own drawn digits and the
+  `,` `.` `/` `%` seen in the bindings and volume values, so the pages no longer
+  borrow glyphs from the older face.
 * **On-screen touch controls are hidden.** The direction wheel and the attack
   and jump buttons are tinted out and stop catching clicks at level load, so
   they no longer cover the artwork; the weapon selector on the right stays.
