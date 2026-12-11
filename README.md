@@ -75,7 +75,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.14-windows`). Download both zip files and extract them into the same
+(`v2.15-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -382,20 +382,28 @@ Two known, harmless export artifacts remain:
   equivalent may not work.
 * **Controls page.** Options has a second page with the full keyboard, mouse and
   pad bindings, drawn on the same brick wall and frame as the options screen
-  rather than over them. A right-pointing arrow at the top right of options (or
-  right arrow / **D** / D-pad right / stick right) opens it; left arrow,
-  **Esc**, **Back** or **Start** returns to options. Attack, jump and both
-  weapon-change actions can be rebound there: click a row or pick it with
-  up/down, press **Enter** (or **A**) to listen, then press the key or pad
-  button you want. **Esc** cancels; the choices are stored in player prefs.
+  rather than over them, in the same traced lettering as the menu. A
+  right-pointing green arrow at the top right of options (or right arrow / **D** /
+  D-pad right / stick right) opens it; the matching arrows on the page step back
+  to options and on to the levels page. Attack, jump and both weapon-change
+  actions can be rebound there: pick a row with up/down or a click, press
+  **Enter** (or **A**) to listen, then press the key or pad button you want.
+  **Esc** cancels; the choices are stored in player prefs.
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
-  on its buttons whatever the keyboard is set to.
+  on its buttons whatever the keyboard is set to. The page fades every control
+  from the options screen out of the way rather than drawing on top of them.
 * **Audio levels page.** One step in from CONTROLS, the AUDIO page has a music
   bar and a sound-effects bar on the same wall. The bars are flat quads with a
   knob: click or drag one, or pick a row with up/down and trim it with
   left/right. Both levels are stored in player prefs and pushed at the engine
   through `AudioLevels.Apply`, which now owns every category volume; the MUSIC
   and SOUND checkboxes on options still act as mutes over them.
+* **Menu lettering.** CONTROLS and AUDIO are drawn in the newest hand-traced
+  face, the same lettering the options artwork uses. The source TTF lives in
+  `Tools/Fonts/FangzHD Screenshot`; the NGUI atlas under
+  `Assets/Resources/materials/ngui fonts/hd/fangz screenshot` was baked from it.
+  The face covers A-Z, so the digits and punctuation in the bindings table are
+  borrowed from Disgusting Behavior until the drawn set is finished.
 * **On-screen touch controls are hidden.** The direction wheel and the attack
   and jump buttons are tinted out and stop catching clicks at level load, so
   they no longer cover the artwork; the weapon selector on the right stays.

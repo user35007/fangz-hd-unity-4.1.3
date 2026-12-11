@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SettingsViewController : Entity
@@ -41,6 +42,12 @@ public class SettingsViewController : Entity
 	private UISprite mResetYesPill;
 
 	private Material mDialogMaterial;
+
+	private Material mDialogMaterialSource;
+
+	private Material mPageMaterial;
+
+	private Material mPageMaterialSource;
 
 	private Collider[] mBlockedColliders;
 
@@ -539,6 +546,13 @@ public class SettingsViewController : Entity
 		{
 			UnityEngine.Object.Destroy(mDialogMaterial);
 			mDialogMaterial = null;
+			mDialogMaterialSource = null;
+		}
+		if (mPageMaterial != null)
+		{
+			UnityEngine.Object.Destroy(mPageMaterial);
+			mPageMaterial = null;
+			mPageMaterialSource = null;
 		}
 		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
 		{
@@ -814,10 +828,37 @@ public class SettingsViewController : Entity
 		{
 			return;
 		}
+		// One override per font: the dialog keeps Disgusting Behavior while the
+		// bindings and levels pages use the traced face, and both may be alive
+		// in the same visit to this screen. A single shared material would send
+		// one page's labels through the other page's atlas.
+		Material source = label.font.material;
+		if (mDialogMaterial != null && mDialogMaterialSource == source)
+		{
+			label.material = mDialogMaterial;
+			return;
+		}
+		if (mPageMaterial != null && mPageMaterialSource == source)
+		{
+			label.material = mPageMaterial;
+			return;
+		}
 		if (mDialogMaterial == null)
 		{
-			mDialogMaterial = new Material(label.font.material);
+			mDialogMaterial = new Material(source);
+			mDialogMaterialSource = source;
+			label.material = mDialogMaterial;
+			return;
 		}
+		if (mPageMaterial == null)
+		{
+			mPageMaterial = new Material(source);
+			mPageMaterialSource = source;
+			label.material = mPageMaterial;
+			return;
+		}
+		// A third face: fall back to the dialog override rather than leaving the
+		// label on the shared atlas material and out of order.
 		label.material = mDialogMaterial;
 	}
 
@@ -840,6 +881,32 @@ public class SettingsViewController : Entity
 			mHandDrawnFont = FindDisgustingFont();
 		}
 		return mHandDrawnFont;
+	}
+
+	// The newest hand drawn face, traced from the game's own lettering (see
+	// Tools/Fonts/FangzHD Screenshot). The atlas also carries the old face's
+	// digits and punctuation, which the traced letters do not have yet.
+	private static UIFont mScreenshotFont;
+
+	private static bool mScreenshotFontResolved;
+
+	private static UIFont FindScreenshotFont()
+	{
+		if (mScreenshotFontResolved)
+		{
+			return mScreenshotFont;
+		}
+		mScreenshotFontResolved = true;
+		GameObject prefab = Resources.Load("materials/ngui fonts/hd/fangz screenshot/FangzHD Screenshot Font HD") as GameObject;
+		if (prefab != null)
+		{
+			mScreenshotFont = prefab.GetComponent<UIFont>();
+		}
+		if (mScreenshotFont == null)
+		{
+			mScreenshotFont = FindDisgustingFont();
+		}
+		return mScreenshotFont;
 	}
 
 	// The menu captions are drawn in Disgusting Behavior, the ragged face the
@@ -993,7 +1060,7 @@ public class SettingsViewController : Entity
 		float z = -60f;
 		float textZ = z - 6f;
 		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
-		UILabel title = CreateMenuLabel(root.transform);
+		UILabel title = CreateMenuLabel(root.transform, FindScreenshotFont());
 		if (title != null)
 		{
 			title.depth = 120;
@@ -1005,55 +1072,54 @@ public class SettingsViewController : Entity
 			ApplyDialogMaterial(title);
 		}
 		float actionX = PanelPoint(panel, 0.1f, 0.5f).x;
-		float keyboardX = PanelPoint(panel, 0.335f, 0.5f).x;
-		float padX = PanelPoint(panel, 0.635f, 0.5f).x;
+		float keyboardX = PanelPoint(panel, 0.305f, 0.5f).x;
+		float padX = PanelPoint(panel, 0.66f, 0.5f).x;
 		mRowY = PanelPoint(panel, 0.5f, 0.665f).y;
 		mRowStep = mRowY - PanelPoint(panel, 0.5f, 0.602f).y;
 		mRowX0 = PanelPoint(panel, 0.075f, 0.5f).x;
 		mRowX1 = PanelPoint(panel, 0.93f, 0.5f).x;
 		float headerY = PanelPoint(panel, 0.5f, 0.755f).y;
-		CreateControlsLabel(root.transform, "COMMAND", actionX, headerY, textZ, 12f, new Color(1f, 0.72f, 0.15f, 1f));
-		CreateControlsLabel(root.transform, "KEYBOARD + MOUSE", keyboardX, headerY, textZ, 12f, new Color(1f, 0.72f, 0.15f, 1f));
-		CreateControlsLabel(root.transform, "XBOX PAD", padX, headerY, textZ, 12f, new Color(1f, 0.72f, 0.15f, 1f));
+		CreateControlsLabel(root.transform, "COMMAND", actionX, headerY, textZ, 11f, new Color(1f, 0.72f, 0.15f, 1f));
+		CreateControlsLabel(root.transform, "KEYBOARD + MOUSE", keyboardX, headerY, textZ, 11f, new Color(1f, 0.72f, 0.15f, 1f));
+		CreateControlsLabel(root.transform, "XBOX PAD", padX, headerY, textZ, 11f, new Color(1f, 0.72f, 0.15f, 1f));
 		mRowCommand = new UILabel[RowCommands.Length];
 		mRowKeys = new UILabel[RowCommands.Length];
 		mRowPad = new UILabel[RowCommands.Length];
 		for (int i = 0; i < RowCommands.Length; i++)
 		{
 			float rowY = mRowY - mRowStep * (float)i;
-			mRowCommand[i] = CreateControlsLabel(root.transform, RowCommands[i], actionX, rowY, textZ, 12f, Color.white);
+			mRowCommand[i] = CreateControlsLabel(root.transform, RowCommands[i], actionX, rowY, textZ, 11f, Color.white);
 			string keyText = (RowFixedKeys[i] != null) ? RowFixedKeys[i] : KeyBindings.KeysLabel((BindAction)RowBind[i]);
 			string padText = (RowFixedPad[i] != null) ? RowFixedPad[i] : KeyBindings.PadLabel((BindAction)RowBind[i]);
-			mRowKeys[i] = CreateControlsLabel(root.transform, keyText, keyboardX, rowY, textZ, 12f, Color.white);
-			mRowPad[i] = CreateControlsLabel(root.transform, padText, padX, rowY, textZ, 12f, Color.white);
+			mRowKeys[i] = CreateControlsLabel(root.transform, keyText, keyboardX, rowY, textZ, 11f, Color.white);
+			mRowPad[i] = CreateControlsLabel(root.transform, padText, padX, rowY, textZ, 11f, Color.white);
 			if (RowBind[i] >= 0)
 			{
 				CreateRowHit(root.transform, rowY, i);
 			}
 		}
-		mControlsStatus = CreateMenuLabel(root.transform);
+		mControlsStatus = CreateMenuLabel(root.transform, FindScreenshotFont());
 		if (mControlsStatus != null)
 		{
 			mControlsStatus.depth = 120;
 			mControlsStatus.pivot = UIWidget.Pivot.Center;
-			mControlsStatus.text = "CLICK A COMMAND OR UP/DOWN + ENTER TO REBIND";
+			mControlsStatus.text = DefaultControlsHint();
 			mControlsStatus.transform.localScale = new Vector3(10f, 10f, 1f);
-			mControlsStatus.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.175f).y, textZ);
-			mControlsStatus.color = new Color(0.8f, 0.82f, 0.86f, 1f);
+			mControlsStatus.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.168f).y, textZ);
 			ApplyDialogMaterial(mControlsStatus);
 		}
-		UILabel hint = CreateMenuLabel(root.transform);
+		UILabel hint = CreateMenuLabel(root.transform, FindScreenshotFont());
 		if (hint != null)
 		{
 			hint.depth = 120;
 			hint.pivot = UIWidget.Pivot.Center;
 			hint.text = "LEFT OR ESC TO GO BACK - RIGHT FOR AUDIO";
 			hint.transform.localScale = new Vector3(10f, 10f, 1f);
-			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.115f).y, textZ);
-			hint.color = new Color(0.62f, 0.65f, 0.7f, 1f);
+			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.1f).y, textZ);
+			hint.color = new Color(0.72f, 0.75f, 0.8f, 1f);
 			ApplyDialogMaterial(hint);
 		}
-		// Both arrows belong to the options page.
+		// Both arrows belong to the options page; this page brings its own.
 		if (BackButton != null)
 		{
 			BackButton.SetActive(false);
@@ -1062,6 +1128,14 @@ public class SettingsViewController : Entity
 		{
 			mControlsArrow.SetActive(false);
 		}
+		CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
+		{
+			CloseControls();
+		});
+		CreatePageArrow(root.transform, panel, true, "Audio arrow", delegate(GameObject clicked)
+		{
+			OpenAudio();
+		});
 		HideSettingsArt(screenRoot, root);
 		BlockOptionsInput(root);
 		mSelectedRow = FirstBindableRow();
@@ -1101,6 +1175,7 @@ public class SettingsViewController : Entity
 		{
 			mSelectedRow = row;
 			HighlightSelection();
+			SetControlsStatus(DefaultControlsHint());
 		}
 	}
 
@@ -1129,6 +1204,14 @@ public class SettingsViewController : Entity
 		}
 	}
 
+	private void SetControlsStatus(string text)
+	{
+		if (mControlsStatus != null)
+		{
+			mControlsStatus.text = text;
+		}
+	}
+
 	private void BeginRebind(int row)
 	{
 		if (mControlsCapture || row < 0 || row >= RowBind.Length || RowBind[row] < 0)
@@ -1139,10 +1222,7 @@ public class SettingsViewController : Entity
 		mControlsCapture = true;
 		mCapturing = (BindAction)RowBind[row];
 		HighlightSelection();
-		if (mControlsStatus != null)
-		{
-			mControlsStatus.text = "PRESS A KEY OR PAD BUTTON - ESC CANCELS";
-		}
+		SetControlsStatus("PRESS A KEY OR PAD BUTTON - ESC OR B CANCELS");
 		if (mRowKeys[row] != null)
 		{
 			mRowKeys[row].text = "PRESS A KEY...";
@@ -1159,7 +1239,7 @@ public class SettingsViewController : Entity
 		RefreshRow(mSelectedRow);
 		if (mControlsStatus != null)
 		{
-			mControlsStatus.text = "CLICK A COMMAND OR UP/DOWN + ENTER TO REBIND";
+			mControlsStatus.text = DefaultControlsHint();
 		}
 	}
 
@@ -1170,7 +1250,7 @@ public class SettingsViewController : Entity
 		RefreshRow(mSelectedRow);
 		if (mControlsStatus != null)
 		{
-			mControlsStatus.text = KeyBindings.Name(code) + " SET - ESC TO GO BACK";
+			mControlsStatus.text = KeyBindings.Name(code) + " SET - ENTER OR A TO REBIND";
 		}
 		HighlightSelection();
 	}
@@ -1204,8 +1284,26 @@ public class SettingsViewController : Entity
 		box.size = new Vector3(1f, 1f, 0.01f);
 		UIEventListener.Get(go).onClick = delegate(GameObject clicked)
 		{
-			BeginRebind(row);
+			SelectRowAt(row);
 		};
+	}
+
+	// A click or a pad sweep only moves the highlight; Enter or A starts
+	// listening for the new button, so the same two controls work on every row.
+	private void SelectRowAt(int row)
+	{
+		if (mControlsCapture || row < 0 || row >= RowBind.Length || RowBind[row] < 0)
+		{
+			return;
+		}
+		mSelectedRow = row;
+		HighlightSelection();
+		SetControlsStatus(DefaultControlsHint());
+	}
+
+	private static string DefaultControlsHint()
+	{
+		return "UP/DOWN TO PICK A ROW - ENTER OR A TO REBIND";
 	}
 
 	// A right-pointing copy of the back arrow, placed by mirroring the back
@@ -1278,6 +1376,58 @@ public class SettingsViewController : Entity
 
 	private bool mArrowLogged;
 
+	// The pages carry the same pair of green arrows as the options screen:
+	// left steps back, right steps on. They are copies of the back arrow's
+	// sprite, so the shape and colour match without new art.
+	private GameObject CreatePageArrow(Transform pageRoot, Transform panel, bool pointRight, string name, UIEventListener.VoidDelegate onClick)
+	{
+		if (BackButton == null || pageRoot == null || panel == null)
+		{
+			return null;
+		}
+		Transform source = FindChild(BackButton.transform, "Sprite (button)");
+		if (source == null)
+		{
+			return null;
+		}
+		GameObject go = (GameObject)UnityEngine.Object.Instantiate(source.gameObject);
+		go.name = name;
+		go.layer = pageRoot.gameObject.layer;
+		go.transform.parent = pageRoot;
+		go.transform.localRotation = Quaternion.identity;
+		float sx = Mathf.Abs(source.localScale.x);
+		float sy = Mathf.Abs(source.localScale.y);
+		go.transform.localScale = new Vector3(pointRight ? (0f - sx) : sx, sy, 1f);
+		Vector3 local = panel.InverseTransformPoint(source.position);
+		float x = local.x;
+		if (pointRight)
+		{
+			// Mirror across the panel in screen space, the same way the options
+			// page's forward arrow is placed.
+			Vector3 left = PanelPoint(panel, 0f, 0.5f);
+			Vector3 right = PanelPoint(panel, 1f, 0.5f);
+			float span = right.x - left.x;
+			if (Mathf.Abs(span) > 0.0001f)
+			{
+				float across = (local.x - left.x) / span;
+				x = PanelPoint(panel, 1f - across, 0.5f).x;
+			}
+		}
+		go.transform.localPosition = new Vector3(x, local.y, local.z);
+		// BackButton is already off when the bindings page builds, and the copy
+		// must not inherit that state.
+		go.SetActive(true);
+		UISprite sprite = go.GetComponent<UISprite>();
+		if (sprite != null)
+		{
+			sprite.depth = 118;
+		}
+		BoxCollider box = go.AddComponent<BoxCollider>();
+		box.size = new Vector3(1f, 1f, 0.01f);
+		UIEventListener.Get(go).onClick = onClick;
+		return go;
+	}
+
 	private void UpdateControlsPage()
 	{
 		if (mControlsCapture)
@@ -1285,11 +1435,11 @@ public class SettingsViewController : Entity
 			UpdateControlsCapture();
 			return;
 		}
-		if (mPadUpDown)
+		if (mPadUpDown || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
 		{
 			SelectRow(-1);
 		}
-		else if (mPadDownDown)
+		else if (mPadDownDown || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
 		{
 			SelectRow(1);
 		}
@@ -1334,6 +1484,8 @@ public class SettingsViewController : Entity
 
 	private Color[] mFadedColors;
 
+	private GameObject[] mHiddenObjects;
+
 	private Transform FindSettingsRoot(Transform from)
 	{
 		Transform root = from;
@@ -1361,6 +1513,7 @@ public class SettingsViewController : Entity
 		UIWidget[] widgets = screenRoot.GetComponentsInChildren<UIWidget>(true);
 		mFadedWidgets = widgets;
 		mFadedColors = new Color[widgets.Length];
+		bool[] kept = new bool[widgets.Length];
 		for (int i = 0; i < widgets.Length; i++)
 		{
 			UIWidget widget = widgets[i];
@@ -1369,32 +1522,77 @@ public class SettingsViewController : Entity
 				continue;
 			}
 			mFadedColors[i] = widget.color;
-			if (widget.transform.IsChildOf(page.transform))
+			if (IsPageOrWall(widget, page))
 			{
-				continue;
-			}
-			UISprite sprite = widget as UISprite;
-			if (sprite != null && (sprite.spriteName == "Background with glass" || sprite.spriteName == "Background" || sprite.spriteName == "Outer structure"))
-			{
+				kept[i] = true;
 				continue;
 			}
 			Color color = widget.color;
 			color.a = 0f;
 			widget.color = color;
 		}
+		// Zero alpha alone is not enough: checkbox marks and animated pieces
+		// put their own colour back when they tick, which is how a stray X
+		// showed through this page. Switch the hidden widgets off as well, but
+		// never a parent of something that has to stay on screen.
+		List<GameObject> hidden = new List<GameObject>(widgets.Length);
+		for (int j = 0; j < widgets.Length; j++)
+		{
+			if (widgets[j] == null || kept[j])
+			{
+				continue;
+			}
+			bool holdsKept = false;
+			for (int k = 0; k < widgets.Length; k++)
+			{
+				if (kept[k] && widgets[k] != null && widgets[k].transform.IsChildOf(widgets[j].transform))
+				{
+					holdsKept = true;
+					break;
+				}
+			}
+			GameObject go = widgets[j].gameObject;
+			if (!holdsKept && go.activeSelf)
+			{
+				hidden.Add(go);
+				go.SetActive(false);
+			}
+		}
+		mHiddenObjects = hidden.ToArray();
+	}
+
+	private static bool IsPageOrWall(UIWidget widget, GameObject page)
+	{
+		if (widget.transform.IsChildOf(page.transform))
+		{
+			return true;
+		}
+		UISprite sprite = widget as UISprite;
+		return sprite != null && (sprite.spriteName == "Background with glass" || sprite.spriteName == "Background" || sprite.spriteName == "Outer structure");
 	}
 
 	private void RestoreSettingsArt()
 	{
+		if (mHiddenObjects != null)
+		{
+			for (int i = 0; i < mHiddenObjects.Length; i++)
+			{
+				if (mHiddenObjects[i] != null)
+				{
+					mHiddenObjects[i].SetActive(true);
+				}
+			}
+			mHiddenObjects = null;
+		}
 		if (mFadedWidgets == null || mFadedColors == null)
 		{
 			return;
 		}
-		for (int i = 0; i < mFadedWidgets.Length; i++)
+		for (int j = 0; j < mFadedWidgets.Length; j++)
 		{
-			if (mFadedWidgets[i] != null)
+			if (mFadedWidgets[j] != null)
 			{
-				mFadedWidgets[i].color = mFadedColors[i];
+				mFadedWidgets[j].color = mFadedColors[j];
 			}
 		}
 		mFadedWidgets = null;
@@ -1409,7 +1607,7 @@ public class SettingsViewController : Entity
 
 	private UILabel CreateControlsLabel(Transform parent, string text, float x, float y, float z, float size, Color color)
 	{
-		UILabel label = CreateMenuLabel(parent);
+		UILabel label = CreateMenuLabel(parent, FindScreenshotFont());
 		if (label == null)
 		{
 			return null;
@@ -1435,7 +1633,7 @@ public class SettingsViewController : Entity
 		mControlsCapture = false;
 		if (mControlsStatus != null)
 		{
-			mControlsStatus.text = "CLICK A COMMAND OR UP/DOWN + ENTER TO REBIND";
+			mControlsStatus.text = DefaultControlsHint();
 		}
 		if (BackButton != null)
 		{
@@ -1512,7 +1710,7 @@ public class SettingsViewController : Entity
 		float z = -60f;
 		float textZ = z - 6f;
 		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
-		UILabel title = CreateMenuLabel(root.transform);
+		UILabel title = CreateMenuLabel(root.transform, FindScreenshotFont());
 		if (title != null)
 		{
 			title.depth = 120;
@@ -1555,7 +1753,7 @@ public class SettingsViewController : Entity
 		}
 		mAudioSelected = 0;
 		CreateControlsLabel(root.transform, "VOLUME", nameX, PanelPoint(panel, 0.5f, 0.7f).y, textZ, 12f, new Color(1f, 0.72f, 0.15f, 1f));
-		UILabel hint = CreateMenuLabel(root.transform);
+		UILabel hint = CreateMenuLabel(root.transform, FindScreenshotFont());
 		if (hint != null)
 		{
 			hint.depth = 120;
@@ -1566,12 +1764,12 @@ public class SettingsViewController : Entity
 			hint.color = new Color(0.8f, 0.82f, 0.86f, 1f);
 			ApplyDialogMaterial(hint);
 		}
-		UILabel back = CreateMenuLabel(root.transform);
+		UILabel back = CreateMenuLabel(root.transform, FindScreenshotFont());
 		if (back != null)
 		{
 			back.depth = 120;
 			back.pivot = UIWidget.Pivot.Center;
-			back.text = "ESC TO GO BACK";
+			back.text = "LEFT OR ESC TO GO BACK";
 			back.transform.localScale = new Vector3(10f, 10f, 1f);
 			back.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.16f).y, textZ);
 			back.color = new Color(0.62f, 0.65f, 0.7f, 1f);
@@ -1585,6 +1783,10 @@ public class SettingsViewController : Entity
 		{
 			mControlsArrow.SetActive(false);
 		}
+		CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
+		{
+			CloseAudio();
+		});
 		HideSettingsArt(screenRoot, root);
 		BlockOptionsInput(root);
 		HighlightAudio();

@@ -19,11 +19,21 @@ Drawn for this port (TTF supplied with the project). It covers the capitals used
 by the Options captions but has no question mark, `B` or period, so it is only
 used for the `RESET SAVE` / `RESET ARMED` row.
 
+## FangzHD Screenshot (`FangzHD Screenshot/`)
+
+The newest face drawn for this port, traced from the game's own lettering; it
+matches the Options artwork and is used by the CONTROLS and AUDIO pages. The
+atlas covers A-Z only for now, so the bake borrows the digits and punctuation
+(both pages show `,`, `.`, `/`, `%` and percentages) from the Disgusting
+Behavior atlas. Replace those once the drawn set exists and rerun the bake.
+The TTF is supplied with the project.
+
 ## Rebuilding an atlas
 
 ```
 python build_disgusting_font.py    # Disgusting Behavior
 python build_handdrawn_font.py     # FangzHD Hand Drawn
+python build_screenshot_font.py    # FangzHD Screenshot
 ```
 
 Both scripts rasterise the TTF with Pillow, shelf-pack the glyphs and write the

@@ -118,12 +118,13 @@ desktop build so they do not cover the art. The weapon selector on the right of
 the screen is still there and still clickable.
 
 The same table is in the game: on the options screen an arrow at the top right
-opens a **CONTROLS** page listing every binding; **left** or **Esc** comes back.
-Attack, jump and the two weapon-change actions can be rebound there - click a
-row (or pick it with up/down), press **Enter**, then press the key or pad button
-you want. **Esc** cancels and the choice is remembered. **Right** from that page
-opens **AUDIO**, where the music and sound-effect levels are set with a click,
-a drag, or **left/right** on the pad.
+opens a **CONTROLS** page listing every binding; the green arrows on that page
+step back to options or on to the levels. Attack, jump and the two weapon-change
+actions can be rebound there - pick a row with **up/down** (or click it), press
+**Enter** or the pad's **A** to start listening, then press the key or pad
+button you want. **Esc** cancels and the choice is remembered. **Right** from
+that page opens **AUDIO**, where the music and sound-effect levels are set with
+a click, a drag, or **left/right** on the pad.
 
 ### Xbox 360 controller
 
@@ -235,8 +236,10 @@ Three perks are also sold in the warehouse:
   On exit the game refreshes `FangzHD.save.bak`.
 * Settings > Options has a **CONTROLS** page: press the arrow at the top right
   (or right arrow, **D**, or the pad's D-pad/left stick) on the options screen.
-  It lists every binding on one screen and lets you rebind attack, jump and the
-  weapon keys; **left**, **Esc** or the pad's **Back**/**Start** returns.
+  It lists every binding on one screen - pick a row with **up/down** or a click,
+  press **Enter** or the pad's **A** to rebind it, and **Esc** to cancel - and
+  lets you rebind attack, jump and the weapon keys. Green arrows at the top of
+  the page step back to options or on to **AUDIO**.
   From there **right** opens an **AUDIO** page with a music bar and a sound
   effects bar. Click or drag a bar, or use **up/down** to pick a row and
   **left/right** to trim it; **Esc** steps back. Both levels are remembered
