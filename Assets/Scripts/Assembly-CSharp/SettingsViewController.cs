@@ -1066,8 +1066,8 @@ public class SettingsViewController : Entity
 			title.depth = 120;
 			title.pivot = UIWidget.Pivot.Center;
 			title.text = "CONTROLS";
-			title.transform.localScale = new Vector3(30f, 30f, 1f);
-			title.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.865f).y, textZ);
+			title.transform.localScale = new Vector3(20.5f, 20.5f, 1f);
+			title.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.9315f).y, textZ);
 			title.color = Color.white;
 			ApplyDialogMaterial(title);
 		}
@@ -1716,8 +1716,8 @@ public class SettingsViewController : Entity
 			title.depth = 120;
 			title.pivot = UIWidget.Pivot.Center;
 			title.text = "AUDIO";
-			title.transform.localScale = new Vector3(30f, 30f, 1f);
-			title.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.865f).y, textZ);
+			title.transform.localScale = new Vector3(20.5f, 20.5f, 1f);
+			title.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.9315f).y, textZ);
 			title.color = Color.white;
 			ApplyDialogMaterial(title);
 		}

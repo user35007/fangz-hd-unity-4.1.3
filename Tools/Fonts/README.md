@@ -27,10 +27,14 @@ face now covers printable ASCII (A-Z, digits, and punctuation); the digits and
 symbols were drawn as brush strokes and vector-traced to match the capitals, so
 the bake no longer borrows glyphs from Disgusting Behavior. The TTF is supplied
 with the project; `extend_screenshot_glyphs.py` in `_work/tools` is the one-off
-generator used to add the missing characters. `center_screenshot_glyphs.py`
-places every capital on the face's optical axis, using the per-letter vertical
-bias measured from the title art (CAMPAIGN / WAREHOUSE / SURVIVAL) so the
-letters bounce the way the source artwork does instead of drifting off the line.
+generator used to add the missing characters. `reshape_screenshot_glyphs.py`
+then rebuilds each capital from measurements taken off the game's own artwork
+(the CAMPAIGN / WAREHOUSE / SURVIVAL title cards and the options screen): ink
+height, ink width, vertical centre and letter pitch, all normalised by the
+title height. Typing a word therefore reproduces the spacing and bouncing
+baseline of the screenshots instead of drifting off the line. `B J K Q X Z`
+never appear in the reference art, so their size band is estimated from the
+traced outlines.
 
 ## Rebuilding an atlas
 
