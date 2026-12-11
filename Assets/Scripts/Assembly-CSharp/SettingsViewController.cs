@@ -128,6 +128,11 @@ public class SettingsViewController : Entity
 	// Escape and the pad's B button answer the confirmation box with "no".
 	private void Update()
 	{
+		// The bindings and levels pages are driven by their own code. While one
+		// of them is up, the pad's A/B must not also be forwarded to NGUI: the
+		// submit would activate the page arrow NGUI has selected and close the
+		// page the moment A started a rebind.
+		UICamera.padMenuSuppressed = (mControlsScreen != null || mAudioScreen != null);
 		if (mResetDialog != null)
 		{
 			// The box is cloned from menu widgets; keep the pieces at the
@@ -171,7 +176,7 @@ public class SettingsViewController : Entity
 		{
 			OpenAudio();
 		}
-		else if (ControlsLeftPressed())
+		else if (ControlsPageBackPressed())
 		{
 			CloseControls();
 		}
@@ -218,6 +223,18 @@ public class SettingsViewController : Entity
 			|| mPadLeftDown;
 	}
 
+	// On the bindings page the keyboard's A is a letter the player may want to
+	// bind, so it must not double as "back" there; Escape takes its place, as
+	// the page hint already promised.
+	private bool ControlsPageBackPressed()
+	{
+		return PadMenuButton.Pressed()
+			|| Input.GetKeyDown(KeyCode.LeftArrow)
+			|| Input.GetKeyDown(KeyCode.Escape)
+			|| Input.GetKeyDown(KeyCode.JoystickButton1)
+			|| mPadLeftDown;
+	}
+
 	private static void EnforceSpriteSize(UISprite sprite, float width, float height)
 	{
 		if (sprite == null)
@@ -233,6 +250,7 @@ public class SettingsViewController : Entity
 
 	private void OnDisable()
 	{
+		UICamera.padMenuSuppressed = false;
 		if (mResetDialog != null)
 		{
 			CloseResetDialog(false);
@@ -1303,7 +1321,7 @@ public class SettingsViewController : Entity
 
 	private static string DefaultControlsHint()
 	{
-		return "UP/DOWN TO PICK A ROW - ENTER OR A TO REBIND";
+		return "UP/DOWN TO PICK A ROW - ENTER OR PAD A TO REBIND";
 	}
 
 	// A right-pointing copy of the back arrow, placed by mirroring the back
@@ -1443,10 +1461,78 @@ public class SettingsViewController : Entity
 		{
 			SelectRow(1);
 		}
+		if (Input.GetMouseButtonDown(0))
+		{
+			// The row colliders sit in a panel drawn by one of the UI cameras
+			// and clicking them did not reach this page, so map the pointer
+			// straight onto the drawn rows instead.
+			int clicked = ClickedRow(Input.mousePosition);
+			if (clicked >= 0)
+			{
+				SelectRowAt(clicked);
+			}
+		}
 		if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0))
 		{
 			BeginRebind(mSelectedRow);
 		}
+	}
+
+	private int ClickedRow(Vector3 mouse)
+	{
+		if (mRowCommand == null)
+		{
+			return -1;
+		}
+		float[] screenY = new float[mRowCommand.Length];
+		bool[] valid = new bool[mRowCommand.Length];
+		Camera view = null;
+		for (int i = 0; i < mRowCommand.Length; i++)
+		{
+			if (RowBind[i] < 0 || mRowCommand[i] == null)
+			{
+				continue;
+			}
+			UICamera camera = UICamera.FindCameraForLayer(mRowCommand[i].gameObject.layer);
+			if (camera == null || camera.cachedCamera == null)
+			{
+				continue;
+			}
+			view = camera.cachedCamera;
+			screenY[i] = view.WorldToScreenPoint(mRowCommand[i].transform.position).y;
+			valid[i] = true;
+		}
+		if (view == null)
+		{
+			return -1;
+		}
+		// Row spacing comes from the drawn rows themselves, so a scaled panel
+		// still maps to the right band.
+		float gap = 0f;
+		for (int j = 1; j < valid.Length - 1; j++)
+		{
+			if (valid[j] && valid[j + 1])
+			{
+				float step = Mathf.Abs(screenY[j] - screenY[j + 1]);
+				if (gap <= 0f || step < gap)
+				{
+					gap = step;
+				}
+			}
+		}
+		if (gap <= 0f)
+		{
+			gap = 70f;
+		}
+		float half = gap * 0.45f;
+		for (int k = 0; k < valid.Length; k++)
+		{
+			if (valid[k] && Mathf.Abs(mouse.y - screenY[k]) <= half)
+			{
+				return k;
+			}
+		}
+		return -1;
 	}
 
 	private void UpdateControlsCapture()
@@ -1646,6 +1732,7 @@ public class SettingsViewController : Entity
 		}
 		UnityEngine.Object.Destroy(mControlsScreen);
 		mControlsScreen = null;
+		UICamera.padMenuSuppressed = false;
 		Debug.Log("[Controls] screen hidden");
 	}
 

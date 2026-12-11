@@ -75,7 +75,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.17-windows`). Download both zip files and extract them into the same
+(`v2.18-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -386,13 +386,17 @@ Two known, harmless export artifacts remain:
   right-pointing green arrow at the top right of options (or right arrow / **D** /
   D-pad right / stick right) opens it; the matching arrows on the page step back
   to options and on to the levels page. Attack, jump and both weapon-change
-  actions can be rebound there: pick a row with up/down or a click, press
+  actions can be rebound there: pick a row with up/down or by clicking it, press
   **Enter** (or **A**) to listen, then press the key or pad button you want.
   The new key replaces the old one on that side of the table (keyboard or pad),
   and is taken away from any other action that was using it. A row saved by the
   first build with two buttons and an "OR" between them keeps the newest one on
-  load, so an old tail disappears by itself. **Esc** cancels;
-  the choices are stored in player prefs.
+  load, so an old tail disappears by itself. **Esc** cancels a listen, and steps
+  back to options when nothing is listening; keyboard **A** is a letter the page
+  lets you bind, so it never doubles as "back" there. While the page is up the
+  pad's **A** and **B** are reserved for it, so **A** starts a rebind instead of
+  pressing the menu button behind the page. The choices are stored in player
+  prefs.
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
   on its buttons whatever the keyboard is set to. The page fades every control
   from the options screen out of the way rather than drawing on top of them.

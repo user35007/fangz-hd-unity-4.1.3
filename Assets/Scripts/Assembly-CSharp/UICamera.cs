@@ -142,6 +142,11 @@ public class UICamera : MonoBehaviour
 
 	public static bool padDiagnostics = Array.IndexOf(Environment.GetCommandLineArgs(), "-paddiag") >= 0;
 
+	// The bindings and levels pages draw their own cursor and read the pad
+	// directly. While one is open this stops A and B from also submitting to
+	// whatever NGUI target is selected behind the page.
+	public static bool padMenuSuppressed;
+
 	private static int mGamepadFrame = -1;
 
 	private static float mGamepadNextNav = 0f;
@@ -1514,6 +1519,11 @@ public class UICamera : MonoBehaviour
 		if (padDiagnostics && Time.frameCount % 180 == 0)
 		{
 			Debug.Log("PAD TICK mode=" + gamepadMenuMode + " sel=" + ((selectedObject == null) ? "none" : selectedObject.name));
+		}
+		if (padMenuSuppressed)
+		{
+			mGamepadNextNav = 0f;
+			return;
 		}
 		bool flag2 = Input.GetKey(KeyCode.JoystickButton0) || (padDiagnostics && (Input.GetKey(KeyCode.Return) || Input.GetKey(KeyCode.KeypadEnter)));
 		bool flag3 = Input.GetKeyDown(KeyCode.JoystickButton0) || (padDiagnostics && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)));

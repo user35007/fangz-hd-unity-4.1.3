@@ -238,7 +238,9 @@ Three perks are also sold in the warehouse:
 * Settings > Options has a **CONTROLS** page: press the arrow at the top right
   (or right arrow, **D**, or the pad's D-pad/left stick) on the options screen.
   It lists every binding on one screen - pick a row with **up/down** or a click,
-  press **Enter** or the pad's **A** to rebind it, and **Esc** to cancel - and
+  press **Enter** or the pad's **A** to rebind it, then press the key or pad
+  button you want; **Esc** cancels the listen and steps back to options when
+  nothing is listening - and
   lets you rebind attack, jump and the weapon keys. Green arrows at the top of
   the page step back to options or on to **AUDIO**.
   From there **right** opens an **AUDIO** page with a music bar and a sound
