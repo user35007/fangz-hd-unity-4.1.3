@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -59,6 +59,14 @@ public class SettingsViewController : Entity
 
 	private bool mShotTaken;
 
+	private UILabel mSettingsDiffLabel;
+
+	private bool mSettingsTextDone;
+
+	private Material mSettingsMaterial;
+
+	private int mPageOpenedFrame = -1;
+
 	private static UIFont mDisgustingFont;
 
 	private static bool mDisgustingFontResolved;
@@ -74,6 +82,7 @@ public class SettingsViewController : Entity
 		{
 			CreateResetCheckbox();
 		}
+		RebuildSettingsText();
 		CreateControlsArrow();
 		if (!mHasInitialized)
 		{
@@ -168,20 +177,16 @@ public class SettingsViewController : Entity
 		if (mControlsScreen == null)
 		{
 			UpdateControlsArrow();
-			if (ControlsRightPressed())
-			{
-				OpenControls();
-			}
+			// The forward arrow behaves like every other menu button: the pad
+			// and keyboard highlight it first, then A/Enter confirms the page
+			// change. Acting on the direction key alone skipped that step and
+			// made it far too easy to leave the page by accident.
 		}
 		else if (mControlsCapture)
 		{
 			UpdateControlsPage();
 		}
-		else if (Input.GetKeyDown(KeyCode.RightArrow) || mPadRightDown)
-		{
-			OpenDesktop();
-		}
-		else if (ControlsPageBackPressed())
+		else if (PageCancelPressed())
 		{
 			CloseControls();
 		}
@@ -211,33 +216,13 @@ public class SettingsViewController : Entity
 		mPadDownHeld = downHeld;
 	}
 
-	private bool ControlsRightPressed()
-	{
-		return Input.GetKeyDown(KeyCode.RightArrow)
-			|| Input.GetKeyDown(KeyCode.D)
-			|| Input.GetKeyDown(KeyCode.JoystickButton5)
-			|| mPadRightDown;
-	}
-
-	private bool ControlsLeftPressed()
+	// Escape, the pad's Back/Start buttons and B still leave a page at once.
+	// The arrows are different: they are highlighted first and only change the
+	// page when A or Enter confirms, so stepping onto one can be undone.
+	private bool PageCancelPressed()
 	{
 		return PadMenuButton.Pressed()
-			|| Input.GetKeyDown(KeyCode.LeftArrow)
-			|| Input.GetKeyDown(KeyCode.A)
-			|| Input.GetKeyDown(KeyCode.JoystickButton1)
-			|| mPadLeftDown;
-	}
-
-	// On the bindings page the keyboard's A is a letter the player may want to
-	// bind, so it must not double as "back" there; Escape takes its place, as
-	// the page hint already promised.
-	private bool ControlsPageBackPressed()
-	{
-		return PadMenuButton.Pressed()
-			|| Input.GetKeyDown(KeyCode.LeftArrow)
-			|| Input.GetKeyDown(KeyCode.Escape)
-			|| Input.GetKeyDown(KeyCode.JoystickButton1)
-			|| mPadLeftDown;
+			|| Input.GetKeyDown(KeyCode.JoystickButton1);
 	}
 
 	private static void EnforceSpriteSize(UISprite sprite, float width, float height)
@@ -322,6 +307,13 @@ public class SettingsViewController : Entity
 			break;
 		}
 		component.MakePixelPerfect();
+		// The typed caption replaces the sprite's lettering; keep it on the
+		// same footprint as whichever difficulty word the art just selected.
+		if (mSettingsDiffLabel != null)
+		{
+			mSettingsDiffLabel.text = DifficultyCaption(DataManager.Instance.DiffLevel);
+			FitLabelWidth(mSettingsDiffLabel, Mathf.Abs(component.transform.localScale.x));
+		}
 	}
 
 	private void BackButtonClick(GameObject go)
@@ -437,6 +429,129 @@ public class SettingsViewController : Entity
 		// at the caption column and the words rest on the same baseline as the
 		// other rows instead of hanging below the checkbox.
 		texture.transform.localPosition = new Vector3(left + 225f / pixelScale, -229.87f, z);
+	}
+
+	// The options page is the last screen still lettered with the old sprite
+	// artwork. The bindings, desktop and audio pages all draw their wording in
+	// the traced screenshot face, so the same captions are typed over this
+	// page as well: each original sprite is switched off and a label is centred
+	// on its old position, sized to the sprite's footprint so no row moves.
+	private void RebuildSettingsText()
+	{
+		if (mSettingsTextDone || mResetCheckbox == null)
+		{
+			return;
+		}
+		Transform panel = mResetCheckbox.transform.parent.parent;
+		if (panel == null)
+		{
+			return;
+		}
+		mSettingsTextDone = true;
+		ReplaceSettingsCaption(panel, "Sprite (Difficulty)", "DIFFICULTY", 285f);
+		ReplaceSettingsCaption(panel, "Sprite (Music)", "MUSIC", 154f);
+		ReplaceSettingsCaption(panel, "Sprite (Sound)", "SOUND", 151f);
+		ReplaceSettingsCaption(panel, "Sprite (PlayIntro)", "PLAY INTRO", 306f);
+		ReplaceSettingsCaption(panel, "Sprite (AutoWeapon)", "AUTO WEAPON", 352f);
+		ReplaceSettingsCaption(panel, "Sprite (PlayTutorial)", "TUTORIAL", 253f);
+		ReplaceSettingsCaption(panel, "Sprite (CloudSync)", "RESET SAVE", 286f);
+		mSettingsDiffLabel = ReplaceSettingsCaption(panel, "Sprite (DiffLevel)", DifficultyCaption(DataManager.Instance.DiffLevel), 174f);
+		UILabel settingsTitle = ReplaceSettingsCaption(panel, "Settings title", "SETTINGS", 0f);
+		if (settingsTitle != null)
+		{
+			// Same face and size as the CONTROLS, DESKTOP and AUDIO headings.
+			settingsTitle.transform.localScale = new Vector3(20.5f, 20.5f, 1f);
+		}
+		// The reset row arrived as a drawn word texture; the typed caption above
+		// supersedes it, so the old art is switched off with the rest.
+		Transform resetArt = FindChild(panel, "Reset save label");
+		if (resetArt != null)
+		{
+			resetArt.gameObject.SetActive(false);
+		}
+	}
+
+	private UILabel ReplaceSettingsCaption(Transform panel, string artName, string text, float width)
+	{
+		Transform art = FindChild(panel, artName);
+		if (art == null)
+		{
+			return null;
+		}
+		Transform parent = art.parent;
+		Vector3 position = art.localPosition;
+		// The sprite stays in the scene (DifficultyChanged still talks to it),
+		// but its lettering must not show through the typed caption.
+		art.gameObject.SetActive(false);
+		UILabel label = CreateMenuLabel(parent, FindScreenshotFont());
+		if (label == null)
+		{
+			return null;
+		}
+		label.depth = 30;
+		label.pivot = UIWidget.Pivot.Center;
+		label.text = text;
+		label.color = Color.white;
+		label.transform.localPosition = position;
+		if (width > 0f)
+		{
+			FitLabelWidth(label, width);
+		}
+		ApplySettingsMaterial(label);
+		if (UICamera.padDiagnostics)
+		{
+			Debug.Log("RELABEL " + artName + " -> " + text + " width=" + width);
+		}
+		return label;
+	}
+
+	// The captions keep a material of their own: one draw call for all of them,
+	// sorted by their depth over the wall art, and out of reach of the reset
+	// box's cleanup, which destroys the dialog and page overrides on close.
+	private void ApplySettingsMaterial(UILabel label)
+	{
+		if (label == null || label.font == null || label.font.material == null)
+		{
+			return;
+		}
+		if (mSettingsMaterial == null)
+		{
+			mSettingsMaterial = new Material(label.font.material);
+		}
+		label.material = mSettingsMaterial;
+	}
+
+	// The traced face is wider than the old sprite letters at the same height.
+	// Matching the width keeps the two columns and the difficulty arrows where
+	// they were instead of letting the words collide with them.
+	private static void FitLabelWidth(UILabel label, float width)
+	{
+		if (label == null)
+		{
+			return;
+		}
+		Vector2 printed = label.relativeSize;
+		if (printed.x <= 0.001f)
+		{
+			return;
+		}
+		float scale = Mathf.Clamp(width / printed.x, 6f, 40f);
+		label.transform.localScale = new Vector3(scale, scale, 1f);
+	}
+
+	private static string DifficultyCaption(DifficultyLevel level)
+	{
+		switch (level)
+		{
+		case DifficultyLevel.Normal:
+			return "NORMAL";
+		case DifficultyLevel.Hard:
+			return "HARD";
+		case DifficultyLevel.Insane:
+			return "INSANE";
+		default:
+			return "EASY";
+		}
 	}
 
 	private void ResetCheckboxClick(GameObject go)
@@ -997,6 +1112,21 @@ public class SettingsViewController : Entity
 
 	private GameObject mControlsArrow;
 
+	// The arrows drawn by the individual pages, plus the one the direction
+	// keys are currently sitting on. Highlighting an arrow only selects it;
+	// A or Enter then changes the page.
+	private GameObject mControlsBackArrow;
+
+	private GameObject mControlsNextArrow;
+
+	private GameObject mDesktopBackArrow;
+
+	private GameObject mDesktopNextArrow;
+
+	private GameObject mFocusedArrow;
+
+	private GameObject mAudioBackArrow;
+
 	private bool mPadRightHeld;
 
 	private bool mPadLeftHeld;
@@ -1077,6 +1207,10 @@ public class SettingsViewController : Entity
 		root.transform.localRotation = Quaternion.identity;
 		root.transform.localScale = Vector3.one;
 		mControlsScreen = root;
+		// The Enter or A that confirmed the options arrow is still down on the
+		// frame this page appears. Swallow that frame so it cannot start a
+		// rebind before the visitor has even seen the list.
+		mPageOpenedFrame = Time.frameCount;
 		// The options' own wall art stays put: the page only fades the
 		// lettering and the controls out, so the list sits on the same
 		// background as the screen it came from.
@@ -1136,7 +1270,7 @@ public class SettingsViewController : Entity
 		{
 			hint.depth = 120;
 			hint.pivot = UIWidget.Pivot.Center;
-			hint.text = "LEFT OR ESC TO GO BACK - RIGHT FOR DESKTOP";
+			hint.text = "LEFT/RIGHT HIGHLIGHT AN ARROW - ENTER OR A TO GO - ESC BACK";
 			hint.transform.localScale = new Vector3(10f, 10f, 1f);
 			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.1f).y, textZ);
 			hint.color = new Color(0.72f, 0.75f, 0.8f, 1f);
@@ -1151,11 +1285,11 @@ public class SettingsViewController : Entity
 		{
 			mControlsArrow.SetActive(false);
 		}
-		CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
+		mControlsBackArrow = CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
 		{
 			CloseControls();
 		});
-		CreatePageArrow(root.transform, panel, true, "Desktop arrow", delegate(GameObject clicked)
+		mControlsNextArrow = CreatePageArrow(root.transform, panel, true, "Desktop arrow", delegate(GameObject clicked)
 		{
 			OpenDesktop();
 		});
@@ -1337,27 +1471,16 @@ public class SettingsViewController : Entity
 		{
 			return;
 		}
-		Transform source = FindChild(BackButton.transform, "Sprite (button)");
-		UISprite proto = ((source != null) ? source.GetComponent<UISprite>() : null);
-		if (proto == null)
-		{
-			return;
-		}
 		Transform panel = mResetCheckbox.transform.parent;
-		GameObject go = (GameObject)UnityEngine.Object.Instantiate(source.gameObject);
-		go.name = "Controls arrow";
-		go.layer = BackButton.layer;
-		go.transform.parent = panel;
-		go.transform.localPosition = Vector3.zero;
-		go.transform.localRotation = Quaternion.identity;
-		go.transform.localScale = new Vector3(-Mathf.Abs(source.localScale.x), Mathf.Abs(source.localScale.y), 1f);
-		BoxCollider box = go.AddComponent<BoxCollider>();
-		box.size = new Vector3(1f, 1f, 0.01f);
-		UIEventListener.Get(go).onClick = delegate(GameObject clicked)
+		GameObject go = CreateHighlightedArrow(panel, BackButton.layer, true, "Controls arrow", Vector3.zero, delegate(GameObject clicked)
 		{
 			Debug.Log("[Controls] arrow clicked");
 			OpenControls();
-		};
+		});
+		if (go == null)
+		{
+			return;
+		}
 		mControlsArrow = go;
 		UpdateControlsArrow();
 		Debug.Log("[Controls] arrow created");
@@ -1400,8 +1523,9 @@ public class SettingsViewController : Entity
 	private bool mArrowLogged;
 
 	// The pages carry the same pair of green arrows as the options screen:
-	// left steps back, right steps on. They are copies of the back arrow's
-	// sprite, so the shape and colour match without new art.
+	// left steps back, right steps on. They are copies of the back arrow,
+	// including its glow and hover behaviours, so the shape, colour and
+	// highlight all match without new art.
 	private GameObject CreatePageArrow(Transform pageRoot, Transform panel, bool pointRight, string name, UIEventListener.VoidDelegate onClick)
 	{
 		if (BackButton == null || pageRoot == null || panel == null)
@@ -1413,14 +1537,6 @@ public class SettingsViewController : Entity
 		{
 			return null;
 		}
-		GameObject go = (GameObject)UnityEngine.Object.Instantiate(source.gameObject);
-		go.name = name;
-		go.layer = pageRoot.gameObject.layer;
-		go.transform.parent = pageRoot;
-		go.transform.localRotation = Quaternion.identity;
-		float sx = Mathf.Abs(source.localScale.x);
-		float sy = Mathf.Abs(source.localScale.y);
-		go.transform.localScale = new Vector3(pointRight ? (0f - sx) : sx, sy, 1f);
 		Vector3 local = panel.InverseTransformPoint(source.position);
 		float x = local.x;
 		if (pointRight)
@@ -1436,23 +1552,197 @@ public class SettingsViewController : Entity
 				x = PanelPoint(panel, 1f - across, 0.5f).x;
 			}
 		}
-		go.transform.localPosition = new Vector3(x, local.y, local.z);
-		// BackButton is already off when the bindings page builds, and the copy
-		// must not inherit that state.
-		go.SetActive(true);
-		UISprite sprite = go.GetComponent<UISprite>();
-		if (sprite != null)
+		return CreateHighlightedArrow(pageRoot, pageRoot.gameObject.layer, pointRight, name, new Vector3(x, local.y, local.z), onClick);
+	}
+
+	// Direction keys move the highlight onto a page arrow, but the page only
+	// changes once A or Enter confirms it. This mirrors the menu's Back button,
+	// which is likewise highlighted before it does anything.
+	private bool FocusPageArrow(GameObject arrow)
+	{
+		if (arrow == null || mFocusedArrow == arrow)
 		{
-			sprite.depth = 118;
+			return false;
 		}
+		ClearPageArrowFocus();
+		mFocusedArrow = arrow;
+		UIFadeButton fade = arrow.GetComponent<UIFadeButton>();
+		if (fade != null)
+		{
+			fade.SetFocus(true);
+		}
+		if (UICamera.padDiagnostics)
+		{
+			Debug.Log("ARROW FOCUS " + arrow.name);
+		}
+		return true;
+	}
+
+	private void ClearPageArrowFocus()
+	{
+		if (mFocusedArrow != null)
+		{
+			UIFadeButton fade = mFocusedArrow.GetComponent<UIFadeButton>();
+			if (fade != null)
+			{
+				fade.SetFocus(false);
+			}
+			if (UICamera.padDiagnostics)
+			{
+				Debug.Log("ARROW CLEAR " + mFocusedArrow.name);
+			}
+		}
+		mFocusedArrow = null;
+	}
+
+	private bool ConfirmPageArrow()
+	{
+		GameObject arrow = mFocusedArrow;
+		if (arrow == null)
+		{
+			return false;
+		}
+		if (UICamera.padDiagnostics)
+		{
+			Debug.Log("ARROW CONFIRM " + arrow.name);
+		}
+		ClearPageArrowFocus();
+		UIEventListener listener = UIEventListener.Get(arrow);
+		if (listener != null && listener.onClick != null)
+		{
+			listener.onClick(arrow);
+		}
+		return true;
+	}
+
+	// Instantiate copies a live NGUI tween along with the sprite, including the
+	// colour it is currently fading towards. Strip those so a copied button
+	// starts from its own resting state instead of the source's highlight.
+	private static void RemoveCopiedTweens(GameObject go)
+	{
+		TweenColor[] colors = go.GetComponents<TweenColor>();
+		for (int i = 0; i < colors.Length; i++)
+		{
+			if (colors[i] != null)
+			{
+				colors[i].enabled = false;
+				UnityEngine.Object.Destroy(colors[i]);
+			}
+		}
+	}
+
+	// The original Back button is more than its arrow sprite: it also carries
+	// a glow sprite that fades in on hover, plus a small scale-up. Copying only
+	// the sprite made the new arrows dead to the mouse and invisible to pad
+	// focus, so rebuild the whole button around the copied art.
+	private GameObject CreateHighlightedArrow(Transform parent, int layer, bool pointRight, string name, Vector3 localPosition, UIEventListener.VoidDelegate onClick)
+	{
+		if (BackButton == null || parent == null)
+		{
+			return null;
+		}
+		Transform source = FindChild(BackButton.transform, "Sprite (button)");
+		if (source == null)
+		{
+			return null;
+		}
+		GameObject go = new GameObject(name);
+		go.layer = layer;
+		go.transform.parent = parent;
+		go.transform.localRotation = Quaternion.identity;
+		go.transform.localPosition = localPosition;
+		go.transform.localScale = Vector3.one;
+
+		GameObject arrow = (GameObject)UnityEngine.Object.Instantiate(source.gameObject);
+		arrow.name = "Sprite (button)";
+		arrow.layer = layer;
+		arrow.transform.parent = go.transform;
+		arrow.transform.localPosition = Vector3.zero;
+		arrow.transform.localRotation = Quaternion.identity;
+		RemoveCopiedTweens(arrow);
+		// Assigning .parent keeps the child's world scale, so the sprite
+		// cancels its parent's scale. Mirror the art here instead of scaling
+		// the button object: that also keeps the box collider right-handed.
+		Vector3 arrowScale = arrow.transform.localScale;
+		if (pointRight)
+		{
+			arrowScale.x = -arrowScale.x;
+			arrow.transform.localScale = arrowScale;
+		}
+		UISprite arrowSprite = arrow.GetComponent<UISprite>();
+		if (arrowSprite != null)
+		{
+			arrowSprite.depth = 118;
+		}
+		arrow.SetActive(true);
+
+		GameObject glow = null;
+		Transform glowSource = FindChild(BackButton.transform, "Sprite (buttonHightlight)");
+		if (glowSource != null)
+		{
+			glow = (GameObject)UnityEngine.Object.Instantiate(glowSource.gameObject);
+			glow.name = glowSource.name;
+			glow.layer = layer;
+			glow.transform.parent = go.transform;
+			// Mirror the glow with the arrow it belongs to, including the
+			// couple of pixels it is offset by.
+			Vector3 glowPosition = glowSource.localPosition;
+			Vector3 glowScale = glowSource.localScale;
+			if (pointRight)
+			{
+				glowPosition.x = -glowPosition.x;
+				glowScale.x = -glowScale.x;
+			}
+			glow.transform.localPosition = glowPosition;
+			glow.transform.localRotation = Quaternion.identity;
+			glow.transform.localScale = glowScale;
+			// The source glow is a live button highlight: NGUI adds a runtime
+			// TweenColor to it the first time the Back arrow lights up, and
+			// Instantiate copies that running tween. The copy would fade itself
+			// to white the moment it is activated, which is why every copied
+			// arrow used to sit lit all the time.
+			RemoveCopiedTweens(glow);
+			UISprite glowSprite = glow.GetComponent<UISprite>();
+			if (glowSprite != null)
+			{
+				glowSprite.depth = 117;
+				glowSprite.color = new Color(1f, 1f, 1f, 0f);
+			}
+			glow.SetActive(false);
+		}
+
+		BoxCollider sourceBox = BackButton.GetComponent<BoxCollider>();
 		BoxCollider box = go.AddComponent<BoxCollider>();
-		box.size = new Vector3(1f, 1f, 0.01f);
+		box.isTrigger = true;
+		if (sourceBox != null)
+		{
+			box.size = sourceBox.size;
+			box.center = sourceBox.center;
+		}
+		else
+		{
+			box.size = new Vector3(78f, 78f, 0.01f);
+		}
+
+		if (glow != null)
+		{
+			UIFadeButton fade = go.AddComponent<UIFadeButton>();
+			fade.tweenTarget = glow;
+			fade.hover = Color.white;
+			fade.pressed = Color.white;
+			fade.duration = 0.25f;
+		}
+
 		UIEventListener.Get(go).onClick = onClick;
 		return go;
 	}
 
 	private void UpdateControlsPage()
 	{
+		if (Time.frameCount <= mPageOpenedFrame)
+		{
+			return;
+		}
 		if (mControlsCapture)
 		{
 			UpdateControlsCapture();
@@ -1460,10 +1750,12 @@ public class SettingsViewController : Entity
 		}
 		if (mPadUpDown || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
 		{
+			ClearPageArrowFocus();
 			SelectRow(-1);
 		}
 		else if (mPadDownDown || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
 		{
+			ClearPageArrowFocus();
 			SelectRow(1);
 		}
 		if (Input.GetMouseButtonDown(0))
@@ -1474,12 +1766,30 @@ public class SettingsViewController : Entity
 			int clicked = ClickedRow(Input.mousePosition);
 			if (clicked >= 0)
 			{
+				ClearPageArrowFocus();
 				SelectRowAt(clicked);
+			}
+		}
+		if (mPadLeftDown || Input.GetKeyDown(KeyCode.LeftArrow))
+		{
+			if (FocusPageArrow(mControlsBackArrow))
+			{
+				SetControlsStatus("ENTER OR PAD A TO GO BACK");
+			}
+		}
+		else if (mPadRightDown || Input.GetKeyDown(KeyCode.RightArrow))
+		{
+			if (FocusPageArrow(mControlsNextArrow))
+			{
+				SetControlsStatus("ENTER OR PAD A TO GO TO DESKTOP");
 			}
 		}
 		if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0))
 		{
-			BeginRebind(mSelectedRow);
+			if (!ConfirmPageArrow())
+			{
+				BeginRebind(mSelectedRow);
+			}
 		}
 	}
 
@@ -1677,6 +1987,7 @@ public class SettingsViewController : Entity
 		}
 		if (mFadedWidgets == null || mFadedColors == null)
 		{
+			ResetArrowGlow();
 			return;
 		}
 		for (int j = 0; j < mFadedWidgets.Length; j++)
@@ -1688,6 +1999,25 @@ public class SettingsViewController : Entity
 		}
 		mFadedWidgets = null;
 		mFadedColors = null;
+		ResetArrowGlow();
+	}
+
+	// The options' forward arrow can be captured while the pointer is over it
+	// (it is the button that opens the page), and the saved colour is then the
+	// lit highlight. Once the page closes there is no pointer event left to
+	// fade that copy of the glow, so put it back to its resting state here
+	// unless the pad is actually sitting on it.
+	private void ResetArrowGlow()
+	{
+		if (mControlsArrow == null || UICamera.selectedObject == mControlsArrow)
+		{
+			return;
+		}
+		UIFadeButton fade = mControlsArrow.GetComponent<UIFadeButton>();
+		if (fade != null)
+		{
+			fade.ResetGlow();
+		}
 	}
 
 	private IEnumerator CaptureControlsShot()
@@ -1721,6 +2051,7 @@ public class SettingsViewController : Entity
 		}
 		RestoreBlockedInput();
 		RestoreSettingsArt();
+		ClearPageArrowFocus();
 		mControlsCapture = false;
 		if (mControlsStatus != null)
 		{
@@ -1737,7 +2068,8 @@ public class SettingsViewController : Entity
 		}
 		UnityEngine.Object.Destroy(mControlsScreen);
 		mControlsScreen = null;
-		UICamera.padMenuSuppressed = false;
+		mControlsBackArrow = null;
+		mControlsNextArrow = null;
 		Debug.Log("[Controls] screen hidden");
 	}
 
@@ -1776,6 +2108,12 @@ public class SettingsViewController : Entity
 
 	private const float AudioSfxRow = 0.455f;
 
+	// Up/down walks the two sliders and then the back arrow, so the pad can
+	// reach the arrow without leaving the page's own navigation.
+	private const int AudioSlots = 3;
+
+	private const int AudioArrow = 2;
+
 	private void OpenAudio()
 	{
 		if (mAudioScreen != null || mResetCheckbox == null)
@@ -1799,6 +2137,7 @@ public class SettingsViewController : Entity
 		root.transform.localRotation = Quaternion.identity;
 		root.transform.localScale = Vector3.one;
 		mAudioScreen = root;
+		mPageOpenedFrame = Time.frameCount;
 		float z = -60f;
 		float textZ = z - 6f;
 		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
@@ -1850,7 +2189,7 @@ public class SettingsViewController : Entity
 		{
 			hint.depth = 120;
 			hint.pivot = UIWidget.Pivot.Center;
-			hint.text = "UP/DOWN SELECT - LEFT/RIGHT OR CLICK TO ADJUST";
+			hint.text = "UP/DOWN PICK A ROW OR THE ARROW - LEFT/RIGHT ADJUSTS";
 			hint.transform.localScale = new Vector3(10f, 10f, 1f);
 			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.225f).y, textZ);
 			hint.color = new Color(0.8f, 0.82f, 0.86f, 1f);
@@ -1861,7 +2200,7 @@ public class SettingsViewController : Entity
 		{
 			back.depth = 120;
 			back.pivot = UIWidget.Pivot.Center;
-			back.text = "ESC OR PAD BACK FOR DESKTOP";
+			back.text = "ENTER OR PAD A ON THE ARROW FOR DESKTOP - ESC ALSO GOES";
 			back.transform.localScale = new Vector3(10f, 10f, 1f);
 			back.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.16f).y, textZ);
 			back.color = new Color(0.62f, 0.65f, 0.7f, 1f);
@@ -1875,7 +2214,7 @@ public class SettingsViewController : Entity
 		{
 			mControlsArrow.SetActive(false);
 		}
-		CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
+		mAudioBackArrow = CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
 		{
 			CloseAudio();
 		});
@@ -1915,12 +2254,14 @@ public class SettingsViewController : Entity
 		}
 		RestoreBlockedInput();
 		RestoreSettingsArt();
+		ClearPageArrowFocus();
 		UnityEngine.Object.Destroy(mAudioScreen);
 		mAudioScreen = null;
 		mAudioName = null;
 		mAudioValue = null;
 		mAudioFill = null;
 		mAudioKnob = null;
+		mAudioBackArrow = null;
 		Debug.Log("[Audio] screen hidden");
 	}
 
@@ -1930,23 +2271,33 @@ public class SettingsViewController : Entity
 		{
 			return;
 		}
+		if (Time.frameCount <= mPageOpenedFrame)
+		{
+			return;
+		}
 		if (mPadUpDown || Input.GetKeyDown(KeyCode.UpArrow))
 		{
-			mAudioSelected = 0;
-			HighlightAudio();
+			SelectAudio(-1);
 		}
 		else if (mPadDownDown || Input.GetKeyDown(KeyCode.DownArrow))
 		{
-			mAudioSelected = 1;
-			HighlightAudio();
+			SelectAudio(1);
 		}
-		if (mPadLeftDown || Input.GetKeyDown(KeyCode.LeftArrow))
+		bool arrow = (mAudioSelected == AudioArrow);
+		if (!arrow && (mPadLeftDown || Input.GetKeyDown(KeyCode.LeftArrow)))
 		{
 			SetAudioLevel(mAudioSelected, AudioLevel(mAudioSelected) - 0.05f);
 		}
-		else if (mPadRightDown || Input.GetKeyDown(KeyCode.RightArrow))
+		else if (!arrow && (mPadRightDown || Input.GetKeyDown(KeyCode.RightArrow)))
 		{
 			SetAudioLevel(mAudioSelected, AudioLevel(mAudioSelected) + 0.05f);
+		}
+		if (arrow && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0)))
+		{
+			// Same confirm rule as the other pages: the arrow is highlighted
+			// first, then A or Enter leaves the page.
+			ConfirmPageArrow();
+			return;
 		}
 		// The mouse works the bars directly: pressing anywhere on a row jumps
 		// the level to that spot and holding down drags it, so the sliders
@@ -2015,16 +2366,37 @@ public class SettingsViewController : Entity
 		}
 	}
 
+	private void SelectAudio(int step)
+	{
+		int selected = (mAudioSelected + step + AudioSlots) % AudioSlots;
+		if (selected != mAudioSelected)
+		{
+			mAudioSelected = selected;
+			HighlightAudio();
+		}
+	}
+
 	private void HighlightAudio()
 	{
 		if (mAudioName == null)
 		{
 			return;
 		}
+		bool arrow = (mAudioSelected == AudioArrow);
+		// Light the arrow itself when it is the selected slot, and drop that
+		// glow again as soon as a slider row is picked.
+		if (arrow)
+		{
+			FocusPageArrow(mAudioBackArrow);
+		}
+		else
+		{
+			ClearPageArrowFocus();
+		}
 		Color amber = new Color(1f, 0.72f, 0.15f, 1f);
 		for (int i = 0; i < mAudioName.Length; i++)
 		{
-			Color color = ((i == mAudioSelected) ? amber : Color.white);
+			Color color = (!arrow && i == mAudioSelected) ? amber : Color.white;
 			if (mAudioName[i] != null)
 			{
 				mAudioName[i].color = color;
@@ -2033,6 +2405,10 @@ public class SettingsViewController : Entity
 			{
 				mAudioValue[i].color = color;
 			}
+		}
+		if (UICamera.padDiagnostics)
+		{
+			Debug.Log("AUDIO SELECT " + mAudioSelected);
 		}
 	}
 
@@ -2087,6 +2463,7 @@ public class SettingsViewController : Entity
 		root.transform.localRotation = Quaternion.identity;
 		root.transform.localScale = Vector3.one;
 		mDesktopScreen = root;
+		mPageOpenedFrame = Time.frameCount;
 		float z = -60f;
 		float textZ = z - 6f;
 		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
@@ -2127,7 +2504,7 @@ public class SettingsViewController : Entity
 		{
 			back.depth = 120;
 			back.pivot = UIWidget.Pivot.Center;
-			back.text = "LEFT OR ESC FOR CONTROLS - RIGHT FOR AUDIO";
+			back.text = "LEFT/RIGHT HIGHLIGHT AN ARROW - ENTER OR A TO GO - ESC BACK";
 			back.transform.localScale = new Vector3(10f, 10f, 1f);
 			back.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.16f).y, textZ);
 			back.color = new Color(0.62f, 0.65f, 0.7f, 1f);
@@ -2141,11 +2518,11 @@ public class SettingsViewController : Entity
 		{
 			mControlsArrow.SetActive(false);
 		}
-		CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
+		mDesktopBackArrow = CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
 		{
 			CloseDesktop(true);
 		});
-		CreatePageArrow(root.transform, panel, true, "Audio arrow", delegate(GameObject clicked)
+		mDesktopNextArrow = CreatePageArrow(root.transform, panel, true, "Audio arrow", delegate(GameObject clicked)
 		{
 			CloseDesktop(false);
 		});
@@ -2178,10 +2555,13 @@ public class SettingsViewController : Entity
 		}
 		RestoreBlockedInput();
 		RestoreSettingsArt();
+		ClearPageArrowFocus();
 		UnityEngine.Object.Destroy(mDesktopScreen);
 		mDesktopScreen = null;
 		mDesktopName = null;
 		mDesktopValue = null;
+		mDesktopBackArrow = null;
+		mDesktopNextArrow = null;
 		Debug.Log("[Desktop] screen hidden");
 	}
 
@@ -2216,12 +2596,18 @@ public class SettingsViewController : Entity
 		{
 			return;
 		}
+		if (Time.frameCount <= mPageOpenedFrame)
+		{
+			return;
+		}
 		if (mPadUpDown || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
 		{
+			ClearPageArrowFocus();
 			SelectDesktop(-1);
 		}
 		else if (mPadDownDown || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
 		{
+			ClearPageArrowFocus();
 			SelectDesktop(1);
 		}
 		bool change = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0);
@@ -2230,6 +2616,7 @@ public class SettingsViewController : Entity
 			int clicked = ClickedDesktopRow(Input.mousePosition);
 			if (clicked >= 0)
 			{
+				ClearPageArrowFocus();
 				mDesktopSelected = clicked;
 				HighlightDesktop();
 				change = true;
@@ -2237,15 +2624,25 @@ public class SettingsViewController : Entity
 		}
 		if (change)
 		{
+			if (ConfirmPageArrow())
+			{
+				return;
+			}
 			CycleDesktop(mDesktopSelected);
 			return;
 		}
-		if (ControlsRightPressed())
+		// The two arrows pick the pages either side of this one. Like the
+		// options screen's forward arrow, they are only selected by the
+		// direction keys; A or Enter then confirms the change.
+		if (mPadLeftDown || Input.GetKeyDown(KeyCode.LeftArrow))
 		{
-			CloseDesktop(false);
-			return;
+			FocusPageArrow(mDesktopBackArrow);
 		}
-		if (ControlsPageBackPressed())
+		else if (mPadRightDown || Input.GetKeyDown(KeyCode.RightArrow))
+		{
+			FocusPageArrow(mDesktopNextArrow);
+		}
+		if (PageCancelPressed())
 		{
 			CloseDesktop(true);
 		}

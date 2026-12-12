@@ -151,6 +151,10 @@ public class UICamera : MonoBehaviour
 
 	private static float mGamepadNextNav = 0f;
 
+	// Set when the arrow keys drove the menu this frame, so ProcessOthers does
+	// not also hand the same press to NGUI's UIButtonKeys links.
+	private static int mKeyboardNavFrame = -1;
+
 	private static Dictionary<int, MouseOrTouch> mTouches = new Dictionary<int, MouseOrTouch>();
 
 	private GameObject mTooltip;
@@ -441,6 +445,10 @@ public class UICamera : MonoBehaviour
 		{
 			return;
 		}
+		if (padDiagnostics)
+		{
+			Debug.Log("HL " + go.name + " " + highlighted + " layer=" + go.layer);
+		}
 		int num = mHighlighted.Count;
 		while (num > 0)
 		{
@@ -454,11 +462,23 @@ public class UICamera : MonoBehaviour
 				if (highlighted)
 				{
 					highlighted2.counter++;
+					if (padDiagnostics)
+					{
+						Debug.Log("HL counter " + go.name + "=" + highlighted2.counter);
+					}
 				}
 				else if (--highlighted2.counter < 1)
 				{
 					mHighlighted.Remove(highlighted2);
+					if (padDiagnostics)
+					{
+						Debug.Log("HL off " + go.name);
+					}
 					Notify(go, "OnHover", false);
+				}
+				else if (padDiagnostics)
+				{
+					Debug.Log("HL counter " + go.name + "=" + highlighted2.counter + " (no off)");
 				}
 				return;
 			}
@@ -672,6 +692,11 @@ public class UICamera : MonoBehaviour
 	private static List<Vector2> mPadPositions = new List<Vector2>();
 
 	private static float mPadBuiltAt = -100f;
+
+	// A menu transition keeps the old buttons alive for a moment while they fly
+	// away, so a target list built right after a screen change can describe the
+	// screen that is leaving. Re-scan once the animation has settled.
+	private static float mPadVerifyAt = -100f;
 
 	// While the warehouse store is scrolled by the pad the camera is moving, so
 	// the cached screen positions are stale. Rebuild after the scroll settles and
@@ -1004,11 +1029,15 @@ public class UICamera : MonoBehaviour
 		mPadTargets.Clear();
 		mPadPositions.Clear();
 		mPadBuiltAt = -100f;
+		// The screen usually changes after a click; wait for the menu
+		// animation to finish, then rebuild and put the highlight on the new
+		// screen's default button.
+		mPadVerifyAt = Time.realtimeSinceStartup + 1.4f;
 	}
 
 	private static void MoveSelection(int direction)
 	{
-		if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+		if (mSel == null || mPadTargets.IndexOf(mSel) < 0 || !mSel.activeInHierarchy)
 		{
 			RefreshPadTargets();
 			SelectDefaultButton();
@@ -1570,10 +1599,21 @@ public class UICamera : MonoBehaviour
 		{
 			axis2 = axis4;
 		}
-		if (padDiagnostics && Mathf.Abs(axis) < 0.5f && Mathf.Abs(axis2) < 0.5f)
+		// The arrow keys and WASD drive the same geometry navigation as the
+		// pad. Without this the keyboard only worked while a target was already
+		// selected, so after backing out of a menu (which clears the selection)
+		// up/down did nothing at all.
+		bool editingText = UIInput.current != null || (mSel != null && mSel.GetComponent<UIInput>() != null);
+		if (!editingText && Mathf.Abs(axis) < 0.5f && Mathf.Abs(axis2) < 0.5f)
 		{
-			axis = ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) ? 1f : 0f) - ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) ? 1f : 0f);
-			axis2 = ((Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) ? 1f : 0f) - ((Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) ? 1f : 0f);
+			float keyX = ((Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) ? 1f : 0f) - ((Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) ? 1f : 0f);
+			float keyY = ((Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W)) ? 1f : 0f) - ((Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S)) ? 1f : 0f);
+			if (keyX != 0f || keyY != 0f)
+			{
+				axis = keyX;
+				axis2 = keyY;
+				mKeyboardNavFrame = Time.frameCount;
+			}
 		}
 		bool flag = Mathf.Abs(axis) > 0.5f || Mathf.Abs(axis2) > 0.5f;
 		if (mStoreScrollPending && Time.realtimeSinceStartup >= mStoreScrollAt)
@@ -1587,7 +1627,7 @@ public class UICamera : MonoBehaviour
 			{
 				SetPadSelection(storeTarget);
 			}
-			else if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+			else if (mSel == null || mPadTargets.IndexOf(mSel) < 0 || !mSel.activeInHierarchy)
 			{
 				int nearest = NearestPadTarget(mStoreScrollAnchor);
 				if (nearest >= 0)
@@ -1625,16 +1665,59 @@ public class UICamera : MonoBehaviour
 				return;
 			}
 		}
-		if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+		if (mPadVerifyAt >= 0f && Time.realtimeSinceStartup >= mPadVerifyAt)
 		{
+			// The screen has settled; make sure the selection still matches the
+			// buttons that are really on it (the first scan may have caught the
+			// fly-away animation of the menu we just left).
+			mPadVerifyAt = -100f;
+			BuildPadTargets();
+			if (mSel == null || mPadTargets.IndexOf(mSel) < 0 || !mSel.activeInHierarchy)
+			{
+				SelectDefaultButton();
+				mGamepadNextNav = Time.realtimeSinceStartup + 0.25f;
+				return;
+			}
+		}
+		if (mSel == null || mPadTargets.IndexOf(mSel) < 0 || !mSel.activeInHierarchy)
+		{
+			// A text field keeps the keyboard even though it is not a menu
+			// target; selecting a button here would steal the caret.
+			if (editingText)
+			{
+				return;
+			}
+			// While a menu transition is still playing, do not guess at the
+			// new screen: the buttons that are flying away are still the only
+			// ones the sweep can find. The verify pass above picks the real
+			// default once the animation is over.
+			if (mPadVerifyAt >= 0f)
+			{
+				return;
+			}
 			if (flag || flag2)
 			{
 				BuildPadTargets();
 				SelectDefaultButton();
+				// Let a single tap just put the highlight back on the menu;
+				// only a held direction walks to the next item.
+				mGamepadNextNav = Time.realtimeSinceStartup + 0.25f;
+				mPadVerifyAt = Time.realtimeSinceStartup + 1.4f;
 				if (mSel != null && !flag && flag3)
 				{
 					PadClick(mSel);
 				}
+			}
+			else if (Time.realtimeSinceStartup - mPadBuiltAt > 0.2f)
+			{
+				// Menus clear their selection when they are closed, so a menu
+				// that comes back (Back from a page, Back from a submenu) would
+				// otherwise have no highlight and no keyboard target at all.
+				// Put the cursor back on the menu's default item as soon as it
+				// is on screen again.
+				BuildPadTargets();
+				SelectDefaultButton();
+				mPadVerifyAt = Time.realtimeSinceStartup + 1.4f;
 			}
 			return;
 		}
@@ -1738,7 +1821,7 @@ public class UICamera : MonoBehaviour
 		}
 		if (command == "a" || command == "click")
 		{
-			if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+			if (mSel == null || mPadTargets.IndexOf(mSel) < 0 || !mSel.activeInHierarchy)
 			{
 				BuildPadTargets();
 				SelectDefaultButton();
@@ -1768,7 +1851,7 @@ public class UICamera : MonoBehaviour
 		}
 		if (num != 0)
 		{
-			if (mSel == null || mPadTargets.IndexOf(mSel) < 0)
+			if (mSel == null || mPadTargets.IndexOf(mSel) < 0 || !mSel.activeInHierarchy)
 			{
 				BuildPadTargets();
 				SelectDefaultButton();
@@ -1938,7 +2021,7 @@ public class UICamera : MonoBehaviour
 		}
 		int num = 0;
 		int num2 = 0;
-		if (useKeyboard)
+		if (useKeyboard && mKeyboardNavFrame != Time.frameCount)
 		{
 			if (inputHasFocus)
 			{
@@ -2088,6 +2171,9 @@ public class UICamera : MonoBehaviour
 						Notify(currentTouch.pressed, "OnDoubleClick", null);
 					}
 					currentTouch.clickTime = realtimeSinceStartup;
+					// A click usually swaps or animates the menu; re-check the
+					// pad targets once the transition has finished.
+					mPadVerifyAt = realtimeSinceStartup + 1.4f;
 				}
 			}
 			else
@@ -2109,3 +2195,4 @@ public class UICamera : MonoBehaviour
 		}
 	}
 }
+
