@@ -1155,9 +1155,9 @@ public class SettingsViewController : Entity
 		{
 			CloseControls();
 		});
-		CreatePageArrow(root.transform, panel, true, "Audio arrow", delegate(GameObject clicked)
+		CreatePageArrow(root.transform, panel, true, "Desktop arrow", delegate(GameObject clicked)
 		{
-			OpenAudio();
+			OpenDesktop();
 		});
 		HideSettingsArt(screenRoot, root);
 		BlockOptionsInput(root);
