@@ -65,7 +65,7 @@ public class AtlasSwitch : MonoBehaviour
 
 	private void Awake()
 	{
-		Application.targetFrameRate = 60;
+		DesktopVideo.ApplyFrameRate();
 		CurrentResolution = DetectResolution();
 		SwitchAtlases(CurrentResolution);
 		SwitchFonts(CurrentResolution);

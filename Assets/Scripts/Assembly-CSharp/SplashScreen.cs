@@ -28,7 +28,7 @@ public class SplashScreen : MonoBehaviour
 
 	private void Awake()
 	{
-		Application.targetFrameRate = 60;
+		DesktopVideo.ApplyFrameRate();
 		GetComponent<Camera>().backgroundColor = new Color(0f, 0f, 0f, 1f);
 	}
 

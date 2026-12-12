@@ -75,7 +75,7 @@ The build takes about 7 minutes on a modern machine (after the first import).
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.18-windows`). Download both zip files and extract them into the same
+(`v2.19-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -385,7 +385,7 @@ Two known, harmless export artifacts remain:
   rather than over them, in the same traced lettering as the menu. A
   right-pointing green arrow at the top right of options (or right arrow / **D** /
   D-pad right / stick right) opens it; the matching arrows on the page step back
-  to options and on to the levels page. Attack, jump and both weapon-change
+  to options and on to the desktop page. Attack, jump and both weapon-change
   actions can be rebound there: pick a row with up/down or by clicking it, press
   **Enter** (or **A**) to listen, then press the key or pad button you want.
   The new key replaces the old one on that side of the table (keyboard or pad),
@@ -400,14 +400,24 @@ Two known, harmless export artifacts remain:
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
   on its buttons whatever the keyboard is set to. The page fades every control
   from the options screen out of the way rather than drawing on top of them.
-* **Audio levels page.** One step in from CONTROLS, the AUDIO page has a music
-  bar and a sound-effects bar on the same wall. The bars are flat quads with a
-  knob: click or drag one, or pick a row with up/down and trim it with
-  left/right. Both levels are stored in player prefs and pushed at the engine
-  through `AudioLevels.Apply`, which now owns every category volume; the MUSIC
-  and SOUND checkboxes on options still act as mutes over them.
-* **Menu lettering.** CONTROLS and AUDIO are drawn in the newest hand-traced
-  face, the same lettering the options artwork uses. The source TTF lives in
+* **Desktop page.** One step in from CONTROLS, the DESKTOP page has four rows
+  on the same wall: FULLSCREEN, RESOLUTION, VSYNC and FRAME CAP. Up/down picks a
+  row and **Enter**, the pad's **A** or a click changes it; right opens the
+  levels page and left or **Esc** goes back to the bindings. RESOLUTION walks
+  the modes the monitor reports, smallest first, and the page rebuilds itself
+  once the new size is in place so the wall and lettering stay on their marks.
+  The frame cap starts at 60 and also offers 30, 120 and UNLIMITED; the old
+  hard-coded 60 is now the default of this row. Every choice is stored in
+  player prefs and pushed at the engine on the next launch, so a windowed size,
+  a vsync choice or a cap survives a restart.
+* **Audio levels page.** One step in from DESKTOP (**Esc** returns there), the
+  AUDIO page has a music bar and a sound-effects bar on the same wall. The bars
+  are flat quads with a knob: click or drag one, or pick a row with up/down and
+  trim it with left/right. Both levels are stored in player prefs and pushed at
+  the engine through `AudioLevels.Apply`, which now owns every category volume;
+  the MUSIC and SOUND checkboxes on options still act as mutes over them.
+* **Menu lettering.** CONTROLS, DESKTOP and AUDIO are drawn in the newest
+  hand-traced face, the same lettering the options artwork uses. The source TTF lives in
   `Tools/Fonts/FangzHD Screenshot`; the NGUI atlas under
   `Assets/Resources/materials/ngui fonts/hd/fangz screenshot` was baked from it.
   The face covers printable ASCII, including its own drawn digits and the

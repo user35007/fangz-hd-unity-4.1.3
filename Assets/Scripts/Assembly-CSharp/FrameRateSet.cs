@@ -6,7 +6,7 @@ public class FrameRateSet : MonoBehaviour
 
 	private void Awake()
 	{
-		Application.targetFrameRate = 60;
+		DesktopVideo.ApplyFrameRate();
 	}
 
 	private void Start()

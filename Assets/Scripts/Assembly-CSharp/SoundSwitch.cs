@@ -63,6 +63,9 @@ public class SoundSwitch : MonoBehaviour
 
 	private void Awake()
 	{
+		// The engine applies the command line before any managed code, so the
+		// saved window mode and frame cap are pushed again here.
+		DesktopVideo.ApplyIfNeeded();
 		SwitchSounds();
 	}
 

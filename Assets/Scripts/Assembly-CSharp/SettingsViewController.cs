@@ -132,7 +132,7 @@ public class SettingsViewController : Entity
 		// of them is up, the pad's A/B must not also be forwarded to NGUI: the
 		// submit would activate the page arrow NGUI has selected and close the
 		// page the moment A started a rebind.
-		UICamera.padMenuSuppressed = (mControlsScreen != null || mAudioScreen != null);
+		UICamera.padMenuSuppressed = (mControlsScreen != null || mAudioScreen != null || mDesktopScreen != null);
 		if (mResetDialog != null)
 		{
 			// The box is cloned from menu widgets; keep the pieces at the
@@ -149,6 +149,11 @@ public class SettingsViewController : Entity
 		UpdatePadLatch();
 		if (mResetDialog != null)
 		{
+			return;
+		}
+		if (mDesktopScreen != null)
+		{
+			UpdateDesktopPage();
 			return;
 		}
 		if (mAudioScreen != null)
@@ -174,7 +179,7 @@ public class SettingsViewController : Entity
 		}
 		else if (Input.GetKeyDown(KeyCode.RightArrow) || mPadRightDown)
 		{
-			OpenAudio();
+			OpenDesktop();
 		}
 		else if (ControlsPageBackPressed())
 		{
@@ -1131,7 +1136,7 @@ public class SettingsViewController : Entity
 		{
 			hint.depth = 120;
 			hint.pivot = UIWidget.Pivot.Center;
-			hint.text = "LEFT OR ESC TO GO BACK - RIGHT FOR AUDIO";
+			hint.text = "LEFT OR ESC TO GO BACK - RIGHT FOR DESKTOP";
 			hint.transform.localScale = new Vector3(10f, 10f, 1f);
 			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.1f).y, textZ);
 			hint.color = new Color(0.72f, 0.75f, 0.8f, 1f);
@@ -1856,7 +1861,7 @@ public class SettingsViewController : Entity
 		{
 			back.depth = 120;
 			back.pivot = UIWidget.Pivot.Center;
-			back.text = "LEFT OR ESC TO GO BACK";
+			back.text = "ESC OR PAD BACK FOR DESKTOP";
 			back.transform.localScale = new Vector3(10f, 10f, 1f);
 			back.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.16f).y, textZ);
 			back.color = new Color(0.62f, 0.65f, 0.7f, 1f);
@@ -1896,6 +1901,18 @@ public class SettingsViewController : Entity
 		{
 			return;
 		}
+		TearDownAudio();
+		// Back from the levels returns to the desktop page, the one that was
+		// stepped through to get here, rather than skipping a page.
+		OpenDesktop();
+	}
+
+	private void TearDownAudio()
+	{
+		if (mAudioScreen == null)
+		{
+			return;
+		}
 		RestoreBlockedInput();
 		RestoreSettingsArt();
 		UnityEngine.Object.Destroy(mAudioScreen);
@@ -1905,9 +1922,6 @@ public class SettingsViewController : Entity
 		mAudioFill = null;
 		mAudioKnob = null;
 		Debug.Log("[Audio] screen hidden");
-		// Back from the levels returns to the bindings, the page this one was
-		// reached from, rather than dropping the player out to the options.
-		OpenControls();
 	}
 
 	private void UpdateAudioPage()
@@ -2019,6 +2033,368 @@ public class SettingsViewController : Entity
 			{
 				mAudioValue[i].color = color;
 			}
+		}
+	}
+
+
+	// The desktop page sits between the bindings and the levels: the same wall,
+	// the same title treatment, one row per display setting. Up/down picks a
+	// row; Enter, the pad's A or a click on the row changes it, which leaves the
+	// arrows free to step between pages just like on the bindings page.
+	private GameObject mDesktopScreen;
+
+	private UILabel[] mDesktopName;
+
+	private UILabel[] mDesktopValue;
+
+	private int mDesktopSelected;
+
+	private static readonly string[] DesktopRows =
+	{
+		"FULLSCREEN", "RESOLUTION", "VSYNC", "FRAME CAP"
+	};
+
+	private static readonly int[] DesktopCaps = { 30, 60, 120, 0 };
+
+	// Where each row sits, as a fraction of the page's height. The same table
+	// draws the rows and decides which row a click landed on.
+	private static readonly float[] DesktopRowY = { 0.72f, 0.615f, 0.51f, 0.405f };
+
+	private void OpenDesktop()
+	{
+		if (mDesktopScreen != null || mResetCheckbox == null)
+		{
+			return;
+		}
+		// Only one page lives at a time; the previous one is torn down first so
+		// its fade and its collider block are undone cleanly.
+		if (mControlsScreen != null)
+		{
+			CloseControls();
+		}
+		if (mAudioScreen != null)
+		{
+			TearDownAudio();
+		}
+		DesktopVideo.EnsureLoaded();
+		Transform panel = mResetCheckbox.transform.parent;
+		Transform screenRoot = FindSettingsRoot(mResetCheckbox.transform);
+		int layer = mResetCheckbox.layer;
+		GameObject root = new GameObject("Desktop screen");
+		root.layer = layer;
+		root.transform.parent = panel;
+		root.transform.localPosition = Vector3.zero;
+		root.transform.localRotation = Quaternion.identity;
+		root.transform.localScale = Vector3.one;
+		mDesktopScreen = root;
+		float z = -60f;
+		float textZ = z - 6f;
+		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
+		UILabel title = CreateMenuLabel(root.transform, FindScreenshotFont());
+		if (title != null)
+		{
+			title.depth = 120;
+			title.pivot = UIWidget.Pivot.Center;
+			title.text = "DESKTOP";
+			title.transform.localScale = new Vector3(20.5f, 20.5f, 1f);
+			title.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.9315f).y, textZ);
+			title.color = Color.white;
+			ApplyDialogMaterial(title);
+		}
+		float nameX = PanelPoint(panel, 0.1f, 0.5f).x;
+		float valueX = PanelPoint(panel, 0.46f, 0.5f).x;
+		mDesktopName = new UILabel[DesktopRows.Length];
+		mDesktopValue = new UILabel[DesktopRows.Length];
+		for (int i = 0; i < DesktopRows.Length; i++)
+		{
+			float y = PanelPoint(panel, 0.5f, DesktopRowY[i]).y;
+			mDesktopName[i] = CreateControlsLabel(root.transform, DesktopRows[i], nameX, y, textZ, 14f, Color.white);
+			mDesktopValue[i] = CreateControlsLabel(root.transform, "ON", valueX, y, textZ, 14f, Color.white);
+		}
+		UILabel hint = CreateMenuLabel(root.transform, FindScreenshotFont());
+		if (hint != null)
+		{
+			hint.depth = 120;
+			hint.pivot = UIWidget.Pivot.Center;
+			hint.text = "UP/DOWN PICK A ROW - ENTER OR PAD A TO CHANGE";
+			hint.transform.localScale = new Vector3(10f, 10f, 1f);
+			hint.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.225f).y, textZ);
+			hint.color = new Color(0.8f, 0.82f, 0.86f, 1f);
+			ApplyDialogMaterial(hint);
+		}
+		UILabel back = CreateMenuLabel(root.transform, FindScreenshotFont());
+		if (back != null)
+		{
+			back.depth = 120;
+			back.pivot = UIWidget.Pivot.Center;
+			back.text = "LEFT OR ESC FOR CONTROLS - RIGHT FOR AUDIO";
+			back.transform.localScale = new Vector3(10f, 10f, 1f);
+			back.transform.localPosition = new Vector3(centre.x, PanelPoint(panel, 0.5f, 0.16f).y, textZ);
+			back.color = new Color(0.62f, 0.65f, 0.7f, 1f);
+			ApplyDialogMaterial(back);
+		}
+		if (BackButton != null)
+		{
+			BackButton.SetActive(false);
+		}
+		if (mControlsArrow != null)
+		{
+			mControlsArrow.SetActive(false);
+		}
+		CreatePageArrow(root.transform, panel, false, "Back arrow", delegate(GameObject clicked)
+		{
+			CloseDesktop(true);
+		});
+		CreatePageArrow(root.transform, panel, true, "Audio arrow", delegate(GameObject clicked)
+		{
+			CloseDesktop(false);
+		});
+		HideSettingsArt(screenRoot, root);
+		BlockOptionsInput(root);
+		if (mDesktopSelected < 0 || mDesktopSelected >= DesktopRows.Length)
+		{
+			mDesktopSelected = 0;
+		}
+		HighlightDesktop();
+		RefreshDesktopRows();
+		Debug.Log("[Desktop] screen shown");
+		if (Array.IndexOf(Environment.GetCommandLineArgs(), "-uishot") >= 0)
+		{
+			StartJob(CaptureDesktopShot());
+		}
+	}
+
+	private IEnumerator CaptureDesktopShot()
+	{
+		yield return new WaitForSeconds(1f);
+		TakeShot("uishot_desktop.png");
+	}
+
+	private void TearDownDesktop()
+	{
+		if (mDesktopScreen == null)
+		{
+			return;
+		}
+		RestoreBlockedInput();
+		RestoreSettingsArt();
+		UnityEngine.Object.Destroy(mDesktopScreen);
+		mDesktopScreen = null;
+		mDesktopName = null;
+		mDesktopValue = null;
+		Debug.Log("[Desktop] screen hidden");
+	}
+
+	private void CloseDesktop(bool toControls)
+	{
+		if (mDesktopScreen == null)
+		{
+			return;
+		}
+		TearDownDesktop();
+		if (mControlsArrow != null)
+		{
+			mControlsArrow.SetActive(true);
+		}
+		if (BackButton != null)
+		{
+			BackButton.SetActive(true);
+		}
+		if (toControls)
+		{
+			OpenControls();
+		}
+		else
+		{
+			OpenAudio();
+		}
+	}
+
+	private void UpdateDesktopPage()
+	{
+		if (mDesktopScreen == null || mDesktopName == null)
+		{
+			return;
+		}
+		if (mPadUpDown || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+		{
+			SelectDesktop(-1);
+		}
+		else if (mPadDownDown || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+		{
+			SelectDesktop(1);
+		}
+		bool change = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0);
+		if (Input.GetMouseButtonDown(0))
+		{
+			int clicked = ClickedDesktopRow(Input.mousePosition);
+			if (clicked >= 0)
+			{
+				mDesktopSelected = clicked;
+				HighlightDesktop();
+				change = true;
+			}
+		}
+		if (change)
+		{
+			CycleDesktop(mDesktopSelected);
+			return;
+		}
+		if (ControlsRightPressed())
+		{
+			CloseDesktop(false);
+			return;
+		}
+		if (ControlsPageBackPressed())
+		{
+			CloseDesktop(true);
+		}
+	}
+
+	private void SelectDesktop(int step)
+	{
+		int row = (mDesktopSelected + step + DesktopRows.Length) % DesktopRows.Length;
+		if (row != mDesktopSelected)
+		{
+			mDesktopSelected = row;
+			HighlightDesktop();
+		}
+	}
+
+	private void HighlightDesktop()
+	{
+		if (mDesktopName == null)
+		{
+			return;
+		}
+		Color amber = new Color(1f, 0.72f, 0.15f, 1f);
+		for (int i = 0; i < mDesktopName.Length; i++)
+		{
+			Color color = (i == mDesktopSelected) ? amber : Color.white;
+			if (mDesktopName[i] != null)
+			{
+				mDesktopName[i].color = color;
+			}
+			if (mDesktopValue[i] != null)
+			{
+				mDesktopValue[i].color = color;
+			}
+		}
+	}
+
+	private int ClickedDesktopRow(Vector3 mouse)
+	{
+		if (mDesktopName == null)
+		{
+			return -1;
+		}
+		// The page's labels live in a panel whose world coordinates sit far from
+		// the camera's, so their world positions do not turn into pixels here.
+		// The rows are drawn at known fractions of the page height, so the
+		// pointer is compared against those fractions instead.
+		float vy = mouse.y / (float)Screen.height;
+		for (int i = 0; i < DesktopRowY.Length; i++)
+		{
+			if (Mathf.Abs(vy - DesktopRowY[i]) < 0.045f)
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	private void CycleDesktop(int row)
+	{
+		switch (row)
+		{
+		case 0:
+			DesktopVideo.SetFullscreen(!DesktopVideo.Fullscreen);
+			DesktopVideo.ApplyIfNeeded();
+			StartJob(RebuildDesktopView());
+			break;
+		case 1:
+			Vector2 next = NextDesktopMode();
+			DesktopVideo.SetMode((int)next.x, (int)next.y);
+			DesktopVideo.ApplyIfNeeded();
+			StartJob(RebuildDesktopView());
+			break;
+		case 2:
+			DesktopVideo.SetVsync(!DesktopVideo.Vsync);
+			break;
+		default:
+			DesktopVideo.SetCap(NextDesktopCap());
+			break;
+		}
+		RefreshDesktopRows();
+	}
+
+	private Vector2 NextDesktopMode()
+	{
+		Vector2[] modes = DesktopVideo.Modes();
+		// If the saved size is not one the monitor offers (the window was moved
+		// to another display, say), the first entry is the next one.
+		int current = -1;
+		for (int i = 0; i < modes.Length; i++)
+		{
+			if ((int)modes[i].x == DesktopVideo.Width && (int)modes[i].y == DesktopVideo.Height)
+			{
+				current = i;
+				break;
+			}
+		}
+		return modes[(current + 1) % modes.Length];
+	}
+
+	private int NextDesktopCap()
+	{
+		int cap = DesktopVideo.Cap;
+		for (int i = 0; i < DesktopCaps.Length; i++)
+		{
+			if (DesktopCaps[i] == cap)
+			{
+				return DesktopCaps[(i + 1) % DesktopCaps.Length];
+			}
+		}
+		return DesktopCaps[0];
+	}
+
+	private void RefreshDesktopRows()
+	{
+		if (mDesktopValue == null)
+		{
+			return;
+		}
+		mDesktopValue[0].text = DesktopVideo.Fullscreen ? "ON" : "OFF";
+		mDesktopValue[1].text = DesktopVideo.Width + " X " + DesktopVideo.Height;
+		mDesktopValue[2].text = DesktopVideo.Vsync ? "ON" : "OFF";
+		mDesktopValue[3].text = (DesktopVideo.Cap > 0) ? (DesktopVideo.Cap + " FPS") : "UNLIMITED";
+	}
+
+	// Changing the mode or the fullscreen flag resizes the UI root the page was
+	// laid out against, so the page is rebuilt once the new size is in place.
+	private IEnumerator RebuildDesktopView()
+	{
+		yield return null;
+		int guard = 0;
+		while (guard < 120 && (Screen.width != DesktopVideo.Width || Screen.height != DesktopVideo.Height || Screen.fullScreen != DesktopVideo.Fullscreen))
+		{
+			guard++;
+			yield return null;
+		}
+		// One more frame so the UI root has picked up the new height.
+		yield return null;
+		if (mDesktopScreen == null)
+		{
+			yield break;
+		}
+		Debug.Log("[Desktop] view " + Screen.width + "x" + Screen.height + (Screen.fullScreen ? " fullscreen" : " windowed"));
+		int keep = mDesktopSelected;
+		TearDownDesktop();
+		OpenDesktop();
+		if (mDesktopScreen != null)
+		{
+			mDesktopSelected = keep;
+			HighlightDesktop();
 		}
 	}
 

@@ -13,9 +13,16 @@ on now; **wishlist** items are agreed but not started.
   and skip-on-input for the intro. The intro plays on a fresh save and the
   outro after the final boss. Both were verified visually in the built player:
   the intro on a fresh save, and the outro after beating Mortok in level 9.
-- [ ] **Desktop options screen (wishlist).**
-  Fullscreen/windowed toggle, resolution list and VSync/frame cap, all saved to
-  the profile file. The volume and remapping rows are separate items below.
+- [x] **Desktop options screen.**
+  A DESKTOP page one step in from CONTROLS, on the same wall and with the same
+  title treatment: FULLSCREEN, RESOLUTION, VSYNC and FRAME CAP. Up/down picks a
+  row; Enter, the pad's A or a click changes it; right opens AUDIO and left or
+  Esc goes back to the bindings. The choices live in player prefs (`fz.video.*`)
+  through `DesktopVideo`, which applies the saved mode, vsync and cap at launch
+  and owns the frame rate that used to be hard-coded to 60 in three scripts.
+  Verified in the built player: every row cycles from the keyboard and mouse,
+  the page redraws after a resize, and a windowed 1024x768 choice came back
+  windowed on the next launch.
 - [ ] **Controller glyphs (wishlist).**
   Show A/X/LB/RB prompts instead of the touch buttons while a pad is active;
   hide the mouse cursor during gameplay.
@@ -35,22 +42,16 @@ on now; **wishlist** items are agreed but not started.
   `HudControls.ShowOnScreenControls` plus `HudControls.Apply()` already hide and
   restore them and remember their original colours/colliders; the row only has
   to set the flag, save it to the profile and call `Apply()`.
-- [ ] **Volume sliders for music and sound effects (wishlist).**
-  Two sliders on the Options screen, replacing the existing on/off checkboxes
-  (`EncryptedPlayerPrefs` keys `MO` and `SO`). Each level's `AudioController`
-  carries the categories `Player`, `Level music`, `Weapons`, `GUI` and
-  `Enemies`, all serialized at volume 1, so the music slider drives
-  `SetCategoryVolume("Level music", value)` and the effects slider drives the
-  other four together. Save both values in the profile and push them into every
-  level as it loads, so the mix survives a restart.
-- [ ] **Remappable controls (wishlist).**
-  One settings row per action - walk, attack, jump, weapon shift, pause - that
-  waits for the next key or pad button and shows what was pressed. The
-  bindings are saved to the profile and read by the `Player.Update` bridges and
-  `PadMenuButton`, which currently hardcode `KeyCode.Comma` / `Period` /
-  `Slash`, the `Pad*` axes and the joystick buttons. Needs conflict detection,
-  a cancel, and a restore-defaults option; Escape must still back out of the
-  capture row.
+- [x] **Volume sliders for music and sound effects.**
+  Shipped in v2.17 as the AUDIO page: two bars on the options wall, driven by
+  `AudioLevels` (`fz.music`, `fz.sfx` in player prefs). Click or drag a bar, or
+  pick a row with up/down and trim it with left/right; the MUSIC and SOUND
+  checkboxes on the options screen stay as mutes over them.
+- [x] **Remappable controls.**
+  Shipped in v2.18 as the CONTROLS page: attack, jump and both weapon-change
+  actions are rebound from the keyboard or the pad, the new binding replaces the
+  old one on that side (and is stripped from any other action), and the result
+  is saved in player prefs. Walk, pause and the menus stay fixed.
 - [x] **The reset row on the Options screen did not match the supplied art.**
   It is now a single `UITexture` built from the keyed-out copy of the supplied
   art (`Assets\Resources\materials\ui\reset save row.png`), drawn at one art
