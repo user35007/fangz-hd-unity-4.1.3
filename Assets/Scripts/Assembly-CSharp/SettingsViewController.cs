@@ -626,10 +626,24 @@ public class SettingsViewController : Entity
 			warning.transform.localScale = new Vector3(22f, 22f, 1f);
 			warning.transform.localPosition = new Vector3(x, y - 2f, textZ);
 			ApplyDialogMaterial(warning);
+			LogDialogFont(title, "title");
+			LogDialogFont(warning, "warning");
 		}
 		// No sits on the left so the pad's default pick is the safe answer.
 		mResetNo = CreateDialogButton(root.transform, "Reset no", "NO", new Vector3(x - 130f, y - 142f, z), layer, ResetNoClick);
 		mResetYes = CreateDialogButton(root.transform, "Reset yes", "YES", new Vector3(x + 130f, y - 142f, z), layer, ResetYesClick);
+		if (UICamera.padDiagnostics)
+		{
+			UILabel[] all = root.GetComponentsInChildren<UILabel>(true);
+			for (int i = 0; i < all.Length; i++)
+			{
+				UILabel l = all[i];
+				if (l != null)
+				{
+					Debug.Log("FONT under " + l.transform.parent.name + "/" + l.name + " active=" + l.gameObject.activeSelf + " depth=" + l.depth + " text='" + l.text + "' font=" + ((l.font == null) ? "null" : l.font.name));
+				}
+			}
+		}
 		mResetNoPill = FindSprite(mResetNo, "Button");
 		mResetYesPill = FindSprite(mResetYes, "Button");
 		BlockOptionsInput(root);
@@ -879,15 +893,19 @@ public class SettingsViewController : Entity
 		BoxCollider box = go.AddComponent<BoxCollider>();
 		box.size = new Vector3(240f, 62f, 1f);
 		UISprite pill = CreateDialogSprite(go.transform, "Button", 0f, 0f, 0f, 240f, 55f, 110);
-		UILabel label = CreateMenuLabel(go.transform);
+		UILabel label = CreateMenuLabel(go.transform, FindDamagedGoodsFont());
 		if (label != null)
 		{
 			label.pivot = UIWidget.Pivot.Center;
 			label.depth = 120;
 			label.text = caption;
 			label.transform.localScale = new Vector3(26f, 26f, 1f);
-			label.transform.localPosition = new Vector3(0f, 25f, -12f);
+			// Centre on the pill. The old face left capital letters sitting
+			// high inside the line box; Damaged Goods needs a smaller lift, so
+			// the wording stays optically centred on the green artwork.
+			label.transform.localPosition = new Vector3(0f, 13.5f, -12f);
 			ApplyDialogMaterial(label);
+			LogDialogFont(label, name);
 		}
 		if (pill != null)
 		{
@@ -1103,6 +1121,34 @@ public class SettingsViewController : Entity
 		return null;
 	}
 
+	// The confirmation box's buttons wear the game's own menu face. The TTF
+	// bake under "damaged goods" is that face; it is distinct from the cleaner
+	// hand drawn labels and from the traced page captions.
+	private static UIFont FindDamagedGoodsFont()
+	{
+		UIFont font = FindMenuFont();
+		if (font == null)
+		{
+			font = FindDisgustingFont();
+		}
+		if (font == null)
+		{
+			font = FindScreenshotFont();
+		}
+		return font;
+	}
+
+	private static void LogDialogFont(UILabel label, string what)
+	{
+		if (!UICamera.padDiagnostics || label == null)
+		{
+			return;
+		}
+		string fontName = (label.font == null) ? "null" : label.font.name;
+		string matName = (label.material == null) ? "null" : label.material.name;
+		Debug.Log("FONT " + what + " text=" + label.text + " font=" + fontName + " mat=" + matName + " size=" + label.transform.localScale.x);
+	}
+
 	// The port adds keyboard, mouse and Xbox 360 pad bindings that the touch
 	// build never had, and until now nothing in the game said what they were.
 	// Options has a second page behind it: pressing right on the arrow keys,
@@ -1211,6 +1257,7 @@ public class SettingsViewController : Entity
 		// frame this page appears. Swallow that frame so it cannot start a
 		// rebind before the visitor has even seen the list.
 		mPageOpenedFrame = Time.frameCount;
+		UICamera.ClearMenuSelection();
 		// The options' own wall art stays put: the page only fades the
 		// lettering and the controls out, so the list sits on the same
 		// background as the screen it came from.
@@ -2070,6 +2117,7 @@ public class SettingsViewController : Entity
 		mControlsScreen = null;
 		mControlsBackArrow = null;
 		mControlsNextArrow = null;
+		UICamera.ClearMenuSelection();
 		Debug.Log("[Controls] screen hidden");
 	}
 
@@ -2138,6 +2186,7 @@ public class SettingsViewController : Entity
 		root.transform.localScale = Vector3.one;
 		mAudioScreen = root;
 		mPageOpenedFrame = Time.frameCount;
+		UICamera.ClearMenuSelection();
 		float z = -60f;
 		float textZ = z - 6f;
 		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
@@ -2262,6 +2311,7 @@ public class SettingsViewController : Entity
 		mAudioFill = null;
 		mAudioKnob = null;
 		mAudioBackArrow = null;
+		UICamera.ClearMenuSelection();
 		Debug.Log("[Audio] screen hidden");
 	}
 
@@ -2464,6 +2514,7 @@ public class SettingsViewController : Entity
 		root.transform.localScale = Vector3.one;
 		mDesktopScreen = root;
 		mPageOpenedFrame = Time.frameCount;
+		UICamera.ClearMenuSelection();
 		float z = -60f;
 		float textZ = z - 6f;
 		Vector3 centre = PanelPoint(panel, 0.5f, 0.5f);
@@ -2562,6 +2613,7 @@ public class SettingsViewController : Entity
 		mDesktopValue = null;
 		mDesktopBackArrow = null;
 		mDesktopNextArrow = null;
+		UICamera.ClearMenuSelection();
 		Debug.Log("[Desktop] screen hidden");
 	}
 

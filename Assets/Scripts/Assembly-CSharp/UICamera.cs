@@ -134,6 +134,21 @@ public class UICamera : MonoBehaviour
 
 	private static MouseOrTouch mController = new MouseOrTouch();
 
+	// A page opened from this screen has its own input. Forget the button that
+	// launched it so the Enter that comes back up cannot press it again and
+	// bounce the page open, and so the key-up of the confirm cannot click a
+	// button behind the page.
+	public static void ClearMenuSelection()
+	{
+		selectedObject = null;
+		if (mController != null)
+		{
+			mController.pressed = null;
+			mController.pressStarted = false;
+			mController.clickNotification = ClickNotification.None;
+		}
+	}
+
 	private static float mNextEvent = 0f;
 
 	// Desktop gamepad menu navigation. Player sets this to false while normal
@@ -1699,8 +1714,18 @@ public class UICamera : MonoBehaviour
 			{
 				BuildPadTargets();
 				SelectDefaultButton();
-				// Let a single tap just put the highlight back on the menu;
-				// only a held direction walks to the next item.
+				// The press that puts the highlight back on the menu also
+				// moves one step. Pausing and immediately pressing Down used
+				// to be eaten here, so the pills looked unreachable until the
+				// key was released and pressed a second time.
+				if (flag && mSel != null && mPadTargets.IndexOf(mSel) >= 0)
+				{
+					int firstDir = ((axis2 > 0.6f) ? 1 : ((axis2 < -0.6f) ? (-1) : ((axis > 0.6f) ? 2 : ((axis < -0.6f) ? (-2) : 0))));
+					if (firstDir != 0)
+					{
+						MoveSelection(firstDir);
+					}
+				}
 				mGamepadNextNav = Time.realtimeSinceStartup + 0.25f;
 				mPadVerifyAt = Time.realtimeSinceStartup + 1.4f;
 				if (mSel != null && !flag && flag3)
@@ -1722,7 +1747,35 @@ public class UICamera : MonoBehaviour
 			return;
 		}
 		float realtimeSinceStartup = Time.realtimeSinceStartup;
-		if (realtimeSinceStartup >= mGamepadNextNav)
+		// A discrete key press always counts. The repeat cooldown is only there
+		// for a held stick or held key; otherwise two quick taps of Down land
+		// within 0.25 s of each other and the second one disappears.
+		int keyDir = 0;
+		if (!editingText)
+		{
+			if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+			{
+				keyDir = 1;
+			}
+			else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+			{
+				keyDir = -1;
+			}
+			else if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+			{
+				keyDir = 2;
+			}
+			else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+			{
+				keyDir = -2;
+			}
+		}
+		if (keyDir != 0)
+		{
+			MoveSelection(keyDir);
+			mGamepadNextNav = realtimeSinceStartup + 0.25f;
+		}
+		else if (realtimeSinceStartup >= mGamepadNextNav)
 		{
 			int num = 0;
 			if (axis2 > 0.6f)
@@ -2008,6 +2061,14 @@ public class UICamera : MonoBehaviour
 
 	public void ProcessOthers()
 	{
+		if (padMenuSuppressed)
+		{
+			// A settings page owns Enter/A and the arrow keys while it is up.
+			// NGUI must not also submit to the button that opened the page:
+			// its key-up click would land after the page closed and reopen it.
+			currentTouch = null;
+			return;
+		}
 		currentTouchID = -100;
 		currentTouch = mController;
 		inputHasFocus = mSel != null && mSel.GetComponent<UIInput>() != null;
