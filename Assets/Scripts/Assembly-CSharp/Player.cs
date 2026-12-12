@@ -959,44 +959,15 @@ public class Player : Actor
 		}
 	}
 
-	private void EnqueueDesktopClick()
+	// A desktop click is one press and one release, like a finger tapping the
+	// touch attack button, and it is delivered immediately. If Frank is already
+	// swinging, jumping, shooting or reeling from a hit, the click is simply
+	// gone. Holding clicks back (the old queue of two) made a click made while
+	// airborne or reeling swing later, which read as an attack nobody asked for.
+	private void DesktopClick()
 	{
-		if (mDesktopAttackClicks.Count >= 2)
-		{
-			mDesktopAttackClicks.Dequeue();
-		}
-		mDesktopAttackClicks.Enqueue(Time.time);
-	}
-
-	private bool DesktopAttackBusy()
-	{
-		return mIsAttacking || mIsFiring || mIsAirAttacking || mIsJumping || mIsJumpingHigher || mIsHit || mIsKO || mIsDead || mIsProcessingWeaponChangeRequest || WeaponChanged || DontAnswerToInput;
-	}
-
-	private bool DesktopAttackPress()
-	{
-		WeaponType weaponType = AllWeapons[mWeaponNameToIndex[mWeaponBeingUsed]].WType;
-		if (weaponType == WeaponType.FirearmSingleShot && mDataManager.GetWeapon(mWeaponBeingUsed).CurrentAmmo <= 0)
-		{
-			// Empty magazine: the tap only plays the dry sound and may auto-switch,
-			// so let it through once instead of retrying every frame.
-			AttackButtonPressed(base.gameObject, true);
-			return true;
-		}
-		bool wasBusy = DesktopAttackBusy();
-		bool wasAttacking = mIsAttacking;
-		bool wasAirAttacking = mIsAirAttacking;
-		float previousHitTime = mLastTimeHitButtonPressed;
 		AttackButtonPressed(base.gameObject, true);
-		switch (weaponType)
-		{
-		case WeaponType.FirearmSingleShot:
-			return mLastTimeHitButtonPressed != previousHitTime;
-		case WeaponType.FirearmContinuousShot:
-			return mIsFiring;
-		default:
-			return (!wasAttacking && mIsAttacking) || (!wasAirAttacking && mIsAirAttacking) || !wasBusy;
-		}
+		AttackButtonPressed(base.gameObject, false);
 	}
 
 	private void AttackButtonPressed(GameObject go, bool pressed)
@@ -3632,7 +3603,7 @@ public class Player : Actor
 
 	private bool mDesktopPadAttack;
 
-	private readonly Queue<float> mDesktopAttackClicks = new Queue<float>();
+	private bool mDesktopMenuWasOpen;
 
 	private bool mDesktopWheelStopping;
 
@@ -3657,6 +3628,15 @@ public class Player : Actor
 		bool dialogOpen = UICamera.ActiveDialog() != null;
 		bool menuOpen = pauseOpen || deathOpen || dialogOpen;
 		UICamera.gamepadMenuMode = menuOpen;
+		// Clicks that land on a menu, a dialog or the death screen belong to the
+		// UI. Drop them, including one that closed the menu on this very frame,
+		// so resuming never also swings or jumps.
+		if (menuOpen || mDesktopMenuWasOpen)
+		{
+			DesktopMouse.TakeLeftClicks();
+			DesktopMouse.TakeRightClicks();
+		}
+		mDesktopMenuWasOpen = menuOpen;
 		if (!menuOpen)
 		{
 			CheatCodes.ReadInput();
@@ -3694,7 +3674,6 @@ public class Player : Actor
 		bool canMove = !DontAnswerToInput && !(Energy <= 0f) && !(VariableEnergy <= 0f);
 		if (menuOpen)
 		{
-			mDesktopAttackClicks.Clear();
 			if (mDesktopWheelPressed)
 			{
 				mDesktopWheelPressed = false;
@@ -3841,14 +3820,7 @@ public class Player : Actor
 					Debug.Log("PAD ATTACK " + attackPressed);
 				}
 				mDesktopPadAttack = attackPressed;
-				if (attackPressed)
-				{
-					EnqueueDesktopClick();
-				}
-				else
-				{
-					AttackButtonPressed(base.gameObject, false);
-				}
+				AttackButtonPressed(base.gameObject, attackPressed);
 			}
 			for (int i = 0; i < leftClicks; i++)
 			{
@@ -3856,30 +3828,8 @@ public class Player : Actor
 				{
 					Debug.Log("PAD CLICK left");
 				}
-				EnqueueDesktopClick();
+				DesktopClick();
 			}
-		}
-		// Replay queued clicks as soon as the weapon can act again: one attack per
-		// frame, dropped when it is older than a full shotgun-style reload cycle.
-		while (mDesktopAttackClicks.Count > 0)
-		{
-			float clickTime = mDesktopAttackClicks.Peek();
-			if (Time.time - clickTime > 3f)
-			{
-				mDesktopAttackClicks.Dequeue();
-				continue;
-			}
-			if (DesktopAttackBusy() || !DesktopAttackPress())
-			{
-				break;
-			}
-			if (UICamera.padDiagnostics)
-			{
-				Debug.Log("PAD ATTACK queued x" + mDesktopAttackClicks.Count + " after " + (Time.time - clickTime).ToString("F2") + "s");
-			}
-			mDesktopAttackClicks.Dequeue();
-			AttackButtonPressed(base.gameObject, false);
-			break;
 		}
 		if (mWeaponShift != null && mWeaponShift.gameObject.activeInHierarchy && !DontAnswerToInput)
 		{
