@@ -44,6 +44,16 @@ on now; **wishlist** items are agreed but not started.
   calls `Apply()` at once and reloads it at every level start, so the setting
   survives a restart. The original colours and colliders are still remembered
   per level, so the controls can be toggled freely without losing them.
+- [x] **Hidden touch controls came back and stayed clickable after a dialog.**
+  The game re-enables every collider under the in-game GUI when a dialog or
+  cinematic ends and when the pause menu resumes, which undid the hidden state;
+  a click on the invisible wheel could then make its glow draw again. The
+  in-game GUI now re-asserts the hidden state every frame (`HudControls.Enforce`)
+  and immediately after `ActivateControls`, and `Apply()` also runs from the
+  GUI's `Start`, so a level whose HUD is inactive during its opening dialog is
+  still hidden when the HUD appears. Verified by clicking the wheel spot after a
+  resume and after a level transition (controls stayed gone) and with TOUCH
+  CONTROLS ON (controls still appear and survive a resume).
 - [x] **Volume sliders for music and sound effects.**
   Shipped in v2.17 as the AUDIO page: two bars on the options wall, driven by
   `AudioLevels` (`fz.music`, `fz.sfx` in player prefs). Click or drag a bar, or

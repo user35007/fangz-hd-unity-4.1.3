@@ -114,7 +114,11 @@ public static class HudControls
 		for (int k = 0; k < colliders.Length; k++)
 		{
 			part.Colliders.Add(colliders[k]);
-			part.ColliderStates.Add(colliders[k].enabled);
+			// Capture may run while a level-opening dialog has the HUD controls
+			// switched off. Showing them again always means "clickable", so the
+			// remembered state is the enabled one rather than whatever a
+			// cinematic left behind.
+			part.ColliderStates.Add(true);
 		}
 		return part;
 	}
@@ -129,7 +133,15 @@ public static class HudControls
 				Color color = part.WidgetColors[i];
 				if (hide)
 				{
+					if (widget.color.a == 0f)
+					{
+						continue;
+					}
 					color.a = 0f;
+				}
+				else if (widget.color == color)
+				{
+					continue;
 				}
 				widget.color = color;
 			}
@@ -138,14 +150,53 @@ public static class HudControls
 		{
 			if (part.Renderers[j] != null)
 			{
-				part.Renderers[j].enabled = hide ? false : part.RendererStates[j];
+				bool enabled = hide ? false : part.RendererStates[j];
+				if (part.Renderers[j].enabled != enabled)
+				{
+					part.Renderers[j].enabled = enabled;
+				}
 			}
 		}
 		for (int k = 0; k < part.Colliders.Count; k++)
 		{
 			if (part.Colliders[k] != null)
 			{
-				part.Colliders[k].enabled = hide ? false : part.ColliderStates[k];
+				bool enabled = hide ? false : part.ColliderStates[k];
+				if (part.Colliders[k].enabled != enabled)
+				{
+					part.Colliders[k].enabled = enabled;
+				}
+			}
+		}
+	}
+
+	// Cheap re-assert, called every frame from the in-game GUI. Hiding once at
+	// level load is not enough: the game re-enables every collider in the
+	// in-game GUI after a dialog, a cinematic or a resume (GUIManager and
+	// InGameGUIViewController both loop over GetComponentsInChildren<Collider>),
+	// which makes the invisible wheel and buttons clickable again, and a press
+	// on the hidden wheel can make its own glow draw itself back in. Re-zeroing
+	// the alpha and disabling those colliders every frame keeps them quiet.
+	public static void Enforce()
+	{
+		EnsureLoaded();
+		if (ShowOnScreenControls)
+		{
+			return;
+		}
+		if (mParts.Count == 0)
+		{
+			// A level that opens on a dialog can have the HUD objects inactive
+			// when Player.Awake runs, so the first capture found nothing. Try
+			// again until they appear.
+			Apply();
+			return;
+		}
+		for (int i = 0; i < mParts.Count; i++)
+		{
+			if (mParts[i].Root != null)
+			{
+				SetHidden(mParts[i], true);
 			}
 		}
 	}

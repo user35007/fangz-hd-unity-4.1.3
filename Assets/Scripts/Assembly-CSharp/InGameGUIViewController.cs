@@ -240,6 +240,10 @@ public class InGameGUIViewController : Entity
 			mTimerJobId = StartJob(UpdateTimer());
 		}
 		CheckpointManager.Instance.RegisterVampsNumberCallback(UpdateVampsNumber);
+		// Player.Awake already hides the touch HUD, but a level that opens on a
+		// dialog may not have these objects active yet at that point. Start runs
+		// when the GUI becomes active, which is also the moment they can appear.
+		HudControls.Apply();
 	}
 
 	public void SetTimerText(string text)
@@ -544,6 +548,10 @@ public class InGameGUIViewController : Entity
 				mAttackButtonCollider.gameObject.SendMessage("OnPress", false);
 			}
 		}
+		// The loop above re-enables every collider, including the wheel and the
+		// two buttons we hid. Put the hidden state back before the next frame,
+		// so a dialog, cinematic or resume cannot leave them clickable.
+		HudControls.Enforce();
 	}
 
 	private void PlayerDead()
@@ -594,6 +602,9 @@ public class InGameGUIViewController : Entity
 
 	private void Update()
 	{
+		// Keep the hidden touch HUD hidden even after the game re-enables every
+		// collider (dialogs, cinematics, pause/resume).
+		HudControls.Enforce();
 		if (PadMenuButton.Pressed())
 		{
 			Collider component = mPauseButton.GetComponent<Collider>();
