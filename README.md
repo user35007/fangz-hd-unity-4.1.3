@@ -261,10 +261,12 @@ the story movies.
    the pad into the same `DirectionWheel` / on-screen-button calls the touch
    controls use. NGUI menu navigation is handled by `UICamera.ProcessGamepad`:
    A activates the highlighted control, the stick/D-pad moves the highlight,
-   and on the level map and warehouse left/right jump directly to the
-   Back/Forward arrows. In the warehouse, up/down walks every store card in
-   list order, including cards whose action button is hidden (locked weapons,
-   maxed stats); the card itself highlights and pressing A there does nothing.
+   and on the level map, the warehouse and the options page left/right jump
+   directly to the Back/Forward arrows, so one press lights the arrow instead
+   of stepping through the checkboxes. In the warehouse, up/down walks every
+   store card in list order, including cards whose action button is hidden
+   (locked weapons, maxed stats); the card itself highlights and pressing A
+   there does nothing.
    When the next card is off screen the store camera steps by exactly that
    card's height, so the list scrolls both ways (one press per card, including
    the gap between the stats, ammo and weapon sections) and the focus follows
@@ -460,9 +462,12 @@ Two known, harmless export artifacts remain:
   pad bindings, drawn on the same brick wall and frame as the options screen
   rather than over them, in the same traced lettering as the menu. A
   right-pointing green arrow at the top right of options (or right arrow / **D** /
-  D-pad right / stick right) opens it; the matching arrows on the page step back
-  to options and on to the desktop page. Attack, jump and both weapon-change
-  actions can be rebound there: pick a row with up/down or by clicking it, press
+  D-pad right / stick right) opens it - on the options screen one left/right
+  press lights the arrow at that edge, then **Enter** or **A** confirms it
+  (up/down still walk the checkboxes and the difficulty triangles); the
+  matching arrows on the page step back to options and on to the desktop
+  page. Attack, jump and both weapon-change actions can be rebound there:
+  pick a row with up/down or by clicking it, press
   **Enter** (or **A**) to listen, then press the key or pad button you want.
   The new key replaces the old one on that side of the table (keyboard or pad),
   and is taken away from any other action that was using it. A row saved by the
@@ -525,13 +530,13 @@ Two known, harmless export artifacts remain:
   (or Back) pauses and backs out of menus; on the pause menu **B** also
   resumes. B stays attack during gameplay. In menus the left stick/D-pad
   moves the selection, **A** activates, and left/right jumps straight to the
-  Back/Forward arrows on the level map and warehouse screens. In the warehouse
-  the store list scrolls one card per up/down press and follows the focus, in
-  both directions; cards you cannot buy yet still highlight so the list can be
-  scrolled all the way to the bottom. Text boxes advance with **A**. **X** also
-  advances a line and holding it skips a conversation, while **B** skips one at
-  once. When Frank
-  is hit the pad rumbles, harder for bigger bites.
+  Back/Forward arrows on the level map, warehouse and options screens. In the
+  warehouse the store list scrolls one card per up/down press and follows the
+  focus, in both directions; cards you cannot buy yet still highlight so the
+  list can be scrolled all the way to the bottom. Text boxes advance with
+  **A**. **X** also advances a line and holding it skips a conversation, while
+  **B** skips one at once. When Frank is hit the pad rumbles, harder for
+  bigger bites.
 * Gamepad support was added for the desktop build: the pad is read through
   `Input.GetAxis` / `Input.GetKey` and drives the same `DirectionWheel` and
   `DragSpin` code the touch controls use. Rumble is not part of Unity 4.5, so

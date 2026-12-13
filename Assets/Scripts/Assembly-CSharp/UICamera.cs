@@ -1113,8 +1113,12 @@ public class UICamera : MonoBehaviour
 			SelectDefaultButton();
 			return;
 		}
-		// Left and right always reach the header arrows of the level map and the
-		// warehouse. Up and down keep walking the content.
+		// Left and right always reach the header arrows of the level map, the
+		// warehouse and the options page. Up and down keep walking the content.
+		// The options page needs this for the same reason as the map: its
+		// checkboxes sit between the two arrows, so a plain geometry walk made
+		// the visitor press right once per checkbox before the forward arrow
+		// finally lit up.
 		GameObject gameObject = null;
 		MapViewController map = ActiveMap();
 		if (map != null)
@@ -1140,6 +1144,21 @@ public class UICamera : MonoBehaviour
 				else if (direction == -2)
 				{
 					gameObject = warehouse.BackButton;
+				}
+			}
+			else
+			{
+				SettingsViewController settings = SettingsViewController.ActiveMainPage();
+				if (settings != null)
+				{
+					if (direction == 2)
+					{
+						gameObject = settings.ForwardArrow;
+					}
+					else if (direction == -2)
+					{
+						gameObject = settings.BackButton;
+					}
 				}
 			}
 		}

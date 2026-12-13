@@ -1237,6 +1237,45 @@ public class SettingsViewController : Entity
 
 	private static KeyCode[] mAllKeys;
 
+	// The options page carries the same pair of edge arrows as the map and the
+	// warehouse, and the pad's left/right are handed straight to them. This
+	// page's arrows are ordinary menu buttons (highlight, then A or Enter), so
+	// UICamera only needs to know which objects they are.
+	public GameObject ForwardArrow
+	{
+		get
+		{
+			return mControlsArrow;
+		}
+	}
+
+	// True only while the options page itself is up. A sub-page or the reset
+	// confirmation replaces its buttons, so the arrows must not be offered then.
+	public bool IsMainPage
+	{
+		get
+		{
+			return mResetDialog == null && mControlsScreen == null && mDesktopScreen == null && mAudioScreen == null;
+		}
+	}
+
+	public static SettingsViewController ActiveMainPage()
+	{
+		SettingsViewController[] array = (SettingsViewController[])UnityEngine.Object.FindObjectsOfType(typeof(SettingsViewController));
+		for (int i = 0; i < array.Length; i++)
+		{
+			SettingsViewController settings = array[i];
+			if (settings != null && settings.enabled && NGUITools.GetActive(settings.gameObject)
+				&& settings.IsMainPage
+				&& settings.BackButton != null && settings.BackButton.activeInHierarchy
+				&& settings.ForwardArrow != null && settings.ForwardArrow.activeInHierarchy)
+			{
+				return settings;
+			}
+		}
+		return null;
+	}
+
 	private void OpenControls()
 	{
 		if (mControlsScreen != null || mResetCheckbox == null)

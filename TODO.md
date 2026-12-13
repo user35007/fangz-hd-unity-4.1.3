@@ -126,6 +126,17 @@ on now; **wishlist** items are agreed but not started.
   still always taken. `PadScreenKey` identifies a menu by its sorted button
   names, and `mPadMemory` puts the highlight back on the button that was last
   used when the same screen returns.
+- [x] **One press to the options arrows.**
+  On the options screen left/right still used the generic geometry walk, so
+  right stepped through the checkboxes before the forward arrow lit up (and
+  left did the same on the way back). `UICamera.MoveSelection` now treats the
+  options page like the map and warehouse: left highlights the back arrow,
+  right the forward/Controls arrow, whichever row was selected. Up/down still
+  walks the checkboxes and the difficulty triangles, and Enter/A confirms the
+  highlighted arrow. Verified in the built player at 1920x1080: one right
+  press lit the forward arrow (a second kept it), Enter opened CONTROLS, Esc
+  returned, one left press lit the back arrow, and Enter went back to the
+  settings menu.
 - [x] **Rumble.** `PadRumble` calls XInput's `XInputSetState` (loaded at
   runtime from `xinput1_3.dll`, `xinput1_4.dll` or `xinput9_1_0.dll`, since
   Unity 4.5 has no vibration API). Every hit Frank actually takes pulses both

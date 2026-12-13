@@ -147,10 +147,11 @@ back through the pages.
 | Advance a text box | **A**, or tap **X**; hold **X** to skip a conversation |
 
 On the pause menu, **B** also resumes. During gameplay **B** stays attack. In the
-level map and warehouse, left and right jump straight to the Back/Forward
-arrows; in the warehouse, up and down walk the whole store list, including
-cards you cannot buy yet, and the list scrolls to follow the focus. The pad
-rumbles when Frank takes a bite; bigger hits rumble harder.
+level map, warehouse and options screens, left and right jump straight to the
+Back/Forward arrows (on options that highlights the arrow first - **A** or
+**Enter** then takes it); in the warehouse, up and down walk the whole store
+list, including cards you cannot buy yet, and the list scrolls to follow the
+focus. The pad rumbles when Frank takes a bite; bigger hits rumble harder.
 
 ## Combat
 
