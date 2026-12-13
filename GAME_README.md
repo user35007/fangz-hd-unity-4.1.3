@@ -149,9 +149,12 @@ back through the pages.
 On the pause menu, **B** also resumes. During gameplay **B** stays attack. In the
 level map, warehouse and options screens, left and right jump straight to the
 Back/Forward arrows (on options that highlights the arrow first - **A** or
-**Enter** then takes it); in the warehouse, up and down walk the whole store
-list, including cards you cannot buy yet, and the list scrolls to follow the
-focus. The pad rumbles when Frank takes a bite; bigger hits rumble harder.
+**Enter** then takes it). On the options DIFFICULTY row, left/right step
+between its two triangles, up/down reach them from the back arrow or the
+checkboxes, and **A** changes the level without losing the highlight; in the
+warehouse, up and down walk the whole store list, including cards you cannot
+buy yet, and the list scrolls to follow the focus. The pad rumbles when Frank
+takes a bite; bigger hits rumble harder.
 
 ## Combat
 

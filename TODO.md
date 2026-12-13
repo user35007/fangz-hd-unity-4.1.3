@@ -137,6 +137,23 @@ on now; **wishlist** items are agreed but not started.
   press lit the forward arrow (a second kept it), Enter opened CONTROLS, Esc
   returned, one left press lit the back arrow, and Enter went back to the
   settings menu.
+- [x] **Difficulty row on the options screen.**
+  The two triangles sit above the checkbox columns but far to their right, so
+  up/down never found them: from a top-row checkbox up went to a header arrow,
+  and after v2.19.8 sent left/right straight to the page arrows the row was
+  effectively unreachable. `MoveSelection` now uses a short explicit route:
+  down from the back arrow lands on the less triangle, down from a triangle
+  goes to the checkbox below it, up from MUSIC/PLAY INTRO returns to the
+  matching triangle, and up from either triangle goes to the header arrow on
+  its own side. Left/right on a triangle steps between the pair instead of
+  jumping to the page arrows. `PadClick` also keeps the pad's highlight on a
+  difficulty triangle after **A**, so the level can be stepped in one visit
+  rather than dropping back to the page default. Verified in the built player
+  with the `-paddiag -padcmd` driver and the player's own screenshots: Down
+  from Back lit the less triangle, Down reached MUSIC, Up came back; Right
+  crossed to the more triangle and **A** twice changed NORMAL -> HARD ->
+  INSANE; Left crossed back and **A** made HARD; Up reached the back arrow,
+  Right the forward arrow, and **A** opened CONTROLS.
 - [x] **Rumble.** `PadRumble` calls XInput's `XInputSetState` (loaded at
   runtime from `xinput1_3.dll`, `xinput1_4.dll` or `xinput9_1_0.dll`, since
   Unity 4.5 has no vibration API). Every hit Frank actually takes pulses both

@@ -136,7 +136,7 @@ foreach ($p in @($coreZip, $resZip, $coreTmp, $resTmp)) {
 $skip = @('resources.assets', 'FangzHD.save', 'FangzHD.save.bak')
 $files = @(Get-Item $exe)
 $files += @(Get-ChildItem $data -Recurse -File |
-    Where-Object { $skip -notcontains $_.Name -and $_.Name -notlike 'uishot_*' })
+    Where-Object { $skip -notcontains $_.Name -and $_.Name -notlike 'uishot_*' -and $_.Name -notlike 'padshot_*' })
 
 # A half-populated Build folder would silently produce a tiny player. The
 # current build has 101 core files; anything far below that is a bad path.

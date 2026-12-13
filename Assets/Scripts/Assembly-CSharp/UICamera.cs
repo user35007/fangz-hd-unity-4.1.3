@@ -733,6 +733,11 @@ public class UICamera : MonoBehaviour
 
 	private static float mPadCommandAt = -100f;
 
+	// -paddiag -padcmd screenshot counter. Application.CaptureScreenshot reads
+	// the back buffer itself, so it still works when the desktop compositor
+	// cannot copy a D3D11 window (PrintWindow returns black).
+	private static int mPadShot;
+
 	// Original scale of a store card that is focused without a usable button,
 	// so the focus can be seen and cleanly undone.
 	private static Dictionary<GameObject, Vector3> mStoreCardScales = new Dictionary<GameObject, Vector3>();
@@ -1093,6 +1098,21 @@ public class UICamera : MonoBehaviour
 		Notify(go, "OnPress", true);
 		Notify(go, "OnClick", null);
 		Notify(go, "OnPress", false);
+		// A difficulty arrow changes a value rather than the screen, so keep
+		// the highlight on it: A can then step through the levels in one
+		// visit. The target list is untouched by the click, but rebuild if
+		// anything moved.
+		SettingsViewController settings = SettingsViewController.ActiveMainPage();
+		if (settings != null && settings.KeepsPadFocus(go))
+		{
+			if (mSel != go || mPadTargets.IndexOf(go) < 0)
+			{
+				BuildPadTargets();
+				SetPadSelection(go);
+			}
+			mPadVerifyAt = -100f;
+			return;
+		}
 		// The screen usually changes after a click; forget the selection so the
 		// next input rebuilds the target list for the new menu.
 		selectedObject = null;
@@ -1153,11 +1173,27 @@ public class UICamera : MonoBehaviour
 				{
 					if (direction == 2)
 					{
-						gameObject = settings.ForwardArrow;
+						// From a difficulty triangle, right steps across the
+						// pair; from anywhere else it reaches the arrow.
+						gameObject = settings.HorizontalNeighbour(mSel, direction);
+						if (gameObject == null)
+						{
+							gameObject = settings.ForwardArrow;
+						}
 					}
 					else if (direction == -2)
 					{
-						gameObject = settings.BackButton;
+						gameObject = settings.HorizontalNeighbour(mSel, direction);
+						if (gameObject == null)
+						{
+							gameObject = settings.BackButton;
+						}
+					}
+					else
+					{
+						// Up/down normally follow the checkbox columns; these
+						// edges put the difficulty triangles on that route.
+						gameObject = settings.VerticalNeighbour(mSel, direction);
 					}
 				}
 			}
@@ -2000,6 +2036,17 @@ public class UICamera : MonoBehaviour
 
 	private static void RunPadCommand(string command)
 	{
+		// Diagnostic only (-paddiag -padcmd <file>): take a screenshot from
+		// inside the player. The desktop capture used by most probes returns
+		// black when the game fell back to D3D11, but Application's own capture
+		// reads the back buffer on every backend.
+		if (command == "shot")
+		{
+			mPadShot++;
+			Application.CaptureScreenshot(Application.dataPath + "/padshot_" + mPadShot + ".png");
+			Debug.Log("[PadShot] " + mPadShot);
+			return;
+		}
 		// Diagnostic only: fire a test pulse so the rumble path can be checked
 		// without waiting for an enemy to bite. "hurt" runs the real hit code.
 		if (command == "rumble")

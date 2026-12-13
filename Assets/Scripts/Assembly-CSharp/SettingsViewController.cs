@@ -1276,6 +1276,85 @@ public class SettingsViewController : Entity
 		return null;
 	}
 
+	// The two difficulty triangles sit above the checkbox columns but far to
+	// their right, so the plain geometry walk never found them: from a top-row
+	// checkbox up it picked the header arrow, and down from the arrow landed
+	// on MUSIC. These few edges make the row part of the up/down route. Any
+	// step not listed here keeps the normal walk.
+	public GameObject VerticalNeighbour(GameObject current, int direction)
+	{
+		if (!IsMainPage || current == null)
+		{
+			return null;
+		}
+		if (direction < 0)
+		{
+			if (current == BackButton)
+			{
+				return LessDifficulty;
+			}
+			if (current == LessDifficulty)
+			{
+				return MusicCheckbox;
+			}
+			if (current == MoreDifficulty)
+			{
+				return IntroCheckbox;
+			}
+		}
+		else if (direction > 0)
+		{
+			if (current == MusicCheckbox)
+			{
+				return LessDifficulty;
+			}
+			if (current == IntroCheckbox)
+			{
+				return MoreDifficulty;
+			}
+			// Above the row are the two header arrows; keep each triangle's
+			// up step on its own side instead of letting the geometry search
+			// send the left one to the right-hand arrow.
+			if (current == LessDifficulty)
+			{
+				return BackButton;
+			}
+			if (current == MoreDifficulty)
+			{
+				return ForwardArrow;
+			}
+		}
+		return null;
+	}
+
+	// While one of the difficulty triangles is focused, left/right step across
+	// the pair; at the pair's outer edges the step falls through to the header
+	// arrows. Every other control keeps the one-press jump to Back/Forward.
+	public GameObject HorizontalNeighbour(GameObject current, int direction)
+	{
+		if (!IsMainPage || current == null)
+		{
+			return null;
+		}
+		if (current == LessDifficulty && direction > 0)
+		{
+			return MoreDifficulty;
+		}
+		if (current == MoreDifficulty && direction < 0)
+		{
+			return LessDifficulty;
+		}
+		return null;
+	}
+
+	// The difficulty arrows change a value rather than the screen, so the pad
+	// keeps the highlight on them after A. Without this, PadClick cleared the
+	// selection and the next A landed on the page's default button.
+	public bool KeepsPadFocus(GameObject go)
+	{
+		return go != null && (go == LessDifficulty || go == MoreDifficulty);
+	}
+
 	private void OpenControls()
 	{
 		if (mControlsScreen != null || mResetCheckbox == null)
