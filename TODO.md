@@ -37,11 +37,13 @@ on now; **wishlist** items are agreed but not started.
   Verified in the built player: the wheel and buttons are gone in a normal level
   and during the tutorial, walking/attacking still works, and there are no
   exceptions.
-- [ ] **On-screen controls checkbox (wishlist).**
-  A settings checkbox to show the wheel and the attack/jump buttons again.
-  `HudControls.ShowOnScreenControls` plus `HudControls.Apply()` already hide and
-  restore them and remember their original colours/colliders; the row only has
-  to set the flag, save it to the profile and call `Apply()`.
+- [x] **On-screen controls toggle.**
+  The DESKTOP page has a fifth row, **TOUCH CONTROLS** (ON/OFF), which brings
+  the direction wheel and the attack/jump buttons back or hides them again.
+  `HudControls.SetShown` stores the choice in player prefs (`fz.touchcontrols`),
+  calls `Apply()` at once and reloads it at every level start, so the setting
+  survives a restart. The original colours and colliders are still remembered
+  per level, so the controls can be toggled freely without losing them.
 - [x] **Volume sliders for music and sound effects.**
   Shipped in v2.17 as the AUDIO page: two bars on the options wall, driven by
   `AudioLevels` (`fz.music`, `fz.sfx` in player prefs). Click or drag a bar, or
@@ -103,8 +105,14 @@ on now; **wishlist** items are agreed but not started.
   left, so the focused row keeps its full price inside the frame at 16:9 and
   4:3. Verified in the pad-driven store capture at 1920x1080 and in the
   equivalent 1440x1080 crop.
-- [ ] **Menu navigation polish.** Wrap-around at edges, faster repeat when a
-  direction is held, and remember the selection per screen.
+- [x] **Menu navigation polish.**
+  `UICamera.MoveSelection` now wraps to the far side when a direction has no
+  candidate ahead (the level map's Back/Forward arrows keep their own
+  left/right rule and do not wrap). Holding a direction moves after a 0.35 s
+  first pause, then every 0.12 s instead of every 0.25 s; discrete taps are
+  still always taken. `PadScreenKey` identifies a menu by its sorted button
+  names, and `mPadMemory` puts the highlight back on the button that was last
+  used when the same screen returns.
 - [x] **Rumble.** `PadRumble` calls XInput's `XInputSetState` (loaded at
   runtime from `xinput1_3.dll`, `xinput1_4.dll` or `xinput9_1_0.dll`, since
   Unity 4.5 has no vibration API). Every hit Frank actually takes pulses both
@@ -210,7 +218,10 @@ on now; **wishlist** items are agreed but not started.
 - [ ] **Release automation.** Checked-in `package-release.ps1` that builds,
   packs, hashes and creates the GitHub release; assert `resources.assets`
   stays below 2^31 bytes.
-- [ ] Add the new release assets/notes flow to the README.
+- [x] Add the new release assets/notes flow to the README. **Publishing a
+  release** under Building documents the two zips and their top-level
+  `FangzHD/` merge, the 2^31-byte check, SHA-256 sums, the tag, and the
+  `gh release create ... --latest` call with its verification step.
 
 ## Smaller gameplay QoL
 

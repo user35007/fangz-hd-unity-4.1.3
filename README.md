@@ -71,11 +71,53 @@ the loaded working set is large.
 
 The build takes about 7 minutes on a modern machine (after the first import).
 
+### Publishing a release
+
+Every published build is a tag on the
+[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases) page,
+for example `v2.19.4-windows`, with two assets. Both unpack into the same
+top-level `FangzHD/` folder, so extracting one over the other gives a complete
+player:
+
+* `FangzHD_Win64_core.zip` — `FangzHD.exe`, `FangzHD_Data/` without the big
+  bundle, the level scenes, the movies, and `FangzHD/README.md` (from
+  `GAME_README.md`).
+* `FangzHD_Win64_resources.zip` — `FangzHD_Data/resources.assets`. This is the
+  only file left out of the core zip because it is far larger than GitHub's
+  per-asset limit.
+
+The flow used for the published builds:
+
+1. Bump the tag in **Download a pre-built player** below, note the user-facing
+   changes under **Runtime behaviour on desktop** / **What was verified**, and
+   finish the build with `Build-Windows.ps1`.
+2. Pack the two zips from `Build/`. Skip `resources.assets`, `FangzHD.save` and
+   `FangzHD.save.bak` in the core zip; put `resources.assets` alone in the
+   resources zip. Store both with the `FangzHD/` prefix so they merge on
+   extraction. Before publishing, check that `resources.assets` is still below
+   2^31 bytes (see **Build output**) and print a SHA-256 sum for each zip.
+3. Commit and tag the build (`git tag v2.x.y-windows`, then push the branch and
+   the tag). The tag name is what the download section and the release notes
+   refer to.
+4. Create the release from the tagged checkout, attaching both zips and a notes
+   file:
+
+   ```powershell
+   gh release create v2.x.y-windows core.zip resources.zip `
+     --title "Fangz HD v2.x.y - Windows 64-bit" `
+     --notes-file notes.md --latest
+   ```
+
+   `--latest` marks it as the release the Releases page opens on, so the
+   download links in this README always match the newest build. Verify with
+   `gh api repos/user35007/fangz-hd-unity-4.1.3/releases/latest --jq .tag_name`
+   and compare both asset sizes with the local zips.
+
 ## Download a pre-built player
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.19.4-windows`). Download both zip files and extract them into the same
+(`v2.19.5-windows`). Download both zip files and extract them into the same
 folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
@@ -198,7 +240,11 @@ the story movies.
    When the next card is off screen the store camera steps by exactly that
    card's height, so the list scrolls both ways (one press per card, including
    the gap between the stats, ammo and weapon sections) and the focus follows
-   every time. Text boxes advance and close with A. Escape
+   every time. Text boxes advance and close with A. Each screen remembers the
+   button that was last highlighted on it, so stepping out of a submenu or
+   coming back from a level puts the cursor where it was; holding a direction
+   walks at a steady 0.12 s per step after a short first pause, and pressing
+   past the last item wraps around to the far side of the screen. Escape
    and the pad's Back/Start buttons are the same menu/back action
    (`PadMenuButton`): they open and close the pause menu and back out of the
    menus. B stays attack / dialog-skip everywhere except the pause menu,
@@ -244,11 +290,13 @@ the story movies.
    Because a finger on the touch direction wheel stays down while a click is
    gone in an instant, two details matter on desktop. The held direction is
    re-asserted every frame, so Frank keeps walking after an attack, jump or hit
-   instead of stopping until the key is released and pressed again; and clicks
-   that land while a shot or swing is still playing are queued (two at a time)
-   and replayed as soon as he can act, instead of being swallowed â€” handy with
-   the shotgun, whose reload cycle makes fast clicking easy to outrun.
-   Releasing the key (or opening a
+   instead of stopping until the key is released and pressed again. A click
+   is one press-and-release, delivered at once like a tap on the touch button:
+   if Frank cannot act at that instant (mid-jump, mid-swing, or while the
+   shotgun reloads) the click is dropped rather than banked and fired later.
+   Clicking during a swing continues the melee combo the same way the on-screen
+   button does. Clicks that dismiss a menu, a text box or the death screen are
+   discarded, so unpausing cannot fire a shot. Releasing the key (or opening a
    menu) reliably stops him, including mid-swing. Mouse buttons are also read
    straight from Win32 â€” the player window's message proc for `WM_LBUTTONDOWN`
    / `WM_RBUTTONDOWN` plus `GetAsyncKeyState` while the window has focus â€” so a
@@ -400,10 +448,13 @@ Two known, harmless export artifacts remain:
   Movement, pause and the menus stay fixed, and the mouse keeps attack and jump
   on its buttons whatever the keyboard is set to. The page fades every control
   from the options screen out of the way rather than drawing on top of them.
-* **Desktop page.** One step in from CONTROLS, the DESKTOP page has four rows
-  on the same wall: FULLSCREEN, RESOLUTION, VSYNC and FRAME CAP. Up/down picks a
-  row and **Enter**, the pad's **A** or a click changes it; right opens the
-  levels page and left or **Esc** goes back to the bindings. RESOLUTION walks
+* **Desktop page.** One step in from CONTROLS, the DESKTOP page has five rows
+  on the same wall: FULLSCREEN, RESOLUTION, VSYNC, FRAME CAP and TOUCH
+  CONTROLS. Up/down picks a row and **Enter**, the pad's **A** or a click
+  changes it; right opens the AUDIO page and left or **Esc** goes back to the
+  bindings. TOUCH CONTROLS brings the direction wheel and the attack/jump
+  buttons back on screen (ON) or hides them again (OFF); the choice is stored
+  in player prefs and applied when a level loads. RESOLUTION walks
   the modes the monitor reports, smallest first, and the page rebuilds itself
   once the new size is in place so the wall and lettering stay on their marks.
   The frame cap starts at 60 and also offers 30, 120 and UNLIMITED; the old
@@ -427,9 +478,10 @@ Two known, harmless export artifacts remain:
   and jump buttons are tinted out and stop catching clicks at level load, so
   they no longer cover the artwork; the weapon selector on the right stays.
   They are only hidden, not removed: the objects stay in the scene, so the pad
-  and keyboard bridges and the level-0 tutorial keep working. A settings
-  checkbox to bring them back is on the wishlist; `HudControls` already stores
-  their original colours and colliders for that.
+  and keyboard bridges and the level-0 tutorial keep working. The DESKTOP
+  page's TOUCH CONTROLS row brings them back; `HudControls` remembers their
+  original colours and colliders (and the setting in player prefs) so ON/OFF
+  can be toggled freely without losing them.
 * **Controls (keyboard / mouse):** arrow keys or WASD walk: Left/Right (A/D)
   along the street, Up/Down (W/S) between the sidewalk and the road, and
   diagonals combine. **`,`** or **Space** (or the left mouse button) attacks,

@@ -166,6 +166,10 @@ public class UICamera : MonoBehaviour
 
 	private static float mGamepadNextNav = 0f;
 
+	// The direction currently repeating. A fresh press gets a longer pause
+	// before it starts walking; once it is held the steps come faster.
+	private static int mPadRepeatDir;
+
 	// Set when the arrow keys drove the menu this frame, so ProcessOthers does
 	// not also hand the same press to NGUI's UIButtonKeys links.
 	private static int mKeyboardNavFrame = -1;
@@ -733,6 +737,13 @@ public class UICamera : MonoBehaviour
 	// so the focus can be seen and cleanly undone.
 	private static Dictionary<GameObject, Vector3> mStoreCardScales = new Dictionary<GameObject, Vector3>();
 
+	// Where the cursor sat on each menu, so coming back to a screen (out of a
+	// submenu, back from the store) puts it on the button that was used instead
+	// of jumping to the default item. Keyed by the sorted set of buttons the
+	// screen has: the same menu rebuilt after a transition produces the same
+	// key, while another page produces a different one.
+	private static Dictionary<string, GameObject> mPadMemory = new Dictionary<string, GameObject>();
+
 	// This project has several UI cameras, so projecting a transform into screen
 	// space can pick the wrong one. Instead sweep the screen with the same raycast
 	// the mouse uses and record what is actually under each point. Targets are
@@ -850,6 +861,25 @@ public class UICamera : MonoBehaviour
 		return null;
 	}
 
+	// A screen is identified by the set of buttons it offers. Coming back to a
+	// screen (out of a page, back from a submenu) rebuilds the same set, so the
+	// cursor can be put back where it was left. The button instances themselves
+	// stay alive while a menu is only hidden and shown again.
+	private static string PadScreenKey()
+	{
+		if (mPadTargets.Count == 0)
+		{
+			return string.Empty;
+		}
+		string[] names = new string[mPadTargets.Count];
+		for (int i = 0; i < mPadTargets.Count; i++)
+		{
+			names[i] = ((mPadTargets[i] == null) ? "?" : mPadTargets[i].name);
+		}
+		Array.Sort(names, StringComparer.Ordinal);
+		return string.Join("|", names);
+	}
+
 	private static void SelectDefaultButton()
 	{
 		if (mPadTargets.Count == 0)
@@ -858,6 +888,23 @@ public class UICamera : MonoBehaviour
 		}
 		if (mPadTargets.Count == 0)
 		{
+			return;
+		}
+		// Prefer the button that was focused the last time this screen was up.
+		// The map and the warehouse have their own, better defaults (the level
+		// about to be launched, the equipped weapon) and the store is scrolled
+		// independently, so a remembered card there could sit off screen.
+		GameObject remembered;
+		if (ActiveMap() == null && ActiveWarehouse() == null
+			&& mPadMemory.TryGetValue(PadScreenKey(), out remembered)
+			&& remembered != null && remembered.activeInHierarchy
+			&& mPadTargets.IndexOf(remembered) >= 0)
+		{
+			if (padDiagnostics)
+			{
+				Debug.Log("PAD REMEMBER " + remembered.name);
+			}
+			SetPadSelection(remembered);
 			return;
 		}
 		// On the level map start on the level that would actually be launched,
@@ -969,6 +1016,14 @@ public class UICamera : MonoBehaviour
 		{
 			Notify(go, "OnHover", true);
 			HighlightPadTarget(go, true);
+			if (mPadTargets.IndexOf(go) >= 0)
+			{
+				string key = PadScreenKey();
+				if (key.Length > 0)
+				{
+					mPadMemory[key] = go;
+				}
+			}
 		}
 	}
 
@@ -1161,6 +1216,12 @@ public class UICamera : MonoBehaviour
 				num2 = i;
 			}
 		}
+		if (num2 < 0)
+		{
+			// Nothing lies any further in this direction: wrap around to the
+			// far side of the screen instead of stopping dead at the edge.
+			num2 = FindWrapTarget(vector, direction);
+		}
 		if (num2 >= 0)
 		{
 			if (padDiagnostics)
@@ -1170,6 +1231,58 @@ public class UICamera : MonoBehaviour
 			SetPadSelection(mPadTargets[num2]);
 			return;
 		}
+	}
+
+	// Picks the target on the opposite edge of the screen when a direction runs
+	// out of buttons. The forward search only ever looks at what is ahead, so a
+	// press on the last row used to do nothing; the farthest button behind is
+	// the one a wrap should land on.
+	private static int FindWrapTarget(Vector2 from, int direction)
+	{
+		int best = -1;
+		float bestScore = float.MaxValue;
+		for (int i = 0; i < mPadTargets.Count; i++)
+		{
+			if (mPadTargets[i] == mSel)
+			{
+				continue;
+			}
+			Vector2 vector = mPadPositions[i] - from;
+			float along;
+			float lateral;
+			switch (direction)
+			{
+			case 1:
+				along = vector.y;
+				lateral = vector.x;
+				break;
+			case -1:
+				along = 0f - vector.y;
+				lateral = vector.x;
+				break;
+			case 2:
+				along = vector.x;
+				lateral = vector.y;
+				break;
+			default:
+				along = 0f - vector.x;
+				lateral = vector.y;
+				break;
+			}
+			if (along >= -8f)
+			{
+				// Still on this side: the normal search already rejected it.
+				continue;
+			}
+			// Strongly prefer the same row/column, then the far edge of it.
+			float score = along + Mathf.Abs(lateral) * 10f;
+			if (score < bestScore)
+			{
+				bestScore = score;
+				best = i;
+			}
+		}
+		return best;
 	}
 
 	// Returns the StoreStats / StoreWeapon / StoreAmmo card a target belongs to,
@@ -1566,6 +1679,7 @@ public class UICamera : MonoBehaviour
 		}
 		if (padMenuSuppressed)
 		{
+			mPadRepeatDir = 0;
 			mGamepadNextNav = 0f;
 			return;
 		}
@@ -1599,6 +1713,7 @@ public class UICamera : MonoBehaviour
 		}
 		if (!gamepadMenuMode)
 		{
+			mPadRepeatDir = 0;
 			mGamepadNextNav = 0f;
 			return;
 		}
@@ -1773,7 +1888,10 @@ public class UICamera : MonoBehaviour
 		if (keyDir != 0)
 		{
 			MoveSelection(keyDir);
-			mGamepadNextNav = realtimeSinceStartup + 0.25f;
+			// Keep the direction so that holding the key continues from here:
+			// a short pause after the first step, then quick repeats.
+			mPadRepeatDir = keyDir;
+			mGamepadNextNav = realtimeSinceStartup + 0.35f;
 		}
 		else if (realtimeSinceStartup >= mGamepadNextNav)
 		{
@@ -1796,12 +1914,19 @@ public class UICamera : MonoBehaviour
 			}
 			if (num != 0)
 			{
+				bool fresh = num != mPadRepeatDir;
+				mPadRepeatDir = num;
 				MoveSelection(num);
-				mGamepadNextNav = realtimeSinceStartup + 0.25f;
+				mGamepadNextNav = realtimeSinceStartup + (fresh ? 0.35f : 0.12f);
+			}
+			else
+			{
+				mPadRepeatDir = 0;
 			}
 		}
 		else if (Mathf.Abs(axis) < 0.3f && Mathf.Abs(axis2) < 0.3f)
 		{
+			mPadRepeatDir = 0;
 			mGamepadNextNav = 0f;
 		}
 		if (flag3)

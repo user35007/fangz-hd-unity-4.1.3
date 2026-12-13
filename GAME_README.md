@@ -109,13 +109,17 @@ score per area.
 | Menus | Mouse, or arrow keys and **Enter** |
 
 Holding a direction keeps Frank walking, including through an attack or a hit.
-Clicks that land while a swing or shot is still playing are queued and replayed
-as soon as he can act, so fast clicking works with slow weapons like the
-shotgun. Releasing the key, or opening a menu, stops him.
+Each click is one press and release, just like tapping the attack button on a
+phone: if Frank cannot act at that moment (in mid-air, in mid-swing, or while
+the shotgun reloads) the click is dropped instead of being replayed later.
+Clicking again during a swing continues the combo. Releasing the key, or opening
+a menu, stops him.
 
 The on-screen direction wheel and the attack/jump buttons are hidden in this
 desktop build so they do not cover the art. The weapon selector on the right of
-the screen is still there and still clickable.
+the screen is still there and still clickable. **DESKTOP > TOUCH CONTROLS**
+brings the wheel and the two buttons back (ON) or hides them again (OFF); the
+choice is kept for the next launch.
 
 The same table is in the game: on the options screen an arrow at the top right
 opens a **CONTROLS** page listing every binding; the green arrows on that page
@@ -124,9 +128,9 @@ weapon-change actions can be rebound there - pick a row with **up/down** (or
 click it), press **Enter** or the pad's **A** to start listening, then press the
 key or pad button you want. The new button replaces the old one on that side of
 the table, so no stray "OR" tail is left behind. **Esc** cancels and the choice
-is remembered. **DESKTOP** holds fullscreen, resolution, vsync and the frame cap,
-set the same way; the choices are remembered and applied again at the next
-launch. **Right** once more opens **AUDIO**, where the music and sound-effect
+is remembered. **DESKTOP** holds fullscreen, resolution, vsync, the frame cap
+and the touch-controls switch, set the same way; the choices are remembered and
+applied again at the next launch. **Right** once more opens **AUDIO**, where the music and sound-effect
 levels are set with a click, a drag, or **left/right** on the pad. **Esc** steps
 back through the pages.
 

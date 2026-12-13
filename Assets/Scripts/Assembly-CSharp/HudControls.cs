@@ -9,7 +9,7 @@ using UnityEngine;
 // pad and keyboard bridges keep working, and the level-0 tutorial can still
 // animate them. Only the drawing (widget tint alpha) and the click catcher
 // (colliders) are switched off, and the original colours are remembered so the
-// controls can be brought back later from an Options checkbox.
+// DESKTOP page's TOUCH CONTROLS row can bring them back at any time.
 //
 // Disabling a UIWidget is not enough here: it drops its material without always
 // marking the panel dirty, so a static HUD panel can keep drawing the widget's
@@ -19,8 +19,13 @@ public static class HudControls
 {
 	private static readonly string[] kControlTags = { "DirectionWheel", "JumpButton", "AttackButton" };
 
-	// Set from the Options screen once the checkbox exists.
+	// OFF by default; the DESKTOP page's TOUCH CONTROLS row sets it.
 	public static bool ShowOnScreenControls;
+
+	// Plain player-prefs key, the same way DesktopVideo keeps its choices.
+	private const string kPrefKey = "fz.touchcontrols";
+
+	private static bool mLoaded;
 
 	private static List<HiddenPart> mParts = new List<HiddenPart>();
 
@@ -41,9 +46,30 @@ public static class HudControls
 		public List<bool> ColliderStates = new List<bool>();
 	}
 
+	public static void EnsureLoaded()
+	{
+		if (!mLoaded)
+		{
+			mLoaded = true;
+			ShowOnScreenControls = PlayerPrefs.GetInt(kPrefKey, 0) != 0;
+		}
+	}
+
+	// The DESKTOP page's TOUCH CONTROLS row: flip the setting, remember it and
+	// put the change on screen at once if a level is already running.
+	public static void SetShown(bool shown)
+	{
+		EnsureLoaded();
+		ShowOnScreenControls = shown;
+		PlayerPrefs.SetInt(kPrefKey, shown ? 1 : 0);
+		PlayerPrefs.Save();
+		Apply();
+	}
+
 	// Called once per level from Player.Awake, after the HUD objects exist.
 	public static void Apply()
 	{
+		EnsureLoaded();
 		for (int i = mParts.Count - 1; i >= 0; i--)
 		{
 			if (mParts[i].Root == null)

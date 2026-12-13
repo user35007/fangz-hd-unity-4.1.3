@@ -2477,14 +2477,14 @@ public class SettingsViewController : Entity
 
 	private static readonly string[] DesktopRows =
 	{
-		"FULLSCREEN", "RESOLUTION", "VSYNC", "FRAME CAP"
+		"FULLSCREEN", "RESOLUTION", "VSYNC", "FRAME CAP", "TOUCH CONTROLS"
 	};
 
 	private static readonly int[] DesktopCaps = { 30, 60, 120, 0 };
 
 	// Where each row sits, as a fraction of the page's height. The same table
 	// draws the rows and decides which row a click landed on.
-	private static readonly float[] DesktopRowY = { 0.72f, 0.615f, 0.51f, 0.405f };
+	private static readonly float[] DesktopRowY = { 0.72f, 0.615f, 0.51f, 0.405f, 0.30f };
 
 	private void OpenDesktop()
 	{
@@ -2503,6 +2503,7 @@ public class SettingsViewController : Entity
 			TearDownAudio();
 		}
 		DesktopVideo.EnsureLoaded();
+		HudControls.EnsureLoaded();
 		Transform panel = mResetCheckbox.transform.parent;
 		Transform screenRoot = FindSettingsRoot(mResetCheckbox.transform);
 		int layer = mResetCheckbox.layer;
@@ -2770,8 +2771,11 @@ public class SettingsViewController : Entity
 		case 2:
 			DesktopVideo.SetVsync(!DesktopVideo.Vsync);
 			break;
-		default:
+		case 3:
 			DesktopVideo.SetCap(NextDesktopCap());
+			break;
+		default:
+			HudControls.SetShown(!HudControls.ShowOnScreenControls);
 			break;
 		}
 		RefreshDesktopRows();
@@ -2817,6 +2821,7 @@ public class SettingsViewController : Entity
 		mDesktopValue[1].text = DesktopVideo.Width + " X " + DesktopVideo.Height;
 		mDesktopValue[2].text = DesktopVideo.Vsync ? "ON" : "OFF";
 		mDesktopValue[3].text = (DesktopVideo.Cap > 0) ? (DesktopVideo.Cap + " FPS") : "UNLIMITED";
+		mDesktopValue[4].text = HudControls.ShowOnScreenControls ? "ON" : "OFF";
 	}
 
 	// Changing the mode or the fullscreen flag resizes the UI root the page was
