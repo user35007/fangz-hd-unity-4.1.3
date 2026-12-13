@@ -86,32 +86,59 @@ player:
   only file left out of the core zip because it is far larger than GitHub's
   per-asset limit.
 
-The flow used for the published builds:
+The flow used for the published builds, all in `Package-Release.ps1`:
 
-1. Bump the tag in **Download a pre-built player** below, note the user-facing
-   changes under **Runtime behaviour on desktop** / **What was verified**, and
-   finish the build with `Build-Windows.ps1`.
-2. Pack the two zips from `Build/`. Skip `resources.assets`, `FangzHD.save` and
-   `FangzHD.save.bak` in the core zip; put `resources.assets` alone in the
-   resources zip. Store both with the `FangzHD/` prefix so they merge on
-   extraction. Before publishing, check that `resources.assets` is still below
-   2^31 bytes (see **Build output**) and print a SHA-256 sum for each zip.
-3. Commit and tag the build (`git tag v2.x.y-windows`, then push the branch and
-   the tag). The tag name is what the download section and the release notes
-   refer to.
-4. Create the release from the tagged checkout, attaching both zips and a notes
-   file:
+```powershell
+# build, pack, hash - no tag, no upload
+.\Package-Release.ps1 -Version v2.19.7
 
-   ```powershell
-   gh release create v2.x.y-windows core.zip resources.zip `
-     --title "Fangz HD v2.x.y - Windows 64-bit" `
-     --notes-file notes.md --latest
-   ```
+# reuse the current Build\ folder (no 7-minute rebuild)
+.\Package-Release.ps1 -Version v2.19.7 -SkipBuild
 
-   `--latest` marks it as the release the Releases page opens on, so the
-   download links in this README always match the newest build. Verify with
-   `gh api repos/user35007/fangz-hd-unity-4.1.3/releases/latest --jq .tag_name`
-   and compare both asset sizes with the local zips.
+# build, pack, hash, tag, push, create the release as latest, verify it
+.\Package-Release.ps1 -Version v2.19.7 -NotesFile ..\_work\release\notes2197.md -Publish
+```
+
+`Package-Release.ps1` runs four steps:
+
+1. **Build** with `Build-Windows.ps1` (skipped with `-SkipBuild`).
+2. **Pack** the two zips from `Build/` into `dist\`. The core zip skips
+   `resources.assets`, `FangzHD.save` and `FangzHD.save.bak` and counts the
+   remaining entries (a half-populated `Build/` folder fails instead of
+   producing a tiny release). Both zips use the `FangzHD/` prefix so they merge
+   on extraction, and are written under a temporary name and renamed only when
+   both are complete, so a failed run cannot leave a truncated zip where the
+   release assets are expected. The entries carry a fixed 1980-01-01 timestamp,
+   so re-packing the same `Build/` folder produces byte-identical zips and the
+   same SHA-256 every time.
+3. **Hash** both zips into `dist\SHA256SUMS.txt` and print the sizes. It refuses
+   to continue if `resources.assets` has reached 2^31 bytes (see
+   **Build output**).
+4. **Publish** (`-Publish` only): warn on a dirty tree, refuse if the tag
+   already exists, tag `v2.x.y-windows`, push the branch and the tag, run
+   `gh release create ... --title "Fangz HD v2.x.y - Windows 64-bit"
+   --notes-file <file> --latest`, then check that the repository reports the new
+   tag as latest and that both uploaded assets match the local sizes.
+
+The tag is created on the current branch tip after the zips are packed, so
+commit first; a dirty tree only produces a warning, and anything uncommitted
+will not be in the tag. The tag name is what the download section and the
+release notes refer to. `git` and `gh` are looked up on `PATH` and in their
+usual install folders, or pass `-Git` / `-Gh <path to the .exe>`.
+
+Manual fallback, if the script cannot run: pack the two zips as described above,
+print a SHA-256 for each, `git tag` the build, push the branch and tag, then
+
+```powershell
+gh release create v2.x.y-windows core.zip resources.zip `
+  --title "Fangz HD v2.x.y - Windows 64-bit" `
+  --notes-file notes.md --latest
+```
+
+`--latest` marks it as the release the Releases page opens on, so the download
+links in this README always match the newest build. Verify with
+`gh api repos/user35007/fangz-hd-unity-4.1.3/releases/latest --jq .tag_name`
+and compare both asset sizes with the local zips.
 
 ## Download a pre-built player
 

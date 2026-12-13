@@ -20,12 +20,16 @@
         .\Build-Windows.ps1 -OpenEditor
 #>
 param(
-    [string]$ProjectPath = $PSScriptRoot,
+    [string]$ProjectPath = '',
     [string]$Unity       = '',
     [switch]$OpenEditor
 )
 
 $ErrorActionPreference = 'Stop'
+
+# $PSScriptRoot is empty while -File bindings are evaluated, so default late.
+if (-not $ProjectPath) { $ProjectPath = $PSScriptRoot }
+if (-not $ProjectPath) { $ProjectPath = (Get-Location).Path }
 
 function Find-Unity {
     param([string]$Preferred)

@@ -225,9 +225,20 @@ on now; **wishlist** items are agreed but not started.
   the exe's icon resources after every build, since Unity 4.5 has no player
   icon setting. Verified through `SHGetFileInfo` and the running window's
   class icon.
-- [ ] **Release automation.** Checked-in `package-release.ps1` that builds,
-  packs, hashes and creates the GitHub release; assert `resources.assets`
-  stays below 2^31 bytes.
+- [x] **Release automation.** `Package-Release.ps1` is the checked-in flow: it
+  builds through `Build-Windows.ps1` (or `-SkipBuild`), packs the two zips into
+  `dist\`, writes `SHA256SUMS.txt`, and with `-Publish` tags the branch, pushes
+  the branch and tag, creates the release as latest and checks that the
+  repository reports that tag and that both uploaded assets match the local
+  sizes. It refuses to pack if `resources.assets` is at or over 2^31 bytes, and
+  refuses to publish if the tag already exists. The zips are written under a
+  temporary name and renamed only when both are complete, and their entries
+  carry a fixed 1980 timestamp, so re-packing the same `Build/` folder produces
+  byte-identical zips and the same SHA-256. Verified against the shipped v2.19.6
+  build: 102 core entries (101 files plus `FangzHD/README.md`), 135,849,578 and
+  528,003,658 bytes, both zips extracting into a working `FangzHD/` tree, two
+  consecutive packs hashing identically, and the bad-version, missing-notes and
+  half-built-folder guards all stopping with a clear message.
 - [x] Add the new release assets/notes flow to the README. **Publishing a
   release** under Building documents the two zips and their top-level
   `FangzHD/` merge, the 2^31-byte check, SHA-256 sums, the tag, and the
