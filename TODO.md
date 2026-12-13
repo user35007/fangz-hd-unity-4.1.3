@@ -23,9 +23,12 @@ on now; **wishlist** items are agreed but not started.
   Verified in the built player: every row cycles from the keyboard and mouse,
   the page redraws after a resize, and a windowed 1024x768 choice came back
   windowed on the next launch.
-- [ ] **Controller glyphs (wishlist).**
-  Show A/X/LB/RB prompts instead of the touch buttons while a pad is active;
-  hide the mouse cursor during gameplay.
+- [x] ~~**Controller glyphs.**~~ Dropped: the touch wheel and buttons are hidden
+  on desktop now, so there is nothing to replace with A/X/LB/RB prompts. The pad
+  is fully usable without on-screen prompts.
+- [ ] **Hide the mouse cursor during gameplay (wishlist).** It is still drawn
+  over a level even though the pad or keyboard is driving. Small, independent
+  of the touch HUD.
 
 ## UI & text
 
