@@ -210,8 +210,16 @@ if (-not $ghExe) { Fail "GitHub CLI not found (looked for '$Gh'). Pass -Gh <path
 
 function Invoke-Git {
     param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Arguments)
-    & $git @Arguments
-    if ($LASTEXITCODE -ne 0) { Fail ("git {0} failed." -f ($Arguments -join ' ')) }
+    # git writes its push progress to stderr. Capture both streams while
+    # non-terminating errors are allowed, then echo them, so the run does not
+    # abort or leave an error record behind.
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $output = & $git @Arguments 2>&1
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $previous
+    $output | ForEach-Object { Write-Host $_ }
+    if ($code -ne 0) { Fail ("git {0} failed." -f ($Arguments -join ' ')) }
 }
 
 Push-Location $ProjectPath
@@ -229,12 +237,8 @@ try {
 
     Write-Host "[4/4] Tagging $Version on $branch and pushing..."
     Invoke-Git tag $Version
-    # git writes push progress to stderr; keep it visible without aborting.
-    $previous = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
     Invoke-Git push origin $branch
     Invoke-Git push origin $Version
-    $ErrorActionPreference = $previous
 } finally {
     Pop-Location
 }
@@ -267,3 +271,4 @@ foreach ($asset in $assets) {
     }
 }
 Write-Host "Published $Version as latest: https://github.com/$repo/releases/tag/$Version"
+exit 0
