@@ -94,6 +94,10 @@ Each area also has a **Survival** variant, unlocked from the main menu once you
 reach it in the campaign. Survival throws endless waves at you and keeps a high
 score per area.
 
+Clearing Castle does not take the campaign map away: every area stays
+selectable for a replay, and the Back/Forward arrows still lead to the menu and
+on to the warehouse.
+
 ## Controls
 
 ### Keyboard and mouse

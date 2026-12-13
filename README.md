@@ -342,6 +342,15 @@ the story movies.
    never reach Windows at all. Either turn off the driver's palm-check option,
    or attack with `Space` (or `,`), which keeps both hands on the keyboard.
 
+20. **Campaign completion** - `MaxLevelUnlocked` counts the next level to
+   play, so clearing the final area (Castle) leaves it at 10, one past the last
+   selector. The map read that value straight into the level-name table and the
+   selector/lock arrays, threw an `IndexOutOfRangeException` while enabling,
+   and never reached the code that wires the Back/Forward arrows. It now clamps
+   the value wherever it indexes those arrays or asks for a level name. A
+   finished campaign opens on Castle with every lock gone; both arrows still
+   work, any level can be replayed, and Forward still leads on to the warehouse.
+
 `ProjectSettings/ProjectVersion.txt` now records `4.5.4f1`.
 
 ## Cheat codes

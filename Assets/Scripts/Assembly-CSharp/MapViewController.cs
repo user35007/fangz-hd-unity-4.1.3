@@ -16,6 +16,20 @@ public class MapViewController : Entity
 
 	public UISprite MapTitle;
 
+	// MaxLevelUnlocked counts the first level that is still locked, so it is
+	// one past the last level once the campaign is finished. Clamp it wherever
+	// an array index or a level name is needed; the map must keep working after
+	// the last level, not throw and leave the arrows unwired.
+	private int UnlockedCount()
+	{
+		return Mathf.Clamp(DataManager.Instance.MaxLevelUnlocked, 0, LevelLocks.Length);
+	}
+
+	private int SelectedLevelIndex()
+	{
+		return Mathf.Clamp(DataManager.Instance.MaxLevelUnlocked, 0, LevelSelectors.Length - 1);
+	}
+
 	private GameObject[] mPanels;
 
 	private Animation[] mLocksAnimation;
@@ -42,11 +56,12 @@ public class MapViewController : Entity
 			}
 			if (DataManager.Instance.MaxLevelUnlocked >= 0)
 			{
-				for (int j = 0; j < DataManager.Instance.MaxLevelUnlocked; j++)
+				int unlocked = UnlockedCount();
+				for (int j = 0; j < unlocked; j++)
 				{
 					LevelLocks[j].GetComponent<UIPanel>().alpha = 0f;
 				}
-				for (int k = DataManager.Instance.MaxLevelUnlocked; k < LevelLocks.Length; k++)
+				for (int k = unlocked; k < LevelLocks.Length; k++)
 				{
 					LevelLocks[k].SetActive(true);
 					LevelLocks[k].GetComponent<UIPanel>().alpha = 1f;
@@ -58,7 +73,7 @@ public class MapViewController : Entity
 				mLocksAnimation[l] = LevelLocks[l].GetComponentInChildren<Animation>();
 			}
 			mLastTimeClicked = new float[LevelLocks.Length];
-			ChangeLabel(LevelName, DataManager.Instance.GetLevelName(DataManager.Instance.MaxLevelUnlocked));
+			ChangeLabel(LevelName, DataManager.Instance.GetLevelName(SelectedLevelIndex()));
 			UIEventListener uIEventListener2 = UIEventListener.Get(BackButton);
 			uIEventListener2.onClick = (UIEventListener.VoidDelegate)Delegate.Combine(uIEventListener2.onClick, new UIEventListener.VoidDelegate(BackButtonClick));
 			UIEventListener uIEventListener3 = UIEventListener.Get(ForwardButton);
@@ -83,9 +98,10 @@ public class MapViewController : Entity
 
 	private IEnumerator SelectAndUnlock()
 	{
+		int next = SelectedLevelIndex();
 		for (int i = 0; i < mPanels.Length; i++)
 		{
-			if (i != DataManager.Instance.MaxLevelUnlocked && mPanels[i].GetComponent<UIPanel>().alpha > 0f)
+			if (i != next && mPanels[i].GetComponent<UIPanel>().alpha > 0f)
 			{
 				UIFadeOutPanel fop = mPanels[i].GetComponent<UIFadeOutPanel>();
 				if (fop == null)
@@ -99,32 +115,38 @@ public class MapViewController : Entity
 				}
 			}
 		}
-		DataManager.Instance.LastLevelPlayed = DataManager.Instance.MaxLevelUnlocked;
+		DataManager.Instance.LastLevelPlayed = next;
 		DataManager.Instance.LastSubLevelPlayed = 0;
 		DataManager.Instance.LastCheckPoint = 0;
-		UIFadeOutPanel fop2 = mPanels[DataManager.Instance.MaxLevelUnlocked].GetComponent<UIFadeOutPanel>();
+		UIFadeOutPanel fop2 = mPanels[next].GetComponent<UIFadeOutPanel>();
 		if (fop2 != null)
 		{
 			NGUITools.Destroy(fop2);
 		}
-		UIFadeInPanel fip2 = mPanels[DataManager.Instance.MaxLevelUnlocked].GetComponent<UIFadeInPanel>();
+		UIFadeInPanel fip2 = mPanels[next].GetComponent<UIFadeInPanel>();
 		if (fip2 == null)
 		{
-			mPanels[DataManager.Instance.MaxLevelUnlocked].AddComponent<UIFadeInPanel>();
+			mPanels[next].AddComponent<UIFadeInPanel>();
 		}
 		yield return new WaitForSeconds(0.2f);
-		mLocksAnimation[DataManager.Instance.MaxLevelUnlocked].Play("Lock open");
-		AudioController.Play("Lock open");
-		yield return new WaitForSeconds(0.5f);
-		UIFadeInPanel fipLock = LevelLocks[DataManager.Instance.MaxLevelUnlocked].GetComponent<UIFadeInPanel>();
-		if (fipLock != null)
+		// Once the campaign is finished every lock has already been hidden,
+		// so there is no new lock to open. The level itself is still selected
+		// and shown above, which keeps the map usable for replays.
+		if (DataManager.Instance.MaxLevelUnlocked < mLocksAnimation.Length)
 		{
-			NGUITools.Destroy(fipLock);
-		}
-		UIFadeOutPanel fopLock = LevelLocks[DataManager.Instance.MaxLevelUnlocked].GetComponent<UIFadeOutPanel>();
-		if (fopLock == null)
-		{
-			LevelLocks[DataManager.Instance.MaxLevelUnlocked].AddComponent<UIFadeOutPanel>();
+			mLocksAnimation[next].Play("Lock open");
+			AudioController.Play("Lock open");
+			yield return new WaitForSeconds(0.5f);
+			UIFadeInPanel fipLock = LevelLocks[next].GetComponent<UIFadeInPanel>();
+			if (fipLock != null)
+			{
+				NGUITools.Destroy(fipLock);
+			}
+			UIFadeOutPanel fopLock = LevelLocks[next].GetComponent<UIFadeOutPanel>();
+			if (fopLock == null)
+			{
+				LevelLocks[next].AddComponent<UIFadeOutPanel>();
+			}
 		}
 	}
 

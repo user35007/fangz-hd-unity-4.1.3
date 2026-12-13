@@ -154,6 +154,18 @@ on now; **wishlist** items are agreed but not started.
   crossed to the more triangle and **A** twice changed NORMAL -> HARD ->
   INSANE; Left crossed back and **A** made HARD; Up reached the back arrow,
   Right the forward arrow, and **A** opened CONTROLS.
+- [x] **Campaign map after the last area.**
+  `MaxLevelUnlocked` is one past the last level once Castle is cleared, and
+  `MapViewController.OnEnable` used it directly as a level-name and array
+  index. The resulting `IndexOutOfRangeException` aborted OnEnable before the
+  Back/Forward arrow handlers were attached, so the finished campaign screen
+  could not be left. The map now clamps that value at every index and at the
+  level-name lookup; when no lock is left it skips the lock-open animation but
+  still selects and shows the last level. Verified with a profile saved at
+  MLU=10 on the `-paddiag -padcmd` driver: the map opened on Castle with all
+  locks gone and no exception, Left lit Back and **A** returned to the main
+  menu, Right lit Forward and **A** opened the warehouse. MLU=2 and MLU=9
+  profiles still opened on their next level and reached the warehouse.
 - [x] **Rumble.** `PadRumble` calls XInput's `XInputSetState` (loaded at
   runtime from `xinput1_3.dll`, `xinput1_4.dll` or `xinput9_1_0.dll`, since
   Unity 4.5 has no vibration API). Every hit Frank actually takes pulses both
