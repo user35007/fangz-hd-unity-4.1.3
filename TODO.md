@@ -131,7 +131,14 @@ on now; **wishlist** items are agreed but not started.
   Unity 4.5 has no vibration API). Every hit Frank actually takes pulses both
   motors for about a quarter of a second, a little stronger and longer for
   bigger bites. Invincibility absorbs the hit before it lands, so no rumble.
-- [ ] **Hot-plug / reconnect.** Fall back to keyboard when no pad is present.
+- [x] ~~**Hot-plug / reconnect.**~~ Not needed: the keyboard and mouse path is
+  unconditional and the pad is additive, so there was never anything to fall
+  back to. `KeyBindings.IsHeld/IsDown` test the key table and the pad table
+  independently, and `Player.Update` only lets the stick take over when
+  `|axis| > 0.3`, so a missing or resting pad (axes read 0) leaves the keyboard
+  driving. Rumble is the one pad-only path and cannot stick: every pulse ends
+  with `Apply(0)` across all four XInput slots, and a disconnected slot just
+  returns `ERROR_DEVICE_NOT_CONNECTED`.
 
 ## Cheats
 
