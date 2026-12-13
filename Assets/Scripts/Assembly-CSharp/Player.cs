@@ -3625,9 +3625,20 @@ public class Player : Actor
 		PadRumble.Update();
 		bool pauseOpen = Time.timeScale < 0.01f;
 		bool deathOpen = mInGameGUIViewController != null && mInGameGUIViewController.DeathMenu != null && mInGameGUIViewController.DeathMenu.activeSelf;
-		bool dialogOpen = UICamera.ActiveDialog() != null;
+		MonoBehaviour dialog = UICamera.ActiveDialog();
+		bool dialogOpen = dialog != null;
 		bool menuOpen = pauseOpen || deathOpen || dialogOpen;
 		UICamera.gamepadMenuMode = menuOpen;
+		// Tap the attack key to advance a dialog or a level objective, hold it to
+		// skip the rest of a conversation. Skipped while the pause menu is up.
+		if (dialogOpen && !pauseOpen && !deathOpen)
+		{
+			DialogSkip.Update(dialog);
+		}
+		else
+		{
+			DialogSkip.Reset();
+		}
 		// Clicks that land on a menu, a dialog or the death screen belong to the
 		// UI. Drop them, including one that closed the menu on this very frame,
 		// so resuming never also swings or jumps.

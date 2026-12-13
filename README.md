@@ -513,7 +513,12 @@ Two known, harmless export artifacts remain:
   along the street, Up/Down (W/S) between the sidewalk and the road, and
   diagonals combine. **`,`** or **Space** (or the left mouse button) attacks,
   **`.`** (or the right mouse button) jumps and **`/`** changes weapon.
-  **Escape** opens and closes the pause menu.
+  **Escape** opens and closes the pause menu. When a dialog is up, the attack
+  key shows the next line on release - exactly like clicking the box - and
+  holding it for about half a second skips the rest of a conversation, which is
+  what the SKIP word does. A key that was already held when the box appeared is
+  ignored until it is released, so attacking as a conversation starts cannot
+  skip it. The level's objective card takes one tap per page.
 * **Controls (Xbox 360 pad):** left stick or D-pad walks (8 directions),
   **A** jumps, **X** or **B** attacks, **LB/RB** change weapon, **Start**
   (or Back) pauses and backs out of menus; on the pause menu **B** also
@@ -522,7 +527,9 @@ Two known, harmless export artifacts remain:
   Back/Forward arrows on the level map and warehouse screens. In the warehouse
   the store list scrolls one card per up/down press and follows the focus, in
   both directions; cards you cannot buy yet still highlight so the list can be
-  scrolled all the way to the bottom. Text boxes advance with **A**. When Frank
+  scrolled all the way to the bottom. Text boxes advance with **A**. **X** also
+  advances a line and holding it skips a conversation, while **B** skips one at
+  once. When Frank
   is hit the pad rumbles, harder for bigger bites.
 * Gamepad support was added for the desktop build: the pad is read through
   `Input.GetAxis` / `Input.GetKey` and drives the same `DirectionWheel` and

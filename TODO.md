@@ -256,7 +256,21 @@ on now; **wishlist** items are agreed but not started.
 
 ## Smaller gameplay QoL
 
-- [ ] Dialog auto-advance / hold-to-skip.
+- [x] **Dialog auto-advance / hold-to-skip.** A box now takes the attack key:
+  a press and release shows the next line, exactly like clicking the box, and
+  holding it for 0.6 s ends a conversation through the same `DialogBox.OnSkip`
+  the SKIP word uses. The level's objective card is a `MessageBox` with no SKIP
+  of its own, so it only takes the tap, one page per press. The key is read by
+  `DialogSkip.Update`, called from `Player.Update` while a box is up, so the
+  normal attack code never sees it (the box makes the frame return early):
+  verified on the level-4 objective card, where the dismissing tap left the
+  ammo at 50/50 and the next tap fired. A press that was already down when the
+  box appeared is ignored until it is released - checked by holding attack
+  right through the level-4 load, which left the card up after release; the
+  first fresh tap then closed it without firing. Mouse clicks, A and B keep
+  their old behaviour. The subway's HipHops conversation sits at the end of
+  the level and was not reached in testing, so the hold path was checked
+  against `OnSkip` itself rather than a live conversation.
 - [ ] Level map shows which levels are completed.
 - [x] ~~"Continue" shortcut on the title screen.~~ Not needed: the campaign map
   already opens on your furthest unlocked level and keeps the current sub-level.

@@ -105,7 +105,7 @@ score per area.
 | Jump | **.** (period) or **right mouse button** |
 | Change weapon | **/** (slash) |
 | Pause / back | **Esc** |
-| Advance or close a text box | **Space**, **Enter**, or click |
+| Advance or close a text box | **Space** or **,** (or click); hold to skip a conversation |
 | Menus | Mouse, or arrow keys and **Enter** |
 
 Holding a direction keeps Frank walking, including through an attack or a hit.
@@ -144,7 +144,7 @@ back through the pages.
 | Change weapon | **LB** or **RB** |
 | Pause / back | **Start** or **Back** |
 | Menus | Stick/D-pad to move, **A** to select |
-| Advance a text box | **A** |
+| Advance a text box | **A**, or tap **X**; hold **X** to skip a conversation |
 
 On the pause menu, **B** also resumes. During gameplay **B** stays attack. In the
 level map and warehouse, left and right jump straight to the Back/Forward
