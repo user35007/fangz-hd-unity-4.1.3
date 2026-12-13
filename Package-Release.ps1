@@ -13,9 +13,9 @@
     ceiling, and refuses to publish if the tag already exists.
 
     Usage:
-        .\Package-Release.ps1 -Version v2.19.7
-        .\Package-Release.ps1 -Version v2.19.7 -SkipBuild
-        .\Package-Release.ps1 -Version v2.19.7 -NotesFile notes.md -Publish
+        .\Package-Release.ps1 -Version v2.19.7-windows
+        .\Package-Release.ps1 -Version v2.19.7-windows -SkipBuild
+        .\Package-Release.ps1 -Version v2.19.7-windows -NotesFile notes.md -Publish
 
     -Publish tags and pushes the current branch, creates the GitHub release as
     the latest, and checks the uploaded asset sizes against the local ones.
@@ -79,7 +79,11 @@ function Find-Tool([string]$Name, [string]$Explicit, [string]$ExeName) {
 }
 
 if ($Version -notmatch '^v\d+\.\d+\.\d+(-[A-Za-z0-9]+)?$') {
-    Fail "Version must look like v2.19.7 (got '$Version')."
+    Fail "Version must look like v2.19.7 or v2.19.7-windows (got '$Version')."
+}
+# Every player release is tagged v2.x.y-windows; accept the bare number too.
+if ($Version -notmatch '-') {
+    $Version = "$Version-windows"
 }
 if (-not (Test-Path $ProjectPath)) {
     Fail "Project not found: $ProjectPath"

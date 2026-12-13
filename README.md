@@ -90,13 +90,13 @@ The flow used for the published builds, all in `Package-Release.ps1`:
 
 ```powershell
 # build, pack, hash - no tag, no upload
-.\Package-Release.ps1 -Version v2.19.7
+.\Package-Release.ps1 -Version v2.19.7-windows
 
 # reuse the current Build\ folder (no 7-minute rebuild)
-.\Package-Release.ps1 -Version v2.19.7 -SkipBuild
+.\Package-Release.ps1 -Version v2.19.7-windows -SkipBuild
 
 # build, pack, hash, tag, push, create the release as latest, verify it
-.\Package-Release.ps1 -Version v2.19.7 -NotesFile ..\_work\release\notes2197.md -Publish
+.\Package-Release.ps1 -Version v2.19.7-windows -NotesFile ..\_work\release\notes2197.md -Publish
 ```
 
 `Package-Release.ps1` runs four steps:
@@ -115,7 +115,8 @@ The flow used for the published builds, all in `Package-Release.ps1`:
    to continue if `resources.assets` has reached 2^31 bytes (see
    **Build output**).
 4. **Publish** (`-Publish` only): warn on a dirty tree, refuse if the tag
-   already exists, tag `v2.x.y-windows`, push the branch and the tag, run
+   already exists, tag `v2.x.y-windows` (a bare `-Version v2.19.7` is accepted
+   and gets that suffix), push the branch and the tag, run
    `gh release create ... --title "Fangz HD v2.x.y - Windows 64-bit"
    --notes-file <file> --latest`, then check that the repository reports the new
    tag as latest and that both uploaded assets match the local sizes.
