@@ -2,12 +2,14 @@
 <#
     Package-Release.ps1  -  Build, pack, hash and (optionally) publish Fangz HD.
 
-    Two zips are written to dist\:
+    Two player zips and the save editor are written to dist\:
         FangzHD_Win64_core.zip       everything except the big resources bundle
         FangzHD_Win64_resources.zip  FangzHD_Data\resources.assets alone
+        FangzHD_SaveEditor.zip       the standalone profile editor
 
-    Both use the FangzHD\ prefix, so extracting one over the other gives a
-    complete player. SHA256SUMS.txt is written next to them.
+    The player zips use the FangzHD\ prefix, so extracting one over the other
+    gives a complete player. The editor zip has its own FangzHD_SaveEditor\
+    folder. SHA256SUMS.txt is written next to them.
 
     The script refuses to pack if resources.assets has reached the 2^31-byte
     ceiling, and refuses to publish if the tag already exists.
@@ -94,6 +96,9 @@ if (-not $OutDir)   { $OutDir   = Join-Path $ProjectPath 'dist' }
 $exe  = Join-Path $BuildDir 'FangzHD.exe'
 $data = Join-Path $BuildDir 'FangzHD_Data'
 $guide = Join-Path $ProjectPath 'GAME_README.md'
+$editorScript = Join-Path $ProjectPath 'Build-SaveEditor.ps1'
+$editorExe    = Join-Path $ProjectPath 'Tools\SaveEditor\bin\FangzHD.SaveEditor.exe'
+$editorGuide  = Join-Path $ProjectPath 'Tools\SaveEditor\README.md'
 
 # ---------------------------------------------------------------- build
 if (-not $SkipBuild) {
@@ -106,9 +111,18 @@ if (-not $SkipBuild) {
     Write-Host '[1/4] Build skipped (-SkipBuild).'
 }
 
+# The editor is small and independent of the Unity build, so it is always
+# rebuilt; a release must never carry a stale or missing tool.
+if (-not (Test-Path $editorScript)) { Fail "Missing Build-SaveEditor.ps1" }
+Write-Host '      Building the save editor...'
+& $editorScript -ProjectPath $ProjectPath
+if (-not $?) { Fail 'Build-SaveEditor.ps1 failed.' }
+
 if (-not (Test-Path $exe)) { Fail "No player at $exe" }
 if (-not (Test-Path $data)) { Fail "No data folder at $data" }
 if (-not (Test-Path $guide)) { Fail "Missing GAME_README.md" }
+if (-not (Test-Path $editorExe)) { Fail "No save editor at $editorExe" }
+if (-not (Test-Path $editorGuide)) { Fail "Missing Tools\SaveEditor\README.md" }
 
 $resources = Join-Path $data 'resources.assets'
 if (-not (Test-Path $resources)) { Fail "Missing $resources" }
@@ -127,9 +141,11 @@ if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir | Out
 
 $coreZip = Join-Path $OutDir 'FangzHD_Win64_core.zip'
 $resZip  = Join-Path $OutDir 'FangzHD_Win64_resources.zip'
+$editorZip = Join-Path $OutDir 'FangzHD_SaveEditor.zip'
 $coreTmp = "$coreZip.tmp"
 $resTmp  = "$resZip.tmp"
-foreach ($p in @($coreZip, $resZip, $coreTmp, $resTmp)) {
+$editorTmp = "$editorZip.tmp"
+foreach ($p in @($coreZip, $resZip, $editorZip, $coreTmp, $resTmp, $editorTmp)) {
     if (Test-Path $p) { Remove-Item $p -Force }
 }
 
@@ -174,14 +190,23 @@ try {
     $zip.Dispose()
 }
 
-# Only publish names the zips carry once both are complete, so a failed run can
-# never leave a truncated zip sitting where the release assets are expected.
+$zip = [IO.Compression.ZipFile]::Open($editorTmp, 'Create')
+try {
+    Add-ZipFile $zip $editorExe 'FangzHD_SaveEditor/FangzHD.SaveEditor.exe'
+    Add-ZipFile $zip $editorGuide 'FangzHD_SaveEditor/README.md'
+} finally {
+    $zip.Dispose()
+}
+
+# Only publish names the zips carry once every zip is complete, so a failed run
+# can never leave a truncated zip sitting where release assets are expected.
 Move-Item -Path $coreTmp -Destination $coreZip -Force
 Move-Item -Path $resTmp  -Destination $resZip  -Force
+Move-Item -Path $editorTmp -Destination $editorZip -Force
 
 # ---------------------------------------------------------------- hash
 Write-Host '[3/4] Hashing...'
-$sums = foreach ($z in @($coreZip, $resZip)) {
+$sums = foreach ($z in @($coreZip, $resZip, $editorZip)) {
     $hash = (Get-FileHash $z -Algorithm SHA256).Hash
     $name = Split-Path $z -Leaf
     $size = (Get-Item $z).Length
@@ -245,7 +270,7 @@ try {
 
 Write-Host '      Creating the release...'
 $title = 'Fangz HD {0} - Windows 64-bit' -f ($Version -replace '-windows$', '')
-& $ghExe release create $Version $coreZip $resZip `
+& $ghExe release create $Version $coreZip $resZip $editorZip `
     --title $title `
     --notes-file $NotesFile --latest
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed.' }
@@ -260,8 +285,8 @@ if (-not $remote -or $remote.tag_name -ne $Version) {
     Fail "Could not read back release $Version from $repo."
 }
 $assets = @($remote.assets)
-if ($assets.Count -ne 2) {
-    Fail ("Release $Version has {0} assets; expected 2." -f $assets.Count)
+if ($assets.Count -ne 3) {
+    Fail ("Release $Version has {0} assets; expected 3." -f $assets.Count)
 }
 foreach ($asset in $assets) {
     $local = Join-Path $OutDir $asset.name

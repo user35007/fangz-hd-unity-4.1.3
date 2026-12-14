@@ -71,13 +71,29 @@ the loaded working set is large.
 
 The build takes about 7 minutes on a modern machine (after the first import).
 
+### Building the save editor
+
+`Tools\SaveEditor` is a separate WinForms program that edits
+`FangzHD_Data\FangzHD.save`. It is not part of the Unity project and does not
+touch the player build:
+
+```powershell
+.\Build-SaveEditor.ps1
+.\Build-SaveEditor.ps1 -Test -TestSave .\Build\FangzHD_Data\FangzHD.save
+```
+
+The first form writes `Tools\SaveEditor\bin\FangzHD.SaveEditor.exe` (ignored by
+git, ~625 KB); `-Test` also compiles and runs the 19 headless save checks
+against the given profile. See `Tools/SaveEditor/README.md` for what the editor
+changes and how it keeps the file loadable.
+
 ### Publishing a release
 
 Every published build is a tag on the
 [Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases) page,
-for example `v2.19.4-windows`, with two assets. Both unpack into the same
-top-level `FangzHD/` folder, so extracting one over the other gives a complete
-player:
+for example `v2.19.4-windows`, with three assets. The two player zips unpack
+into the same top-level `FangzHD/` folder, so extracting one over the other
+gives a complete player:
 
 * `FangzHD_Win64_core.zip` — `FangzHD.exe`, `FangzHD_Data/` without the big
   bundle, the level scenes, the movies, and `FangzHD/README.md` (from
@@ -85,6 +101,9 @@ player:
 * `FangzHD_Win64_resources.zip` — `FangzHD_Data/resources.assets`. This is the
   only file left out of the core zip because it is far larger than GitHub's
   per-asset limit.
+* `FangzHD_SaveEditor.zip` — the standalone profile editor
+  (`FangzHD_SaveEditor/FangzHD.SaveEditor.exe` and its README). It is not part
+  of the player and needs no other files.
 
 The flow used for the published builds, all in `Package-Release.ps1`:
 
@@ -101,25 +120,27 @@ The flow used for the published builds, all in `Package-Release.ps1`:
 
 `Package-Release.ps1` runs four steps:
 
-1. **Build** with `Build-Windows.ps1` (skipped with `-SkipBuild`).
-2. **Pack** the two zips from `Build/` into `dist\`. The core zip skips
+1. **Build** with `Build-Windows.ps1` (skipped with `-SkipBuild`), then always
+   rebuild the save editor with `Build-SaveEditor.ps1` so a release can never
+   carry a stale tool.
+2. **Pack** the three zips from `Build/` into `dist\`. The core zip skips
    `resources.assets`, `FangzHD.save` and `FangzHD.save.bak` and counts the
    remaining entries (a half-populated `Build/` folder fails instead of
-   producing a tiny release). Both zips use the `FangzHD/` prefix so they merge
-   on extraction, and are written under a temporary name and renamed only when
-   both are complete, so a failed run cannot leave a truncated zip where the
-   release assets are expected. The entries carry a fixed 1980-01-01 timestamp,
-   so re-packing the same `Build/` folder produces byte-identical zips and the
-   same SHA-256 every time.
-3. **Hash** both zips into `dist\SHA256SUMS.txt` and print the sizes. It refuses
-   to continue if `resources.assets` has reached 2^31 bytes (see
+   producing a tiny release). Both player zips use the `FangzHD/` prefix so
+   they merge on extraction; the editor zip uses `FangzHD_SaveEditor/`. All
+   are written under a temporary name and renamed only when complete, so a
+   failed run cannot leave a truncated zip where the release assets are
+   expected. The entries carry a fixed 1980-01-01 timestamp, so re-packing the
+   same inputs produces byte-identical zips and the same SHA-256 every time.
+3. **Hash** all three zips into `dist\SHA256SUMS.txt` and print the sizes. It
+   refuses to continue if `resources.assets` has reached 2^31 bytes (see
    **Build output**).
 4. **Publish** (`-Publish` only): warn on a dirty tree, refuse if the tag
    already exists, tag `v2.x.y-windows` (a bare `-Version v2.19.7` is accepted
    and gets that suffix), push the branch and the tag, run
    `gh release create ... --title "Fangz HD v2.x.y - Windows 64-bit"
    --notes-file <file> --latest`, then check that the repository reports the new
-   tag as latest and that both uploaded assets match the local sizes.
+   tag as latest and that all three uploaded assets match the local sizes.
 
 The tag is created on the current branch tip after the zips are packed, so
 commit first; a dirty tree only produces a warning, and anything uncommitted
@@ -131,7 +152,7 @@ Manual fallback, if the script cannot run: pack the two zips as described above,
 print a SHA-256 for each, `git tag` the build, push the branch and tag, then
 
 ```powershell
-gh release create v2.x.y-windows core.zip resources.zip `
+gh release create v2.x.y-windows core.zip resources.zip editor.zip `
   --title "Fangz HD v2.x.y - Windows 64-bit" `
   --notes-file notes.md --latest
 ```
@@ -145,8 +166,8 @@ and compare both asset sizes with the local zips.
 
 A compiled 64-bit Windows player is available on the
 **[Releases](https://github.com/user35007/fangz-hd-unity-4.1.3/releases)** page
-(`v2.19.6-windows`). Download both zip files and extract them into the same
-folder; both contain the top-level `FangzHD/` directory. Then run
+(`v2.19.10-windows`). Download both player zip files and extract them into the
+same folder; both contain the top-level `FangzHD/` directory. Then run
 `FangzHD\FangzHD.exe` (Windows SmartScreen may warn about the unsigned
 executable).
 
@@ -154,6 +175,8 @@ executable).
   level scenes, the intro/ending movies and the player's guide
   (`FangzHD\README.md`, from `GAME_README.md`).
 * `FangzHD_Win64_resources.zip` â€“ the ~2 GB `resources.assets` bundle.
+* `FangzHD_SaveEditor.zip` â€“ optional standalone profile editor. It works with
+  the profile in `FangzHD\FangzHD_Data\FangzHD.save`; see its own README.
 
 ## What was changed for the Windows port
 
@@ -436,6 +459,12 @@ Two known, harmless export artifacts remain:
   (`Script attached to 'GameDrawManager' ... is missing`).
 * 4,384 of 23,463 MonoBehaviour blocks have a 0-byte payload in the original
   data (mostly DLL-based components). They are genuinely empty, not data loss.
+* Save editor: the engine passes all 19 headless checks against the shipped
+  261-line profile (exact round-trip, int/float/string edits, inventory
+  add/delete, untouched raw text, checksum detection and repair). The window
+  was driven end to end on a copy of that profile: Strength 0 -> 10 was saved,
+  the timestamped backup was byte-identical to the original, and a separate
+  Python `hashlib` validator confirmed all 87 values and their checksums.
 
 ## Runtime behaviour on desktop
 
@@ -584,6 +613,10 @@ Two known, harmless export artifacts remain:
   plus `intro.ogv`, `end.ogv`, the Ogg Theora versions the desktop player uses.
 * `ProjectSettings/` â€” reconstructed project settings, including the scene
   list, `Game Whizzes` / `Fangz HD` names and the 4.5 player settings.
+* `Tools/SaveEditor/` â€” the standalone `FangzHD.save` editor, with its own
+  README and headless checks. `Build-SaveEditor.ps1` compiles it with the
+  in-box .NET Framework compiler; `Package-Release.ps1` packs it as the third
+  release asset.
 
 ## How this was produced (for reproducibility)
 

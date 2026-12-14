@@ -269,6 +269,16 @@ on now; **wishlist** items are agreed but not started.
 
 ## Build & release
 
+- [x] **Standalone save editor.** `Tools/SaveEditor` is a separate C# WinForms
+  program for `FangzHD_Data\FangzHD.save`, built by `Build-SaveEditor.ps1` with
+  the in-box .NET Framework compiler. It preserves the file's per-value
+  checksums and key indices, writes untouched lines back byte for byte, keeps
+  its own timestamped backups and never touches the game's `.bak`. Tabs for
+  player, weapons, scores, achievements, settings and read-only raw data.
+  `Package-Release.ps1` builds and packs it as `FangzHD_SaveEditor.zip`, the
+  third release asset. 19 headless checks pass; a Strength 0 -> 10 save was
+  validated with an independent Python `hashlib` verifier.
+
 - [x] **Give the player a fitting icon.** `Tools/Icon/FangzHD.ico` is composed
   from the `fangz` wordmark in the main menu atlas (`Build/icon.png` has a
   black blob in its corner) and `Assets/Editor/PlayerIcon.cs` writes it into
@@ -276,12 +286,13 @@ on now; **wishlist** items are agreed but not started.
   icon setting. Verified through `SHGetFileInfo` and the running window's
   class icon.
 - [x] **Release automation.** `Package-Release.ps1` is the checked-in flow: it
-  builds through `Build-Windows.ps1` (or `-SkipBuild`), packs the two zips into
-  `dist\`, writes `SHA256SUMS.txt`, and with `-Publish` tags the branch, pushes
-  the branch and tag, creates the release as latest and checks that the
-  repository reports that tag and that both uploaded assets match the local
-  sizes. It refuses to pack if `resources.assets` is at or over 2^31 bytes, and
-  refuses to publish if the tag already exists. The zips are written under a
+  builds through `Build-Windows.ps1` (or `-SkipBuild`), rebuilds the save editor,
+  packs the two player zips and the editor zip into `dist\`, writes
+  `SHA256SUMS.txt`, and with `-Publish` tags the branch, pushes the branch and
+  tag, creates the release as latest and checks that the repository reports
+  that tag and that all three uploaded assets match the local sizes. It refuses
+  to pack if `resources.assets` is at or over 2^31 bytes, and refuses to publish
+  if the tag already exists. The zips are written under a
   temporary name and renamed only when both are complete, and their entries
   carry a fixed 1980 timestamp, so re-packing the same `Build/` folder produces
   byte-identical zips and the same SHA-256. Verified against the shipped v2.19.6
