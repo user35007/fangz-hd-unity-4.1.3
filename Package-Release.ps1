@@ -149,7 +149,7 @@ foreach ($p in @($coreZip, $resZip, $editorZip, $coreTmp, $resTmp, $editorTmp)) 
     if (Test-Path $p) { Remove-Item $p -Force }
 }
 
-$skip = @('resources.assets', 'FangzHD.save', 'FangzHD.save.bak')
+$skip = @('resources.assets', 'FangzHD.save', 'FangzHD.save.bak', 'output_log.txt')
 $files = @(Get-Item $exe)
 $files += @(Get-ChildItem $data -Recurse -File |
     Where-Object { $skip -notcontains $_.Name -and $_.Name -notlike 'uishot_*' -and $_.Name -notlike 'padshot_*' })

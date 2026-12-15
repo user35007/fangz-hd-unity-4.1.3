@@ -13,7 +13,9 @@ compiler that ships with Windows. There are no extra libraries to copy.
 
 A release build is published as `FangzHD_SaveEditor.zip` next to the two player
 zips on the Releases page. Unzip it anywhere and run
-`FangzHD_SaveEditor\FangzHD.SaveEditor.exe`.
+`FangzHD_SaveEditor\FangzHD.SaveEditor.exe`. When it is extracted beside the
+`FangzHD\` player folder it opens that player's profile automatically; otherwise
+use **File → Open** once.
 
 To build from the repository:
 
@@ -74,7 +76,12 @@ keeps loading:
 * Values are written to a temporary file and moved into place, so a failed
   save cannot leave a half-written profile.
 * The editor warns if the profile changed on disk after it was opened (for
-  example, because the game is still running). Close the game before saving.
+  example, because the game is still running). If a `FangzHD.exe` process is
+  running when an in-place save is requested, it asks before writing, because
+  the game keeps its own copy and would overwrite the edit on its next save.
+  Close the game before saving.
+* Grid edits are committed before the lists are read, so typing an ammo value
+  and clicking Save straight away keeps the typed value.
 * **Repair checksums** on the Raw data tab recomputes any checksum that no
   longer matches its value. The status bar and the header show how many values
   are valid, so a hand-edited or damaged profile can be fixed and then saved.

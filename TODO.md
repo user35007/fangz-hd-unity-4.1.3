@@ -26,9 +26,14 @@ on now; **wishlist** items are agreed but not started.
 - [x] ~~**Controller glyphs.**~~ Dropped: the touch wheel and buttons are hidden
   on desktop now, so there is nothing to replace with A/X/LB/RB prompts. The pad
   is fully usable without on-screen prompts.
-- [ ] **Hide the mouse cursor during gameplay (wishlist).** It is still drawn
-  over a level even though the pad or keyboard is driving. Small, independent
-  of the touch HUD.
+- [x] **Hide the mouse cursor during gameplay.**
+  `InGameGUIViewController` now sets `Screen.showCursor` every frame: the
+  pointer is hidden while a level is being played and brought back for the
+  pause menu (including the automatic focus-loss pause), an open dialog box
+  and the death screen. `OnDestroy` restores it as the level unloads, so the
+  title, map, warehouse and options keep their pointer. Verified in the
+  rebuilt player: the pointer was visible over the level's opening objective
+  card and disappeared as soon as the card was dismissed.
 
 ## UI & text
 
@@ -277,7 +282,10 @@ on now; **wishlist** items are agreed but not started.
   player, weapons, scores, achievements, settings and read-only raw data.
   `Package-Release.ps1` builds and packs it as `FangzHD_SaveEditor.zip`, the
   third release asset. 19 headless checks pass; a Strength 0 -> 10 save was
-  validated with an independent Python `hashlib` verifier.
+  validated with an independent Python `hashlib` verifier. When the zips are
+  extracted together it opens the player's profile automatically, warns before
+  overwriting while `FangzHD.exe` is running, and commits an in-progress grid
+  cell before saving so a typed ammo value is kept.
 
 - [x] **Give the player a fitting icon.** `Tools/Icon/FangzHD.ico` is composed
   from the `fangz` wordmark in the main menu atlas (`Build/icon.png` has a

@@ -1475,6 +1475,23 @@ namespace FangzHDSaveEditor
 				return false;
 			}
 
+			// A cell can still be in edit mode when the Save button is pressed;
+			// commit that text before the grids are read or it would be lost.
+			try
+			{
+				if (mOwnedGrid != null)
+				{
+					mOwnedGrid.Grid.EndEdit();
+				}
+				if (mEquippedGrid != null)
+				{
+					mEquippedGrid.Grid.EndEdit();
+				}
+			}
+			catch
+			{
+			}
+
 			List<OwnedSlot> owned;
 			List<int> equipped;
 			try
@@ -1535,6 +1552,15 @@ namespace FangzHDSaveEditor
 
 			if (File.Exists(target) && string.Equals(target, mProfile.FilePath, StringComparison.OrdinalIgnoreCase))
 			{
+				if (IsGameRunning())
+				{
+					if (MessageBox.Show(this,
+						"Fangz HD is running. The game keeps its own copy of the profile and may overwrite this file when it saves or exits.\n\nClose the game first, then save.\n\nSave anyway?",
+						AppTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+					{
+						return false;
+					}
+				}
 				FileInfo info = new FileInfo(target);
 				if (info.LastWriteTimeUtc != mLoadedWriteTimeUtc || info.Length != mLoadedLength)
 				{
@@ -1610,6 +1636,18 @@ namespace FangzHDSaveEditor
 				mHeaderStatus.Text = "Saved. Backup: " + Path.GetFileName(backup);
 			}
 			return true;
+		}
+
+		private static bool IsGameRunning()
+		{
+			try
+			{
+				return System.Diagnostics.Process.GetProcessesByName("FangzHD").Length > 0;
+			}
+			catch
+			{
+				return false;
+			}
 		}
 
 		private static string MakeBackup(string path)
@@ -2078,6 +2116,11 @@ namespace FangzHDSaveEditor
 			candidates.Add(Path.Combine(exeDir, "FangzHD.save"));
 			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\FangzHD_Data\FangzHD.save")));
 			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\..\FangzHD_Data\FangzHD.save")));
+			// The release zips extract to sibling folders, FangzHD\ and
+			// FangzHD_SaveEditor\, so look into the player folder next door.
+			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\FangzHD\FangzHD_Data\FangzHD.save")));
+			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\..\FangzHD\FangzHD_Data\FangzHD.save")));
+			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\..\..\FangzHD\FangzHD_Data\FangzHD.save")));
 			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\..\Build\FangzHD_Data\FangzHD.save")));
 			candidates.Add(Path.GetFullPath(Path.Combine(exeDir, @"..\..\..\Build\FangzHD_Data\FangzHD.save")));
 			string user = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);

@@ -605,6 +605,7 @@ public class InGameGUIViewController : Entity
 		// Keep the hidden touch HUD hidden even after the game re-enables every
 		// collider (dialogs, cinematics, pause/resume).
 		HudControls.Enforce();
+		UpdateDesktopCursor();
 		if (PadMenuButton.Pressed())
 		{
 			Collider component = mPauseButton.GetComponent<Collider>();
@@ -612,6 +613,45 @@ public class InGameGUIViewController : Entity
 			{
 				PauseButtonOnClick(base.gameObject);
 			}
+		}
+	}
+
+	// A desktop player moves Frank with the keyboard or pad, so the OS pointer
+	// has nothing to point at during a level. It is only brought back where a
+	// mouse can actually be used: a dialog, the pause menu (Time.timeScale is
+	// 0 while it is up, including a focus-loss pause) and the death screens.
+	private void UpdateDesktopCursor()
+	{
+		if (Application.platform != RuntimePlatform.WindowsPlayer)
+		{
+			return;
+		}
+		bool show = Time.timeScale <= 0f;
+		if (DeathMenu != null && DeathMenu.activeSelf)
+		{
+			show = true;
+		}
+		if (!show && mDialogBoxes != null)
+		{
+			for (int i = 0; i < mDialogBoxes.Length; i++)
+			{
+				if (mDialogBoxes[i] != null && mDialogBoxes[i].activeSelf)
+				{
+					show = true;
+					break;
+				}
+			}
+		}
+		Screen.showCursor = show;
+	}
+
+	// Leaving the level destroys this object; make sure the pointer is back for
+	// the main menu, bindings and options pages.
+	private void OnDestroy()
+	{
+		if (Application.platform == RuntimePlatform.WindowsPlayer)
+		{
+			Screen.showCursor = true;
 		}
 	}
 }

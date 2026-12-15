@@ -558,6 +558,12 @@ Two known, harmless export artifacts remain:
   page's TOUCH CONTROLS row brings them back; `HudControls` remembers their
   original colours and colliders (and the setting in player prefs) so ON/OFF
   can be toggled freely without losing them.
+* **The mouse cursor is hidden during a level.** Frank is driven by the
+  keyboard, pad or the mouse buttons, so the pointer has nothing to aim at and
+  no longer sits over the artwork. It comes back while the pause menu is up
+  (including the automatic pause when the window loses focus), while a dialog
+  box is open and on the death screen, and it is restored when the level
+  unloads for the menus.
 * **Controls (keyboard / mouse):** arrow keys or WASD walk: Left/Right (A/D)
   along the street, Up/Down (W/S) between the sidewalk and the road, and
   diagonals combine. **`,`** or **Space** (or the left mouse button) attacks,
