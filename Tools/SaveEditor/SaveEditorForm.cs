@@ -12,6 +12,10 @@ namespace FangzHDSaveEditor
 	{
 		private const string AppTitle = "Fangz HD Save Editor";
 
+		// NewWarehouseViewController in MainMenu.unity wires up exactly this many
+		// EquippedWeaponSlot objects, and the game's selector shows no more.
+		private const int EquippedWeaponSlotLimit = 5;
+
 		private static readonly string[] LevelNames = new string[]
 		{
 			"0 · SUBURBIA", "1 · DOWNTOWN", "2 · VAMPTASIA", "3 · SUBWAY",
@@ -1303,6 +1307,11 @@ namespace FangzHDSaveEditor
 
 		private void AddEquippedRow(GridUi ui)
 		{
+			if (ui.Grid.Rows.Count >= EquippedWeaponSlotLimit)
+			{
+				MessageBox.Show(this, "The game has five equipped-weapon slots. Remove one before adding another.", AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+				return;
+			}
 			bool[] equipped = new bool[WeaponLabels.Length - 1];
 			for (int i = 0; i < ui.Grid.Rows.Count; i++)
 			{
@@ -1386,6 +1395,16 @@ namespace FangzHDSaveEditor
 
 		private List<int> ReadEquippedGrid()
 		{
+			// An over-full profile still opens so the extra rows can be deleted,
+			// but it cannot be written back with more slots than the game has.
+			if (mEquippedGrid.Grid.Rows.Count > EquippedWeaponSlotLimit)
+			{
+				throw new SaveFormatException("The game has five equipped-weapon slots, but this profile lists " +
+					mEquippedGrid.Grid.Rows.Count.ToString(CultureInfo.InvariantCulture) +
+					" equipped weapons. Remove the extra equipped-weapon row" +
+					(mEquippedGrid.Grid.Rows.Count - EquippedWeaponSlotLimit == 1 ? "" : "s") +
+					" before saving.");
+			}
 			List<int> list = new List<int>();
 			HashSet<int> seen = new HashSet<int>();
 			for (int i = 0; i < mEquippedGrid.Grid.Rows.Count; i++)

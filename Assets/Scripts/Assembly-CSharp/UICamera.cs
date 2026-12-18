@@ -1133,23 +1133,19 @@ public class UICamera : MonoBehaviour
 			SelectDefaultButton();
 			return;
 		}
-		// Left and right always reach the header arrows of the level map, the
-		// warehouse and the options page. Up and down keep walking the content.
-		// The options page needs this for the same reason as the map: its
-		// checkboxes sit between the two arrows, so a plain geometry walk made
-		// the visitor press right once per checkbox before the forward arrow
-		// finally lit up.
+		// Left and right always reach the header arrows of the warehouse and the
+		// options page. Up and down keep walking the content. The options page
+		// needs this because its checkboxes sit between the two arrows, so a
+		// plain geometry walk made the visitor press right once per checkbox
+		// before the forward arrow finally lit up. The level map is handled
+		// separately: its columns of pins have to be walked before the arrows.
 		GameObject gameObject = null;
 		MapViewController map = ActiveMap();
 		if (map != null)
 		{
-			if (direction == 2)
+			if (direction == 2 || direction == -2)
 			{
-				gameObject = map.ForwardButton;
-			}
-			else if (direction == -2)
-			{
-				gameObject = map.BackButton;
+				gameObject = MapHorizontalNeighbour(map, direction);
 			}
 		}
 		else
@@ -1286,6 +1282,55 @@ public class UICamera : MonoBehaviour
 			SetPadSelection(mPadTargets[num2]);
 			return;
 		}
+	}
+
+	// The level pins get first refusal over the page arrows. They sit between
+	// the two header arrows on screen, so sending every left/right press to an
+	// arrow (the previous rule) meant a pad could never reach another campaign
+	// level: the cursor jumped straight over the pins it was supposed to walk.
+	// The pad steps through the selectors in array order and only falls
+	// through to an arrow at either end.
+	private static GameObject MapHorizontalNeighbour(MapViewController map, int direction)
+	{
+		GameObject[] selectors = map.LevelSelectors;
+		GameObject arrow = ((direction == 2) ? map.ForwardButton : map.BackButton);
+		if (selectors == null || selectors.Length == 0)
+		{
+			return arrow;
+		}
+		int index = -1;
+		for (int i = 0; i < selectors.Length; i++)
+		{
+			if (selectors[i] == mSel)
+			{
+				index = i;
+				break;
+			}
+		}
+		if (index < 0)
+		{
+			// Already on one of the page arrows: keep the old jump between the
+			// two so a page can still be turned without touching a pin.
+			if (mSel == map.BackButton || mSel == map.ForwardButton)
+			{
+				return arrow;
+			}
+			// Anything else on the map screen (the title, a label) starts from
+			// the level that would actually be launched, then steps beside it.
+			index = ((DataManager.Instance != null) ? DataManager.Instance.LastLevelPlayed : 0);
+			index = Mathf.Clamp(index, 0, selectors.Length - 1);
+		}
+		// A selector only counts when the sweep found it; locked or hidden pins
+		// are skipped so the press does not dead-end on a missing target.
+		int step = ((direction == 2) ? 1 : -1);
+		for (int j = index + step; j >= 0 && j < selectors.Length; j += step)
+		{
+			if (selectors[j] != null && mPadTargets.IndexOf(selectors[j]) >= 0)
+			{
+				return selectors[j];
+			}
+		}
+		return arrow;
 	}
 
 	// Picks the target on the opposite edge of the screen when a direction runs

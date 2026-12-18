@@ -82,6 +82,9 @@ keeps loading:
   Close the game before saving.
 * Grid edits are committed before the lists are read, so typing an ammo value
   and clicking Save straight away keeps the typed value.
+* The game has five equipped-weapon slots. The editor will not add a sixth,
+  and a profile that already lists more equipped weapons must have the extra
+  rows removed before it can be saved.
 * **Repair checksums** on the Raw data tab recomputes any checksum that no
   longer matches its value. The status bar and the header show how many values
   are valid, so a hand-edited or damaged profile can be fixed and then saved.

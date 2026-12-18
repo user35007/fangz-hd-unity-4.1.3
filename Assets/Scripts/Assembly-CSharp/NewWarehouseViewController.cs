@@ -126,11 +126,16 @@ public class NewWarehouseViewController : Entity, IGUI
 
 	private void UpdateEquippedWeapons()
 	{
-		for (int i = 0; i < DataManager.Instance.EquippedWeapons.Length; i++)
+		// A saved profile may list more equipped weapons than this scene has
+		// visible slots, so only the slots that exist are filled. Extra saved
+		// weapons beyond the five visible slots are ignored rather than
+		// crashing the warehouse screen.
+		int count = Mathf.Min(DataManager.Instance.EquippedWeapons.Length, EquippedWeaponSlots.Length);
+		for (int i = 0; i < count; i++)
 		{
 			EquippedWeaponSlots[i].SetWeapon(DataManager.Instance.EquippedWeapons[i]);
 		}
-		for (int j = DataManager.Instance.EquippedWeapons.Length; j < 5; j++)
+		for (int j = count; j < EquippedWeaponSlots.Length; j++)
 		{
 			EquippedWeaponSlots[j].SetWeapon(WeaponName.Nada);
 		}

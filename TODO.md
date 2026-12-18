@@ -106,9 +106,15 @@ on now; **wishlist** items are agreed but not started.
   button, so EQUIP/UNEQUIP could not be used. Entering a card from above lands
   on the upper button and entering from below on the lower one; up/down then
   steps between the two before leaving the card. User-confirmed fixed.
-- [x] **Campaign map scrolling.** Not needed: the map is a single screen with
-  every level already visible, and the user is happy with the current
-  left/right-to-arrows behaviour.
+- [x] **Campaign map level selection.** Left/right jumped straight from the
+  map to the Back/Forward page arrows, so the obvious horizontal axis could
+  never reach another level pin and the pad appeared to be stuck on one level.
+  `UICamera.MoveSelection` now steps through `MapViewController.LevelSelectors`
+  in array order, with the arrows reached only past the first or last pin; the
+  arrows keep their old left/right jump. Verified in the built player with the
+  `-paddiag -padcmd` driver: from Level 10, left lit 9 then 8, right walked
+  back to 9, A clicked the focused pin, and right past Level 10 reached
+  Forward.
 - [x] **Verify the D-pad vertical direction** on the physical pad (axis invert
   was changed from 1 to 0). User confirmed D-pad and left stick move the
   highlight correctly in every menu and in gameplay.
@@ -271,6 +277,17 @@ on now; **wishlist** items are agreed but not started.
   1920x1080; no small/white frame is ever painted.
 - [x] Pause when the window loses focus. `InGameGUIViewController` now handles
   `OnApplicationFocus` and opens the pause menu on desktop focus loss.
+- [x] **Warehouse black screen with six equipped weapons.** A profile with more
+  equipped weapons than the warehouse's five slots made
+  `NewWarehouseViewController.UpdateEquippedWeapons` index
+  `EquippedWeaponSlots[5]` and throw `IndexOutOfRangeException`, leaving the
+  screen black after the map's forward arrow. The method now fills only the
+  slots that exist and blanks the rest, so extra saved weapons are ignored
+  instead of fatal. The save editor refuses to add a sixth row and will not
+  save a profile that already lists more than five, so a bad profile can be
+  opened and repaired but not written back unchanged. Verified in the built
+  player: the six-weapon profile opened the warehouse, and Go loaded the
+  level.
 
 ## Build & release
 
