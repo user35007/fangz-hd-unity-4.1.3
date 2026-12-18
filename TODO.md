@@ -115,6 +115,17 @@ on now; **wishlist** items are agreed but not started.
   `-paddiag -padcmd` driver: from Level 10, left lit 9 then 8, right walked
   back to 9, A clicked the focused pin, and right past Level 10 reached
   Forward.
+- [x] **Highlight the focused campaign level.** The first version of the fix
+  stepped through the pins, but it only scaled each pin's `Level selector`
+  panel, whose alpha is 0 until that level is selected, so the pad cursor was
+  invisible and the name stayed on the last level. `MapViewController.PadHighlight`
+  now moves the selected glow (`mPanels`) and the level-name label with the
+  pad, and sets `LastLevelPlayed` for unlocked pins so Forward/Go use the
+  highlighted level. Locked pins still get the focus glow but cannot become
+  the level that launches. Verified in the built player: Level 10/Castle ->
+  left -> Level 9/Cemetery -> left -> Level 8/Subway -> right -> Cemetery,
+  with the glow and label following each move; A clicked the focused pin and
+  right past Level 10 still reached Forward.
 - [x] **Verify the D-pad vertical direction** on the physical pad (axis invert
   was changed from 1 to 0). User confirmed D-pad and left stick move the
   highlight correctly in every menu and in gameplay.

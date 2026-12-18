@@ -1021,6 +1021,13 @@ public class UICamera : MonoBehaviour
 		{
 			Notify(go, "OnHover", true);
 			HighlightPadTarget(go, true);
+			// A map pin has no hover script of its own, so move the map's
+			// selected-level glow and name with the pad as well.
+			MapViewController map = ActiveMap();
+			if (map != null)
+			{
+				map.PadHighlight(go);
+			}
 			if (mPadTargets.IndexOf(go) >= 0)
 			{
 				string key = PadScreenKey();

@@ -150,6 +150,68 @@ public class MapViewController : Entity
 		}
 	}
 
+	// The pad has no mouse-over, so the pin it focuses has to take the same
+	// selected look as a clicked pin: the light panel, the level name and the
+	// level Go will launch all move together. Locked pins can still be focused
+	// (A shakes the lock), but they must not become the level that is played.
+	public void PadHighlight(GameObject go)
+	{
+		if (go == null || mPanels == null || mPanels.Length != LevelSelectors.Length)
+		{
+			return;
+		}
+		int num = -1;
+		for (int i = 0; i < LevelSelectors.Length; i++)
+		{
+			if (go == LevelSelectors[i])
+			{
+				num = i;
+				break;
+			}
+		}
+		if (num < 0)
+		{
+			return;
+		}
+		if (num <= DataManager.Instance.MaxLevelUnlocked)
+		{
+			DataManager.Instance.LastLevelPlayed = num;
+			DataManager.Instance.LastSubLevelPlayed = 0;
+			DataManager.Instance.LastCheckPoint = 0;
+		}
+		if (LevelName != null)
+		{
+			ChangeLabel(LevelName, DataManager.Instance.GetLevelName(num), false);
+		}
+		for (int j = 0; j < mPanels.Length; j++)
+		{
+			FadePanel(mPanels[j], (j == num) ? 1f : 0f);
+		}
+	}
+
+	private static void FadePanel(GameObject panel, float alpha)
+	{
+		if (panel == null)
+		{
+			return;
+		}
+		UIFadeInPanel fadeIn = panel.GetComponent<UIFadeInPanel>();
+		if (fadeIn != null)
+		{
+			fadeIn.StopAllCoroutines();
+			fadeIn.enabled = false;
+			NGUITools.Destroy(fadeIn);
+		}
+		UIFadeOutPanel fadeOut = panel.GetComponent<UIFadeOutPanel>();
+		if (fadeOut != null)
+		{
+			fadeOut.StopAllCoroutines();
+			fadeOut.enabled = false;
+			NGUITools.Destroy(fadeOut);
+		}
+		TweenAlpha.Begin(panel, 0.12f, alpha);
+	}
+
 	public void OnClick(GameObject go)
 	{
 		int num = 0;
