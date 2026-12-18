@@ -1105,6 +1105,22 @@ public class UICamera : MonoBehaviour
 		Notify(go, "OnPress", true);
 		Notify(go, "OnClick", null);
 		Notify(go, "OnPress", false);
+		// Choosing a campaign level should leave the pad on the green Forward
+		// arrow, with the level still lit, so one more A continues to the
+		// warehouse. Left from that arrow returns to the chosen level.
+		MapViewController clickedMap = ActiveMap();
+		if (clickedMap != null && clickedMap.IsPlayableLevel(go)
+			&& clickedMap.ForwardButton != null
+			&& mPadTargets.IndexOf(clickedMap.ForwardButton) >= 0)
+		{
+			if (padDiagnostics)
+			{
+				Debug.Log("PAD FORWARD " + go.name);
+			}
+			SetPadSelection(clickedMap.ForwardButton);
+			mPadVerifyAt = -100f;
+			return;
+		}
 		// A difficulty arrow changes a value rather than the screen, so keep
 		// the highlight on it: A can then step through the levels in one
 		// visit. The target list is untouched by the click, but rebuild if
@@ -1316,10 +1332,21 @@ public class UICamera : MonoBehaviour
 		}
 		if (index < 0)
 		{
-			// Already on one of the page arrows: keep the old jump between the
-			// two so a page can still be turned without touching a pin.
+			// Stepping inward from an arrow returns to the level that is
+			// currently selected, so a choice made with A can be revisited.
+			// Stepping outward stays on the arrow.
 			if (mSel == map.BackButton || mSel == map.ForwardButton)
 			{
+				int inward = ((mSel == map.BackButton) ? 2 : -2);
+				if (direction == inward)
+				{
+					int chosen = Mathf.Clamp(DataManager.Instance.LastLevelPlayed, 0, selectors.Length - 1);
+					GameObject pin = selectors[chosen];
+					if (pin != null && mPadTargets.IndexOf(pin) >= 0)
+					{
+						return pin;
+					}
+				}
 				return arrow;
 			}
 			// Anything else on the map screen (the title, a label) starts from

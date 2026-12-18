@@ -126,6 +126,15 @@ on now; **wishlist** items are agreed but not started.
   left -> Level 9/Cemetery -> left -> Level 8/Subway -> right -> Cemetery,
   with the glow and label following each move; A clicked the focused pin and
   right past Level 10 still reached Forward.
+- [x] **One press from a chosen level to Forward.** Pressing A on an unlocked
+  pin used to leave the pad on the pin, so reaching the green arrow meant
+  walking through every later pin. `UICamera.PadClick` now jumps the highlight
+  to the map's Forward button after a playable pin is clicked, while the pin's
+  glow and the level name stay put. Left from Forward returns to the chosen pin
+  (the inward step from either arrow now returns to `LastLevelPlayed`), so the
+  choice can be changed. Verified in the built player: A on Level 10 left the
+  Castle glow in place and lit Forward; left came back to Level 10; A then A
+  on Forward opened the warehouse. Locked pins still only shake.
 - [x] **Verify the D-pad vertical direction** on the physical pad (axis invert
   was changed from 1 to 0). User confirmed D-pad and left stick move the
   highlight correctly in every menu and in gameplay.

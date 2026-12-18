@@ -150,6 +150,18 @@ public class MapViewController : Entity
 		}
 	}
 
+	public bool IsPlayableLevel(GameObject go)
+	{
+		for (int i = 0; i < LevelSelectors.Length; i++)
+		{
+			if (go == LevelSelectors[i])
+			{
+				return i <= DataManager.Instance.MaxLevelUnlocked;
+			}
+		}
+		return false;
+	}
+
 	// The pad has no mouse-over, so the pin it focuses has to take the same
 	// selected look as a clicked pin: the light panel, the level name and the
 	// level Go will launch all move together. Locked pins can still be focused
